@@ -18,8 +18,12 @@ import com.arsi.kubik.level.generateLevelData
 import com.arsi.kubik.level.normalizeObject
 import com.arsi.kubik.physics.Collision
 import com.arsi.kubik.physics.Contact
+import com.arsi.kubik.audio.MusicPlayer
 import com.arsi.kubik.audio.SfxPlayer
+import com.arsi.kubik.ui.Fonts
+import com.arsi.kubik.game.GameState
 import com.arsi.kubik.physics.PadsRings
+import com.arsi.kubik.physics.PhysicsConfig
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
@@ -63,6 +67,17 @@ class KubikGame(
     private lateinit var renderer: InstancedBrickRenderer
     /** Звук: эффекты синтезируются один раз и играются как обычные Sound */
     private lateinit var sfx: SfxPlayer
+    private lateinit var music: MusicPlayer
+
+    /**
+     * Машина состояний меню/паузы/смерти/финиша.
+     *
+     * Игровое время у неё своё (`stateClock`), а не `gameTime`: `gameTime` обнуляется
+     * при респавне (он же «время забега» для физики), а состояние живёт непрерывно —
+     * иначе отложенный респавн на 0,6 с не дождался бы своего момента.
+     */
+    private val state = GameState(bpm = PhysicsConfig.BPM, pixelsPerBeat = PIXELS_PER_BEAT.toDouble())
+    private var stateClock = 0.0
     private val instances = InstanceBuffer(MAX_INSTANCES)
     private val camera = Camera25D()
 
@@ -94,6 +109,9 @@ class KubikGame(
     private var bestX = 0.0
     private var passed = false
 
+    /** `finishPending`: игрок уже за финишной чертой, но добегает FINISH_RUNOUT. */
+    private var finishPending = false
+
     private var frames = 0
     private var fpsTimer = 0f
     private var fps = 0
@@ -103,13 +121,37 @@ class KubikGame(
 
     override fun create() {
         batch = SpriteBatch()
-        font = BitmapFont()
+        font = Fonts.load(20)
         font.color = Color(0.72f, 0.78f, 0.86f, 1f)
 
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
 
         sfx = SfxPlayer()
+
+        // Музыка — процедурный луп из MusicSynth: первый синтез идёт здесь, один раз.
+        // Бит геймплея намеренно НЕ берётся из музыки: в порте он считается от dt и
+        // детерминирован (см. PhysicsCore.update), иначе тесты и реплеи разъехались бы.
+        music = MusicPlayer()
+        music.volume = 0.5f
+        music.start()
+
+        // Уровень загружен — по правилам оригинала ждём нажатия «Начать» (attempts = 1).
+        state.loadLevel()
+
+        // Для съёмки экранов без пальца: -Dkubik.phase=pause|finish|dead ставит
+        // нужное состояние сразу. На игру не влияет, если свойство не задано.
+        when (System.getProperty("kubik.phase")) {
+            "pause" -> { state.start(0.0); state.pause(0.0) }
+            "dead" -> { state.start(0.0); state.die(0.0, respawnDelay = 999.0) }
+            "finish" -> {
+                state.start(0.0)
+                state.die(0.0); state.processRespawn(1.0)   // вторая попытка, 3 смерти → 4 звезды
+                state.die(1.0); state.processRespawn(2.0)
+                state.die(2.0); state.processRespawn(3.0)
+                state.finish()
+            }
+        }
 
         Gdx.input.inputProcessor = object : InputAdapter() {
             override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
@@ -195,12 +237,19 @@ class KubikGame(
         // а событие отпускания мы не получим: игра залипла бы в удержании
         holding = false
         pressEvents.clear()
+        // свернулись — музыка тоже молчит, иначе играет поверх чужого приложения
+        if (::music.isInitialized) music.pause()
+        // то же, что `document.addEventListener('visibilitychange', pauseGame)`
+        state.pause(stateClock)
     }
 
     override fun resume() {
         // init() тут нельзя: новый контекст может быть ещё не создан.
         // Пересоздание делаем в первом кадре после возврата.
         needGlReinit = true
+        if (::music.isInitialized) music.resume()
+        // система вернула приложение — снимаем паузу, но только если она наша же
+        if (state.isPaused) state.resume(stateClock)
     }
 
     override fun render() {
@@ -215,7 +264,14 @@ class KubikGame(
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT or GL20.GL_DEPTH_BUFFER_BIT)
 
         val dt = Gdx.graphics.deltaTime.toDouble().coerceAtMost(1.0 / 30.0)
-        stepGame(dt)
+        stateClock += dt
+
+        // респавн по расписанию: 0,6 с после смерти игрок не бежит
+        if (state.phase == GameState.Phase.DEAD && state.processRespawn(stateClock)) {
+            respawn()
+        }
+        // физика шагает только в игре: в паузе и на финише мир стоит
+        if (state.isRunning) stepGame(dt)
 
         val w = Gdx.graphics.width.toFloat()
         val h = Gdx.graphics.height.toFloat()
@@ -280,6 +336,12 @@ class KubikGame(
         // пришедшая между кадрами, должна дать прыжок, а не пропасть.
         while (pressEvents.isNotEmpty()) {
             val press = pressEvents.removeFirst()
+            if (!state.isRunning) {
+                // вне забега нажатие — это кнопка интерфейса, а не прыжок:
+                // меню → начать, пауза → продолжить, финиш → заново
+                if (press) onUiPress()
+                continue
+            }
             player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
             if (press) sfx.play("jump")
             holding = press
@@ -298,6 +360,8 @@ class KubikGame(
             is Contact.Death -> {
                 deaths++
                 sfx.play("death")
+                // попытка тратится здесь же: в оригинале это делает die() в 06-physics
+                state.die(stateClock)
                 respawn()
                 return
             }
@@ -334,9 +398,18 @@ class KubikGame(
         }
 
         if (player.x > bestX) bestX = player.x
-        if (player.x > LevelScene.trackEnd(world, 12800f)) {
+        // Относительный финиш, как в оригинале: за концом трассы игрок бежит ещё
+        // FINISH_RUNOUT = 2 бита (400 px), и только потом появляется экран финиша.
+        // Резкий обрыв на последнем блоке выглядел как баг.
+        val trackEnd = LevelScene.trackEnd(world, 12800f)
+        if (player.x >= trackEnd && !finishPending) {
+            finishPending = true
+            sfx.play("mode")
+        }
+        if (finishPending && player.x >= trackEnd + FINISH_RUNOUT) {
             passed = true
-            respawn()
+            finishPending = false
+            state.finish()
         }
     }
 
@@ -345,6 +418,8 @@ class KubikGame(
         gameTime = 0.0
         holding = false
         pressEvents.clear()
+        // Музыку при респавне НЕ трогаем: в оригинале трек идёт непрерывно,
+        // смерть не должна обрывать бар — иначе границы бита разъезжаются с музыкой.
         // Всё, что относится к забегу, а не к уровню. Без этого после смерти
         // монета не появлялась снова, сбитый враг оставался снятым,
         // а «LEVEL PASSED» висел на экране до перезапуска приложения.
@@ -353,10 +428,26 @@ class KubikGame(
         coins = 0
         bestX = 0.0
         passed = false
+        finishPending = false
         speedMul = 1.0
         // Пэды и кольца живут в world: после забега их _used и кулдауны должны
         // вернуться к исходным, иначе следующий забег легче предыдущего.
         world = initialWorld
+    }
+
+    /** Нажатие вне забега: кнопки меню, паузы и финиша — тап и пробел равнозначны. */
+    private fun onUiPress() {
+        when (state.phase) {
+            GameState.Phase.MENU -> state.start(stateClock)
+            GameState.Phase.PAUSED -> state.togglePause(stateClock)
+            GameState.Phase.FINISH -> {
+                // тап по финишу = «Заново» (finishRestart), «Дальше» пока нет — уровень один
+                state.finishRestart(stateClock)
+                respawn()
+            }
+            // мёртвому тап не помогает: ждём отложенный респавн
+            GameState.Phase.DEAD, GameState.Phase.PLAYING -> Unit
+        }
     }
 
     private fun drawHud(w: Float, h: Float) {
@@ -365,15 +456,37 @@ class KubikGame(
         font.draw(batch, "fps $fps | draws $calls | inst ${renderer.lastInstanceCount}", 20f, h - 20f)
         font.draw(batch, "x ${player.x.toInt()} | y ${player.y.toInt()} | vy ${player.vy.toInt()}", 20f, h - 44f)
         font.draw(batch, "seed $levelSeed | deaths $deaths | coins $coins | best ${bestX.toInt()}", 20f, h - 68f)
+        font.draw(batch, "попытки ${state.attempts} | состояние ${state.phase}", 20f, h - 92f)
         if (!renderer.isReady) {
-            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 92f)
-        } else if (passed) {
-            font.draw(batch, "LEVEL PASSED", 20f, 28f)
+            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 116f)
+        }
+        // Экраны интерфейса. Пока это текст поверх кадра: вёрстка в стиле
+        // оригинала будет отдельным этапом, важно, что ПОТОК управления верный.
+        when (state.phase) {
+            GameState.Phase.MENU -> {
+                font.draw(batch, "KUBIK", 20f, h * 0.62f)
+                font.draw(batch, "нажмите, чтобы начать", 20f, h * 0.62f - 34f)
+            }
+            GameState.Phase.PAUSED -> {
+                font.draw(batch, "ПАУЗА", 20f, h * 0.62f)
+                font.draw(batch, "нажмите, чтобы продолжить", 20f, h * 0.62f - 34f)
+            }
+            GameState.Phase.DEAD -> {
+                font.draw(batch, "ещё попытка...", 20f, h * 0.62f)
+            }
+            GameState.Phase.FINISH -> {
+                font.draw(batch, "УРОВЕНЬ ПРОЙДЕН", 20f, h * 0.62f)
+                font.draw(batch, "${state.starsText()}   попыток: ${state.attempts}", 20f, h * 0.62f - 34f)
+                font.draw(batch, "нажмите, чтобы пройти заново", 20f, h * 0.62f - 68f)
+            }
+            GameState.Phase.PLAYING -> Unit
         }
         batch.end()
     }
 
     override fun dispose() {
+        music.dispose()
+        sfx.dispose()
         renderer.dispose()
         batch.dispose()
         font.dispose()
@@ -385,6 +498,9 @@ class KubikGame(
         const val UNIT = 44f
         const val PIXELS_PER_BEAT = 200f
         const val JUMP_IMPULSE_STOMP = 468.0   // jumpImpulse * 0.6, как в оригинале
+
+        /** `FINISH_RUNOUT = CONFIG.pixelsPerBeat * 2` — два бита добега после конца трассы. */
+        const val FINISH_RUNOUT = PIXELS_PER_BEAT.toDouble() * 2.0
 
         /** Типы, которые убивают: нужна только для лога и проверок. */
         fun isDeadlyType(type: String): Boolean = type in setOf(

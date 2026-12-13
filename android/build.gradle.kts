@@ -39,8 +39,8 @@ android {
         applicationId = "com.arsi.kubik"
         minSdk = 26            // Android 8.0
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 6
+        versionName = "0.6.0"
         // Только arm: телефоны и arm-эмуляторы. x86 не нужен.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
@@ -79,6 +79,9 @@ dependencies {
 
     nativesArm64("com.badlogicgames.gdx:gdx-platform:1.12.1:natives-arm64-v8a")
     nativesArm32("com.badlogicgames.gdx:gdx-platform:1.12.1:natives-armeabi-v7a")
+    // FreeType тоже нативный: без этих .so шрифт из TTF не соберётся на телефоне
+    nativesArm64("com.badlogicgames.gdx:gdx-freetype-platform:1.12.1:natives-arm64-v8a")
+    nativesArm32("com.badlogicgames.gdx:gdx-freetype-platform:1.12.1:natives-armeabi-v7a")
 
     testImplementation(kotlin("test"))
 }

@@ -45,9 +45,11 @@ object WavWriter {
     }
 
     /** Полный WAV-файл эффекта. */
-    fun wav(type: String, arg: Int = 0): ByteArray {
-        val pcm = SfxSynth.render(type, arg)
-        val head = header(pcm.size)
+    fun wav(type: String, arg: Int = 0): ByteArray = wavFrom(SfxSynth.render(type, arg))
+
+    /** Полный WAV-файл из готового PCM: годится и для эффектов, и для музыкального лупа. */
+    fun wavFrom(pcm: DoubleArray, sampleRate: Int = SfxSynth.SAMPLE_RATE): ByteArray {
+        val head = header(pcm.size, sampleRate)
         val out = ByteArray(head.size + pcm.size * 2)
         head.copyInto(out)
         var p = head.size

@@ -17,6 +17,9 @@ kotlin {
 dependencies {
     // api, а не implementation: gdx-типы видны и в android-модуле
     api("com.badlogicgames.gdx:gdx:1.12.1")
+    // FreeType: шрифт из TTF с кириллицей. Стандартный BitmapFont её не знает
+    // и рисует русский текст квадратами.
+    api("com.badlogicgames.gdx:gdx-freetype:1.12.1")
 
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
