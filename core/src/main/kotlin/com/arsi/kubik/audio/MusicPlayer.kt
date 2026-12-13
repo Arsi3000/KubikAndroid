@@ -16,11 +16,24 @@ import com.badlogic.gdx.files.FileHandle
  */
 class MusicPlayer {
 
+    companion object {
+        /**
+         * Длительность одного прохода лупа в секундах: 224 восьмых при 128 BPM.
+         * Продублировано числом, а не вызовом `MusicSynth.loopSeconds()`, —
+         * чтобы модуль не тянул за собой синтез ради одной константы.
+         */
+        const val MUSIC_LOOP_SECONDS: Double = 52.5
+    }
+
     private var music: Music? = null
     private var loaded = false
 
     /** Громкость 0..1. Ноль — пауза вместо проигрывания. */
-    var volume: Float = 0.5f
+    /**
+     * Громкость по умолчанию — 0,7, как `this.userVolume = 0.7` в оригинале.
+     * Было 0,5: на слух то же самое, а по факту порт играл на 30 % тише браузера.
+     */
+    var volume: Float = 0.7f
         set(value) {
             field = value.coerceIn(0f, 1f)
             music?.volume = field
@@ -61,6 +74,41 @@ class MusicPlayer {
             music?.play()
             isPlaying = true
         }
+    }
+
+    /**
+     * Начать трек заново с нуля.
+     *
+     * Нужно при респавне: в оригинале `die()` делает `music.stop()`, а `startRun(0)`
+     * переустанавливает `currentEighth` из бита — музыка после смерти начинается сначала.
+     * Без этого забег после смерти шёл бы под другой участок лупа.
+     */
+    fun restart() {
+        val m = music ?: run { start(); return }
+        runCatching {
+            m.stop()
+            m.isLooping = true
+            m.volume = volume
+            m.play()
+            isPlaying = true
+        }
+    }
+
+    /**
+     * Поставить трек на позицию, соответствующую биту [beat].
+     *
+     * Зачем: геймплей считает бит сам (детерминированно, от dt), и после паузы
+     * или респавна продолжаёт с конкретного бита — музыка обязана звучать оттуда же,
+     * иначе удар на экране расходится со звуком. Пересчитываем бит в секунды и
+     * заворачиваем в луп (позиция за концом лупа — это его же начало).
+     */
+    fun seekTo(beat: Double, bpm: Double = 128.0) {
+        val m = music ?: return
+        if (bpm <= 0.0) return
+        val seconds = beat * 60.0 / bpm
+        val loop = seconds % MUSIC_LOOP_SECONDS
+        runCatching { m.setPosition(loop.toFloat()) }
+            .onFailure { Gdx.app.error("Kubik", "не удалось встать на позицию: ${it.message}") }
     }
 
     fun dispose() {
