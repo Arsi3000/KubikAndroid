@@ -6,8 +6,11 @@ import com.badlogic.gdx.InputAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.PixmapIO
+import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.badlogic.gdx.graphics.g2d.GlyphLayout
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.utils.ScreenUtils
 import com.arsi.kubik.level.LevelData
@@ -19,9 +22,13 @@ import com.arsi.kubik.level.normalizeObject
 import com.arsi.kubik.physics.Collision
 import com.arsi.kubik.physics.Contact
 import com.arsi.kubik.audio.MusicPlayer
+import com.arsi.kubik.audio.PlayClock
 import com.arsi.kubik.audio.SfxPlayer
 import com.arsi.kubik.ui.Fonts
+import com.arsi.kubik.game.BuffRules
 import com.arsi.kubik.game.GameState
+import com.arsi.kubik.game.Tutorial
+import com.arsi.kubik.physics.ChipCoyote
 import com.arsi.kubik.physics.PadsRings
 import com.arsi.kubik.physics.PhysicsConfig
 import com.arsi.kubik.physics.PhysicsCore
@@ -63,6 +70,9 @@ class KubikGame(
 
     private lateinit var batch: SpriteBatch
     private lateinit var font: BitmapFont
+    private lateinit var bigFont: BitmapFont
+    private lateinit var midFont: BitmapFont
+    private lateinit var white: Texture
 
     private lateinit var renderer: InstancedBrickRenderer
     /** Звук: эффекты синтезируются один раз и играются как обычные Sound */
@@ -78,6 +88,16 @@ class KubikGame(
      */
     private val state = GameState(bpm = PhysicsConfig.BPM, pixelsPerBeat = PIXELS_PER_BEAT.toDouble())
     private var stateClock = 0.0
+
+    /**
+     * Часы забега: игровое время берётся из позиции музыки.
+     *
+     * В оригинале вся физика идёт от `music.ctx.currentTime - startTime`, то есть от
+     * звуковых часов. Если считать время суммой кадров, экран незаметно уезжает от
+     * звука: за минуту игры набегают десятые доли секунды, и удар блока перестаёт
+     * совпадать с ударом барабана. Подробности — в [PlayClock].
+     */
+    private val clock = PlayClock(loopSeconds = MusicPlayer.MUSIC_LOOP_SECONDS, maxStep = 1.0 / 30.0)
     private val instances = InstanceBuffer(MAX_INSTANCES)
     private val camera = Camera25D()
 
@@ -99,6 +119,18 @@ class KubikGame(
     private val pressEvents = ArrayDeque<Boolean>()
     private var gameTime = 0.0
 
+    /**
+     * Инвентарь реликвий. В игре пока не показывается в HUD — баффы работают,
+     * но их не видно; полоса баффов будет отдельным шагом.
+     */
+    private var buffs = ChipCoyote.Buffs()
+
+    /** До какого игрового времени игрок неуязвим (ядро даёт 0,8 с). */
+    private var invulnUntil = 0.0
+
+    /** Обучение новичка: подсказка «Тап / Space — прыжок» после двух ранних смертей. */
+    private val tutorial = Tutorial(pixelsPerBeat = PIXELS_PER_BEAT.toDouble())
+
     private var deaths = 0
     private var coins = 0
     private val collected = HashSet<Long>()
@@ -116,6 +148,9 @@ class KubikGame(
     private var fpsTimer = 0f
     private var fps = 0
 
+    /** Отладочные цифры поверх игры: включаются свойством `-Dkubik.debug=1`. */
+    private val showDebug: Boolean = System.getProperty("kubik.debug") == "1"
+
     /** Признак: GL-контекст мог умереть, объекты надо пересоздать */
     private var needGlReinit = false
 
@@ -124,16 +159,31 @@ class KubikGame(
         font = Fonts.load(20)
         font.color = Color(0.72f, 0.78f, 0.86f, 1f)
 
+        // Крупный шрифт для заголовков экранов: одним размером на всё нельзя —
+        // заголовок в 20 px на телефоне читается как подпись к картинке.
+        bigFont = Fonts.load(52)
+        bigFont.color = Color(1f, 0.86f, 0.55f, 1f)
+        midFont = Fonts.load(26)
+        midFont.color = Color(0.86f, 0.90f, 0.96f, 1f)
+
+        // Однотонная текстура 1×1 для затемнения и кнопки: без неё экраны меню
+        // висят прямо на уровне, и текст сливается с блоками.
+        val pix = Pixmap(1, 1, Pixmap.Format.RGBA8888)
+        pix.setColor(1f, 1f, 1f, 1f)
+        pix.fill()
+        white = Texture(pix)
+        pix.dispose()
+
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
 
         sfx = SfxPlayer()
 
         // Музыка — процедурный луп из MusicSynth: первый синтез идёт здесь, один раз.
-        // Бит геймплея намеренно НЕ берётся из музыки: в порте он считается от dt и
-        // детерминирован (см. PhysicsCore.update), иначе тесты и реплеи разъехались бы.
+        // Игровое время забега берётся из её позиции (см. PlayClock): так в оригинале,
+        // где вся физика идёт от music.ctx.currentTime.
         music = MusicPlayer()
-        music.volume = 0.5f
+        music.volume = 0.7f
         music.start()
 
         // Уровень загружен — по правилам оригинала ждём нажатия «Начать» (attempts = 1).
@@ -142,6 +192,7 @@ class KubikGame(
         // Для съёмки экранов без пальца: -Dkubik.phase=pause|finish|dead ставит
         // нужное состояние сразу. На игру не влияет, если свойство не задано.
         when (System.getProperty("kubik.phase")) {
+            "play" -> state.start(0.0)
             "pause" -> { state.start(0.0); state.pause(0.0) }
             "dead" -> { state.start(0.0); state.die(0.0, respawnDelay = 999.0) }
             "finish" -> {
@@ -155,6 +206,14 @@ class KubikGame(
 
         Gdx.input.inputProcessor = object : InputAdapter() {
             override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
+                // Сначала кнопка паузы: у неё своя зона в правом верхнем углу.
+                // Иначе тап по ней был бы прыжком — и игрок не смог бы поставить паузу.
+                if (state.isRunning && inPauseZone(screenX, screenY)) {
+                    state.togglePause(stateClock)
+                    holding = false
+                    pressEvents.clear()
+                    return true
+                }
                 pressEvents.addLast(true); return true
             }
             override fun touchUp(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
@@ -252,6 +311,9 @@ class KubikGame(
             // музыка встаёт ровно на тот бит, с которого продолжается забег:
             // иначе после паузы удары на экране расходятся со звуком
             music.seekTo(state.startBeat, PhysicsConfig.BPM)
+            // часы продолжаются с того же бита, что и музыка: иначе после паузы
+            // они решат, что трек «прыгнул», и уйдут на отсчёт по кадрам
+            clock.resync(music.position(), state.pausedElapsed)
         }
         // система вернула приложение — снимаем паузу, но только если она наша же
         if (state.isPaused) state.resume(stateClock)
@@ -268,15 +330,21 @@ class KubikGame(
 
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT or GL20.GL_DEPTH_BUFFER_BIT)
 
-        val dt = Gdx.graphics.deltaTime.toDouble().coerceAtMost(1.0 / 30.0)
-        stateClock += dt
+        val rawDt = Gdx.graphics.deltaTime.toDouble().coerceAtMost(1.0 / 30.0)
+        stateClock += rawDt
+
+        // Шаг физики — из часов музыки, а не из кадра. В паузе трек стоит,
+        // значит позиция не растёт и шаг выходит нулевым: мир замирает сам,
+        // без отдельной проверки «а не пауза ли».
+        val audioPos = if (music.isPlaying) music.position() else null
+        val dt = if (state.isRunning) clock.advance(audioPos, rawDt) else 0.0
 
         // респавн по расписанию: 0,6 с после смерти игрок не бежит
         if (state.phase == GameState.Phase.DEAD && state.processRespawn(stateClock)) {
             respawn()
         }
         // физика шагает только в игре: в паузе и на финише мир стоит
-        if (state.isRunning) stepGame(dt)
+        if (state.isRunning && dt > 0.0) stepGame(dt)
 
         val w = Gdx.graphics.width.toFloat()
         val h = Gdx.graphics.height.toFloat()
@@ -332,7 +400,9 @@ class KubikGame(
 
     /** Игровой шаг: тач → импульс → физика → столкновения → сбор. */
     private fun stepGame(dt: Double) {
-        gameTime += dt
+        // Время забега = часы музыки. Раньше здесь было `gameTime += dt`, и время
+        // копилось по кадрам: к концу минуты оно расходилось со звуком.
+        gameTime = clock.elapsed
 
         // Автопрыжок для съёмки кадров без пальца
         if (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L) pressEvents.addLast(!holding)
@@ -348,7 +418,11 @@ class KubikGame(
                 continue
             }
             player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
-            if (press) sfx.play("jump")
+            if (press) {
+                sfx.play("jump")
+                // прыгнул — подсказка больше не нужна (в оригинале `05-input.js:60`)
+                tutorial.onJump()
+            }
             holding = press
         }
 
@@ -363,12 +437,35 @@ class KubikGame(
 
         when (val c = Collision.check(player, world, prevY, dt, beat = player.beat, ignored = removed)) {
             is Contact.Death -> {
-                deaths++
-                sfx.play("death")
-                // попытка тратится здесь же: в оригинале это делает die() в 06-physics
-                state.die(stateClock)
-                respawn()
-                return
+                // Баффы разбирает отдельное правило (BuffRules): ядро поглощает смерть,
+                // ячейка сохраняет попытку, неуязвимость вообще отменяет удар.
+                val hit = BuffRules.onDeadlyHit(
+                    now = gameTime,
+                    invulnUntil = invulnUntil,
+                    buffs = buffs,
+                    gravityDir = player.gravityDir,
+                    jumpImpulse = PhysicsConfig.JUMP_IMPULSE,
+                )
+                buffs = hit.buffs
+                invulnUntil = hit.invulnUntil
+                when (hit.hit) {
+                    BuffRules.Hit.IGNORED -> return    // удар не считается, живём дальше
+                    BuffRules.Hit.ABSORBED -> {
+                        // ядро: подброс вверх и короткая неуязвимость, забег продолжается
+                        player = player.copy(vy = hit.jumpVy ?: player.vy)
+                        sfx.play(hit.sound ?: "mode")
+                        return
+                    }
+                    BuffRules.Hit.DIED -> {
+                        deaths++
+                        sfx.play("death")
+                        tutorial.onDeath(player.x)
+                        // ячейка сохранила попытку — передаём это в счётчик
+                        state.die(stateClock, savedByCell = hit.savedByCell)
+                        respawn()
+                        return
+                    }
+                }
             }
             is Contact.Landed -> {
                 player = player.copy(y = c.top, vy = 0.0, grounded = true)
@@ -398,8 +495,16 @@ class KubikGame(
 
         for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
-            coins++
-            sfx.play("coin")
+            when (p.type) {
+                "coin" -> { coins++; sfx.play("coin") }
+                // Реликвия даёт заряд по своему номеру. Порядок RELICS в оригинале:
+                // chip, key, core, cell, sign, clover — и индекс считается по модулю 6.
+                "relic" -> {
+                    buffs = buffs.grant(relicKey(p))
+                    sfx.play("relic")
+                }
+                else -> Unit   // secret: засчитываем, но звук и монета — отдельная механика
+            }
         }
 
         if (player.x > bestX) bestX = player.x
@@ -421,6 +526,9 @@ class KubikGame(
     private fun respawn() {
         player = PlayerState(mode = PlayerMode.CUBE)
         gameTime = 0.0
+        // часы и трек начинаются заново вместе: в оригинале die() зовёт music.stop(),
+        // а startRun(0) переустанавливает currentEighth из бита
+        clock.reset()
         holding = false
         pressEvents.clear()
         // Музыка начинается заново: в оригинале `die()` делает `music.stop()`,
@@ -430,6 +538,11 @@ class KubikGame(
         // Всё, что относится к забегу, а не к уровню. Без этого после смерти
         // монета не появлялась снова, сбитый враг оставался снятым,
         // а «LEVEL PASSED» висел на экране до перезапуска приложения.
+        // Баффы сгорают при обычном респавне: в оригинале resetPlayer() создаёт
+        // новый инвентарь (newBuffs). Обучение НЕ сбрасываем — счётчик смертей живёт
+        // до нового забега, иначе подсказка появлялась бы заново после каждой смерти.
+        buffs = ChipCoyote.Buffs()
+        invulnUntil = 0.0
         collected.clear()
         removed.clear()
         coins = 0
@@ -442,10 +555,42 @@ class KubikGame(
         world = initialWorld
     }
 
+    /**
+     * Какой бафф даёт реликвия.
+     *
+     * В оригинале индекс считается от `id` объекта: `rIdx = id - 1`, затем
+     * `RELICS[((rIdx % 6) + 6) % 6]`. Модуль нужен и для отрицательных, и для
+     * больших номеров — эталон проверяет `id = 9` → core.
+     */
+    private fun relicKey(obj: WorldObject): String {
+        val id = (obj.id as? Number)?.toDouble() ?: 1.0
+        val idx = ((id - 1.0).toInt() % RELIC_COUNT + RELIC_COUNT) % RELIC_COUNT
+        return RELIC_ORDER[idx]
+    }
+
+    /**
+     * Попало ли нажатие в кнопку паузы. Координаты libGDX: `screenY` считается
+     * от ВЕРХНЕГО края, поэтому кнопка в правом верхнем углу — это малые `screenY`.
+     */
+    private fun inPauseZone(screenX: Int, screenY: Int): Boolean {
+        val w = Gdx.graphics.width
+        val s = PAUSE_ZONE
+        return screenX >= w - s - 16 && screenY <= s + 16
+    }
+
     /** Нажатие вне забега: кнопки меню, паузы и финиша — тап и пробел равнозначны. */
     private fun onUiPress() {
         when (state.phase) {
-            GameState.Phase.MENU -> state.start(stateClock)
+            GameState.Phase.MENU -> {
+                // забег начинается с начала трека: игровое время и музыка стартуют вместе
+                music.restart()
+                clock.reset()
+                // новый забег: обучение с нуля, инвентарь пуст, неуязвимости нет
+                tutorial.resetOnNewRun()
+                buffs = ChipCoyote.Buffs()
+                invulnUntil = 0.0
+                state.start(stateClock)
+            }
             GameState.Phase.PAUSED -> state.togglePause(stateClock)
             GameState.Phase.FINISH -> {
                 // тап по финишу = «Заново» (finishRestart), «Дальше» пока нет — уровень один
@@ -460,40 +605,132 @@ class KubikGame(
     private fun drawHud(w: Float, h: Float) {
         val calls = renderer.drawCalls + 1   // +1: SpriteBatch с текстом
         batch.begin()
-        font.draw(batch, "fps $fps | draws $calls | inst ${renderer.lastInstanceCount}", 20f, h - 20f)
-        font.draw(batch, "x ${player.x.toInt()} | y ${player.y.toInt()} | vy ${player.vy.toInt()}", 20f, h - 44f)
-        font.draw(batch, "seed $levelSeed | deaths $deaths | coins $coins | best ${bestX.toInt()}", 20f, h - 68f)
-        font.draw(batch, "попытки ${state.attempts} | состояние ${state.phase}", 20f, h - 92f)
-        if (!renderer.isReady) {
-            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 116f)
+
+        // Затемнение под экранами. Без него заголовок лежит на блоках и читается
+        // через силу: у блоков и букв близкая яркость.
+        val dim = when (state.phase) {
+            GameState.Phase.PLAYING -> 0f
+            GameState.Phase.DEAD -> 0.45f
+            else -> 0.62f
         }
-        // Экраны интерфейса. Пока это текст поверх кадра: вёрстка в стиле
-        // оригинала будет отдельным этапом, важно, что ПОТОК управления верный.
+        if (dim > 0f) {
+            batch.setColor(0.03f, 0.05f, 0.09f, dim)
+            batch.draw(white, 0f, 0f, w, h)
+            batch.setColor(Color.WHITE)
+        }
+
         when (state.phase) {
-            GameState.Phase.MENU -> {
-                font.draw(batch, "KUBIK", 20f, h * 0.62f)
-                font.draw(batch, "нажмите, чтобы начать", 20f, h * 0.62f - 34f)
-            }
-            GameState.Phase.PAUSED -> {
-                font.draw(batch, "ПАУЗА", 20f, h * 0.62f)
-                font.draw(batch, "нажмите, чтобы продолжить", 20f, h * 0.62f - 34f)
-            }
-            GameState.Phase.DEAD -> {
-                font.draw(batch, "ещё попытка...", 20f, h * 0.62f)
-            }
+            GameState.Phase.MENU -> screenMenu(w, h)
+            GameState.Phase.PAUSED -> screenCenter(w, h, "ПАУЗА", "Тап — продолжить", h * 0.58f, h * 0.46f)
+            GameState.Phase.DEAD -> screenCenter(w, h, "", "Ещё попытка…", h * 0.55f, h * 0.55f)
             GameState.Phase.FINISH -> {
-                font.draw(batch, "УРОВЕНЬ ПРОЙДЕН", 20f, h * 0.62f)
-                font.draw(batch, "${state.starsText()}   попыток: ${state.attempts}", 20f, h * 0.62f - 34f)
-                font.draw(batch, "нажмите, чтобы пройти заново", 20f, h * 0.62f - 68f)
+                // Каждая строка на своём месте: заголовок, звёзды, счётчик, подсказка.
+                // Раньше звёзды и счётчик считались от тех же процентов высоты, что и
+                // подсказка, и налезали друг на друга.
+                centered(bigFont, "УРОВЕНЬ ПРОЙДЕН", w, h * 0.70f)
+                centered(midFont, state.starsText(), w, h * 0.59f)
+                centered(font, "попыток: ${state.attempts}", w, h * 0.52f)
+                centered(midFont, "Тап — пройти заново", w, h * 0.42f)
             }
-            GameState.Phase.PLAYING -> Unit
+            GameState.Phase.PLAYING -> {
+                pauseButton(w, h)
+                // Подсказка новичку: внизу, чтобы не мешать смотреть на уровень
+                tutorial.hint?.let { centered(midFont, it, w, h * 0.16f) }
+                // Строка баффов: видно, что ядро или ячейка в запасе
+                val stock = buffStock()
+                if (stock.isNotEmpty()) {
+                    centered(font, stock, w, h - 34f)
+                }
+                // отладочная строка: на телефоне она не нужна, включается свойством
+                if (showDebug) {
+                    font.draw(batch, "fps $fps | draws $calls | inst ${renderer.lastInstanceCount}", 20f, h - 20f)
+                    font.draw(batch, "x ${player.x.toInt()} | y ${player.y.toInt()} | beat ${player.beat.toInt()}", 20f, h - 44f)
+                    font.draw(batch, "попытки ${state.attempts} | монет $coins", 20f, h - 68f)
+                }
+            }
+        }
+        if (!renderer.isReady) {
+            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 20f)
         }
         batch.end()
+    }
+
+    /** Что лежит в инвентаре — одной строкой для HUD. */
+    private fun buffStock(): String {
+        val parts = ArrayList<String>()
+        if (buffs.core > 0) parts += "ядро ×${buffs.core.toInt()}"
+        if (buffs.cell > 0) parts += "ячейка ×${buffs.cell.toInt()}"
+        if (buffs.chip > 0) parts += "чип ×${buffs.chip.toInt()}"
+        return parts.joinToString("   ")
+    }
+
+    /** Экран меню: название, подсказка, кнопка. */
+    private fun screenMenu(w: Float, h: Float) {
+        centered(bigFont, "KUBIK", w, h * 0.66f)
+        centered(midFont, "нажмите, чтобы начать", w, h * 0.52f)
+        centered(font, "уровень $levelSeed · попыток ${state.attempts}", w, h * 0.44f)
+        // кнопка: не только текст, у неё есть рамка и заливка, иначе непонятно, куда жать
+        val bw = minOf(w * 0.56f, 420f)
+        val bh = 74f
+        val bx = (w - bw) / 2f
+        val by = h * 0.20f
+        batch.setColor(1f, 0.69f, 0.18f, 0.95f)
+        batch.draw(white, bx, by, bw, bh)
+        batch.setColor(Color.WHITE)
+        // тёмный текст на оранжевом: светлый на оранжевом не читается
+        centerIn(midFont, "НАЧАТЬ", bx, bw, by + bh * 0.64f, Color(0.09f, 0.07f, 0.04f, 1f))
+    }
+
+    /** Кнопка паузы в правом верхнем углу — та же зона, что ловит нажатие. */
+    private fun pauseButton(w: Float, h: Float) {
+        val s = PAUSE_ZONE
+        val x = w - s - 16f
+        val y = h - s - 16f
+        batch.setColor(0.08f, 0.11f, 0.16f, 0.60f)
+        batch.draw(white, x, y, s, s)
+        batch.setColor(Color.WHITE)
+        // Две вертикальные полоски: рисовать иконку нечем, а «||» шрифт знает.
+        // Центруем ВНУТРИ кнопки, а не по экрану — иначе полоски улетают в середину.
+        centerIn(midFont, "||", x, s, y + s * 0.60f, Color(0.86f, 0.90f, 0.96f, 1f))
+    }
+
+    /**
+     * Экран по центру: заголовок и подсказка, каждому — своя высота.
+     * Высоты передаём снаружи: у паузы и смерти разное число строк, и «на глазок»
+     * одна общая формула давала наложение.
+     */
+    private fun screenCenter(w: Float, h: Float, title: String, hint: String, titleY: Float, hintY: Float) {
+        if (title.isNotEmpty()) centered(bigFont, title, w, titleY)
+        centered(midFont, hint, w, hintY)
+    }
+
+    /** Нарисовать текст ровно по центру по горизонтали. */
+    private fun centered(f: BitmapFont, text: String, w: Float, y: Float) {
+        val layout = GlyphLayout(f, text)
+        f.draw(batch, layout, (w - layout.width) / 2f, y)
+    }
+
+    /**
+     * Текст по центру прямоугольника [x, x + boxWidth] и своим цветом.
+     * Нужно для подписей внутри кнопок: `centered` центрует по всему экрану.
+     */
+    private fun centerIn(f: BitmapFont, text: String, x: Float, boxWidth: Float, y: Float, color: Color) {
+        // Порядок важен: GlyphLayout забирает цвет у шрифта В МОМЕНТ создания.
+        // Если создать layout раньше, чем поставить цвет, — текст нарисуется
+        // прежним цветом, и правка «не сработает» без единой ошибки в логе.
+        val old = f.color.cpy()
+        f.color = color
+        val layout = GlyphLayout(f, text)
+        f.color = old
+        f.draw(batch, layout, x + (boxWidth - layout.width) / 2f, y)
     }
 
     override fun dispose() {
         music.dispose()
         sfx.dispose()
+        bigFont.dispose()
+        midFont.dispose()
+        white.dispose()
         renderer.dispose()
         batch.dispose()
         font.dispose()
@@ -501,6 +738,16 @@ class KubikGame(
 
     companion object {
         const val MAX_INSTANCES = 6000
+
+        /**
+         * Сторона квадратной кнопки паузы в пикселях. 84 — это ~9 мм на экране
+         * телефона: меньше уже промазываешь пальцем.
+         */
+        const val PAUSE_ZONE = 84f
+
+        /** Порядок RELICS из оригинала: chip, key, core, cell, sign, clover. */
+        private val RELIC_ORDER = listOf("chip", "key", "core", "cell", "sign", "clover")
+        private val RELIC_COUNT = RELIC_ORDER.size
         const val CEILING = 1000.0
         const val UNIT = 44f
         const val PIXELS_PER_BEAT = 200f
