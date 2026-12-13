@@ -46,11 +46,22 @@ jobs:
           ls -la "$SRC"
           cp "$SRC" "kubik-${GITHUB_REF_NAME}.apk"
 
+      # Релиз может уже существовать: его могли создать руками через API до пуша
+      # тега. Тогда не падаем, а доливаем APK в существующий — иначе workflow
+      # краснеет при полностью успешной сборке (так и случилось на v0.6.0).
       - name: Релиз с APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "kubik-${GITHUB_REF_NAME}.apk" \
-            --title "Kubik ${GITHUB_REF_NAME}" \
-            --notes "Автоматическая сборка из коммита ${GITHUB_SHA:0:7}. APK ставится на Android 8.0 и выше (arm64 и armeabi-v7a). Подпись — отладочная, для тестов." \
-            --repo "$GITHUB_REPOSITORY"
+          set -e
+          NOTES="Автоматическая сборка из коммита ${GITHUB_SHA:0:7}. APK ставится на Android 8.0 и выше (arm64 и armeabi-v7a). Подпись — отладочная, для тестов."
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "релиз $GITHUB_REF_NAME уже есть — доливаю APK"
+            gh release upload "$GITHUB_REF_NAME" "kubik-${GITHUB_REF_NAME}.apk" \
+              --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" "kubik-${GITHUB_REF_NAME}.apk" \
+              --title "Kubik ${GITHUB_REF_NAME}" \
+              --notes "$NOTES" \
+              --repo "$GITHUB_REPOSITORY"
+          fi
