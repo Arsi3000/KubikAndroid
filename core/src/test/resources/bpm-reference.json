@@ -1,0 +1,2530 @@
+{
+  "format": "kubik-bpm-reference/1",
+  "purpose": "Эталон зависимости музыки от BPM уровня и синхронизации с битом: снят прогоном настоящего кода через node:vm",
+  "generation": {
+    "method": "executed original setLevelTempo/setBPM/start/scheduleLoop/playEighth/setLayer via node:vm; WebAudio stub records events and timing; nothing handwritten",
+    "generator": "tools/bpm/gen-reference.js",
+    "runtime": "tools/music/original-runtime.js (переиспользован без правок)",
+    "node": "v24.23.0",
+    "generatedAtUTC": "2026-12-18T14:51:14.315Z",
+    "sampleRate": 44100,
+    "lookaheadSec": 0.2,
+    "clockTickSec": 0.05,
+    "blocks": [
+      "beats8",
+      "switchBeat5",
+      "clamp",
+      "layerFade",
+      "periodConsistency",
+      "levelMeta"
+    ],
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src/01-music",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/01-music/01-music.js",
+          "sha256": "ea38c2c654126343218cd3ece371af44ee3784a2c136a9c6a9621c28ccd8e84b",
+          "bytes": 26263
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/12-levels/12-levels.js",
+          "sha256": "e039957c6dbc3a197dc550bfb7fd3bd07f8b40dcf5cb9c4fff71d2e8beb5d25e",
+          "bytes": 18923
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/04-loop/04-loop.js",
+          "sha256": "a03ab6ba66b37732e1729c72e222b5d496ae020de14a13d9ed4ddfc97fb94020",
+          "bytes": 2690
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        }
+      ],
+      "extracted": {
+        "01-music.js": [
+          "class MusicEngine",
+          "getLevelBeat",
+          "getBeatFloat",
+          "playEighth"
+        ],
+        "12-levels.js": [
+          "GD_LEVELS"
+        ],
+        "03-fx.js": [
+          "setLevelTempo"
+        ],
+        "04-loop.js": [
+          "startRun"
+        ],
+        "02-dom-state.js": [
+          "BASE_BPM",
+          "TEMPO_BASE",
+          "TEMPO",
+          "applyTempo",
+          "CONFIG.pixelsPerBeat",
+          "LEAD_IN"
+        ]
+      }
+    }
+  },
+  "model": {
+    "beatTimeSec": "60 / BPM (01-music.js:10,103)",
+    "eighthStepSec": "beatTime / 2 = 30 / BPM (01-music.js:247,418)",
+    "clockBeat": "beat = currentTime * levelBpm / 60 (01-music.js:66)",
+    "positionFromTime": "eighthFloat = (now - startTime) / (beatTime / 2); currentEighth = ceil(eighthFloat - 1e-6) (01-music.js:247-249, 412-414)",
+    "scheduler": "while (nextNoteTime < ctx.currentTime + lookahead) { playEighth(...); nextNoteTime += beatTime / 2; currentEighth++ } (01-music.js:409-421)",
+    "setBPMOnTheFly": "setBPM меняет только bpm и beatTime; startTime, nextNoteTime, currentEighth НЕ пересчитываются (01-music.js:103) — новые ноты идут с новым шагом от уже запланированного nextNoteTime",
+    "clamps": "setLevelTempo: max(60, min(300, Number(bpm)||BASE_BPM)) (03-fx.js:207); applyMusicConfig: max(60, min(300, ...)) (01-music.js:151)",
+    "levelBpms": "GD_LEVELS (12-levels.js:10-13): ПУСТЫНЯ 112 pustyea-112.mp3; ЛЕС 104 les-104.mp3; ЗАВОД 144 military-144.mp3; ШКОЛА 124 school-124.mp3; базовый 128 отдельного уровня нет"
+  },
+  "scenarioCount": 45,
+  "scenarios": [
+    {
+      "id": "BPM-112",
+      "group": "beats8",
+      "bpm": 112,
+      "name": "112 BPM: восемь битов вперёд, шаг, частота нот",
+      "data": {
+        "bpm": 112,
+        "beatTimeSec": 0.535714,
+        "eighthStepSec": 0.267857143,
+        "startTimeSec": 0.13,
+        "eighthCount": 16,
+        "hits": [
+          {
+            "ordinal": 0,
+            "eighth": 0,
+            "beatFloat": 0,
+            "timeSec": 0.13,
+            "sinceStartSec": 0,
+            "pos": 0,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 1,
+            "eighth": 1,
+            "beatFloat": 0.5,
+            "timeSec": 0.397857143,
+            "sinceStartSec": 0.267857143,
+            "pos": 1,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 2,
+            "eighth": 2,
+            "beatFloat": 1,
+            "timeSec": 0.665714286,
+            "sinceStartSec": 0.535714286,
+            "pos": 2,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 3,
+            "eighth": 3,
+            "beatFloat": 1.5,
+            "timeSec": 0.933571429,
+            "sinceStartSec": 0.803571429,
+            "pos": 3,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 4,
+            "eighth": 4,
+            "beatFloat": 2,
+            "timeSec": 1.201428571,
+            "sinceStartSec": 1.071428571,
+            "pos": 4,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 5,
+            "eighth": 5,
+            "beatFloat": 2.5,
+            "timeSec": 1.469285714,
+            "sinceStartSec": 1.339285714,
+            "pos": 5,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 6,
+            "eighth": 6,
+            "beatFloat": 3,
+            "timeSec": 1.737142857,
+            "sinceStartSec": 1.607142857,
+            "pos": 6,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 7,
+            "eighth": 7,
+            "beatFloat": 3.5,
+            "timeSec": 2.005,
+            "sinceStartSec": 1.875,
+            "pos": 7,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 8,
+            "eighth": 8,
+            "beatFloat": 4,
+            "timeSec": 2.272857143,
+            "sinceStartSec": 2.142857143,
+            "pos": 8,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 9,
+            "eighth": 9,
+            "beatFloat": 4.5,
+            "timeSec": 2.540714286,
+            "sinceStartSec": 2.410714286,
+            "pos": 9,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 10,
+            "eighth": 10,
+            "beatFloat": 5,
+            "timeSec": 2.808571429,
+            "sinceStartSec": 2.678571429,
+            "pos": 10,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 11,
+            "eighth": 11,
+            "beatFloat": 5.5,
+            "timeSec": 3.076428571,
+            "sinceStartSec": 2.946428571,
+            "pos": 11,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 12,
+            "eighth": 12,
+            "beatFloat": 6,
+            "timeSec": 3.344285714,
+            "sinceStartSec": 3.214285714,
+            "pos": 12,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 13,
+            "eighth": 13,
+            "beatFloat": 6.5,
+            "timeSec": 3.612142857,
+            "sinceStartSec": 3.482142857,
+            "pos": 13,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 14,
+            "eighth": 14,
+            "beatFloat": 7,
+            "timeSec": 3.88,
+            "sinceStartSec": 3.75,
+            "pos": 14,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 15,
+            "eighth": 15,
+            "beatFloat": 7.5,
+            "timeSec": 4.147857143,
+            "sinceStartSec": 4.017857143,
+            "pos": 15,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          }
+        ],
+        "spanSec": 4.017857143,
+        "notesPerSec": 9.457778,
+        "notesPerSecByType": {
+          "kick": 1.991111,
+          "snare": 0.497778,
+          "hihat": 3.982222,
+          "bass": 0.995556,
+          "lead": 1.991111
+        },
+        "lookaheadSec": 0.2,
+        "scheduleStepSec": 0.267857143
+      }
+    },
+    {
+      "id": "BPM-128",
+      "group": "beats8",
+      "bpm": 128,
+      "name": "128 BPM: восемь битов вперёд, шаг, частота нот",
+      "data": {
+        "bpm": 128,
+        "beatTimeSec": 0.46875,
+        "eighthStepSec": 0.234375,
+        "startTimeSec": 0.13,
+        "eighthCount": 16,
+        "hits": [
+          {
+            "ordinal": 0,
+            "eighth": 0,
+            "beatFloat": 0,
+            "timeSec": 0.13,
+            "sinceStartSec": 0,
+            "pos": 0,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 1,
+            "eighth": 1,
+            "beatFloat": 0.5,
+            "timeSec": 0.364375,
+            "sinceStartSec": 0.234375,
+            "pos": 1,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 2,
+            "eighth": 2,
+            "beatFloat": 1,
+            "timeSec": 0.59875,
+            "sinceStartSec": 0.46875,
+            "pos": 2,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 3,
+            "eighth": 3,
+            "beatFloat": 1.5,
+            "timeSec": 0.833125,
+            "sinceStartSec": 0.703125,
+            "pos": 3,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 4,
+            "eighth": 4,
+            "beatFloat": 2,
+            "timeSec": 1.0675,
+            "sinceStartSec": 0.9375,
+            "pos": 4,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 5,
+            "eighth": 5,
+            "beatFloat": 2.5,
+            "timeSec": 1.301875,
+            "sinceStartSec": 1.171875,
+            "pos": 5,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 6,
+            "eighth": 6,
+            "beatFloat": 3,
+            "timeSec": 1.53625,
+            "sinceStartSec": 1.40625,
+            "pos": 6,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 7,
+            "eighth": 7,
+            "beatFloat": 3.5,
+            "timeSec": 1.770625,
+            "sinceStartSec": 1.640625,
+            "pos": 7,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 8,
+            "eighth": 8,
+            "beatFloat": 4,
+            "timeSec": 2.005,
+            "sinceStartSec": 1.875,
+            "pos": 8,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 9,
+            "eighth": 9,
+            "beatFloat": 4.5,
+            "timeSec": 2.239375,
+            "sinceStartSec": 2.109375,
+            "pos": 9,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 10,
+            "eighth": 10,
+            "beatFloat": 5,
+            "timeSec": 2.47375,
+            "sinceStartSec": 2.34375,
+            "pos": 10,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 11,
+            "eighth": 11,
+            "beatFloat": 5.5,
+            "timeSec": 2.708125,
+            "sinceStartSec": 2.578125,
+            "pos": 11,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 12,
+            "eighth": 12,
+            "beatFloat": 6,
+            "timeSec": 2.9425,
+            "sinceStartSec": 2.8125,
+            "pos": 12,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 13,
+            "eighth": 13,
+            "beatFloat": 6.5,
+            "timeSec": 3.176875,
+            "sinceStartSec": 3.046875,
+            "pos": 13,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 14,
+            "eighth": 14,
+            "beatFloat": 7,
+            "timeSec": 3.41125,
+            "sinceStartSec": 3.28125,
+            "pos": 14,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 15,
+            "eighth": 15,
+            "beatFloat": 7.5,
+            "timeSec": 3.645625,
+            "sinceStartSec": 3.515625,
+            "pos": 15,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          }
+        ],
+        "spanSec": 3.515625,
+        "notesPerSec": 10.808889,
+        "notesPerSecByType": {
+          "kick": 2.275556,
+          "snare": 0.568889,
+          "hihat": 4.551111,
+          "bass": 1.137778,
+          "lead": 2.275556
+        },
+        "lookaheadSec": 0.2,
+        "scheduleStepSec": 0.234375
+      }
+    },
+    {
+      "id": "BPM-104",
+      "group": "beats8",
+      "bpm": 104,
+      "name": "104 BPM: восемь битов вперёд, шаг, частота нот",
+      "data": {
+        "bpm": 104,
+        "beatTimeSec": 0.576923,
+        "eighthStepSec": 0.288461538,
+        "startTimeSec": 0.13,
+        "eighthCount": 16,
+        "hits": [
+          {
+            "ordinal": 0,
+            "eighth": 0,
+            "beatFloat": 0,
+            "timeSec": 0.13,
+            "sinceStartSec": 0,
+            "pos": 0,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 1,
+            "eighth": 1,
+            "beatFloat": 0.5,
+            "timeSec": 0.418461538,
+            "sinceStartSec": 0.288461538,
+            "pos": 1,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 2,
+            "eighth": 2,
+            "beatFloat": 1,
+            "timeSec": 0.706923077,
+            "sinceStartSec": 0.576923077,
+            "pos": 2,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 3,
+            "eighth": 3,
+            "beatFloat": 1.5,
+            "timeSec": 0.995384615,
+            "sinceStartSec": 0.865384615,
+            "pos": 3,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 4,
+            "eighth": 4,
+            "beatFloat": 2,
+            "timeSec": 1.283846154,
+            "sinceStartSec": 1.153846154,
+            "pos": 4,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 5,
+            "eighth": 5,
+            "beatFloat": 2.5,
+            "timeSec": 1.572307692,
+            "sinceStartSec": 1.442307692,
+            "pos": 5,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 6,
+            "eighth": 6,
+            "beatFloat": 3,
+            "timeSec": 1.860769231,
+            "sinceStartSec": 1.730769231,
+            "pos": 6,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 7,
+            "eighth": 7,
+            "beatFloat": 3.5,
+            "timeSec": 2.149230769,
+            "sinceStartSec": 2.019230769,
+            "pos": 7,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 8,
+            "eighth": 8,
+            "beatFloat": 4,
+            "timeSec": 2.437692308,
+            "sinceStartSec": 2.307692308,
+            "pos": 8,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 9,
+            "eighth": 9,
+            "beatFloat": 4.5,
+            "timeSec": 2.726153846,
+            "sinceStartSec": 2.596153846,
+            "pos": 9,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 10,
+            "eighth": 10,
+            "beatFloat": 5,
+            "timeSec": 3.014615385,
+            "sinceStartSec": 2.884615385,
+            "pos": 10,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 11,
+            "eighth": 11,
+            "beatFloat": 5.5,
+            "timeSec": 3.303076923,
+            "sinceStartSec": 3.173076923,
+            "pos": 11,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 12,
+            "eighth": 12,
+            "beatFloat": 6,
+            "timeSec": 3.591538462,
+            "sinceStartSec": 3.461538462,
+            "pos": 12,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 13,
+            "eighth": 13,
+            "beatFloat": 6.5,
+            "timeSec": 3.88,
+            "sinceStartSec": 3.75,
+            "pos": 13,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 14,
+            "eighth": 14,
+            "beatFloat": 7,
+            "timeSec": 4.168461538,
+            "sinceStartSec": 4.038461538,
+            "pos": 14,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 15,
+            "eighth": 15,
+            "beatFloat": 7.5,
+            "timeSec": 4.456923077,
+            "sinceStartSec": 4.326923077,
+            "pos": 15,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          }
+        ],
+        "spanSec": 4.326923077,
+        "notesPerSec": 8.782222,
+        "notesPerSecByType": {
+          "kick": 1.848889,
+          "snare": 0.462222,
+          "hihat": 3.697778,
+          "bass": 0.924444,
+          "lead": 1.848889
+        },
+        "lookaheadSec": 0.2,
+        "scheduleStepSec": 0.288461538
+      }
+    },
+    {
+      "id": "BPM-144",
+      "group": "beats8",
+      "bpm": 144,
+      "name": "144 BPM: восемь битов вперёд, шаг, частота нот",
+      "data": {
+        "bpm": 144,
+        "beatTimeSec": 0.416667,
+        "eighthStepSec": 0.208333333,
+        "startTimeSec": 0.13,
+        "eighthCount": 16,
+        "hits": [
+          {
+            "ordinal": 0,
+            "eighth": 0,
+            "beatFloat": 0,
+            "timeSec": 0.13,
+            "sinceStartSec": 0,
+            "pos": 0,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 1,
+            "eighth": 1,
+            "beatFloat": 0.5,
+            "timeSec": 0.338333333,
+            "sinceStartSec": 0.208333333,
+            "pos": 1,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 2,
+            "eighth": 2,
+            "beatFloat": 1,
+            "timeSec": 0.546666667,
+            "sinceStartSec": 0.416666667,
+            "pos": 2,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 3,
+            "eighth": 3,
+            "beatFloat": 1.5,
+            "timeSec": 0.755,
+            "sinceStartSec": 0.625,
+            "pos": 3,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 4,
+            "eighth": 4,
+            "beatFloat": 2,
+            "timeSec": 0.963333333,
+            "sinceStartSec": 0.833333333,
+            "pos": 4,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 5,
+            "eighth": 5,
+            "beatFloat": 2.5,
+            "timeSec": 1.171666667,
+            "sinceStartSec": 1.041666667,
+            "pos": 5,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 6,
+            "eighth": 6,
+            "beatFloat": 3,
+            "timeSec": 1.38,
+            "sinceStartSec": 1.25,
+            "pos": 6,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 7,
+            "eighth": 7,
+            "beatFloat": 3.5,
+            "timeSec": 1.588333333,
+            "sinceStartSec": 1.458333333,
+            "pos": 7,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 8,
+            "eighth": 8,
+            "beatFloat": 4,
+            "timeSec": 1.796666667,
+            "sinceStartSec": 1.666666667,
+            "pos": 8,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 9,
+            "eighth": 9,
+            "beatFloat": 4.5,
+            "timeSec": 2.005,
+            "sinceStartSec": 1.875,
+            "pos": 9,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 10,
+            "eighth": 10,
+            "beatFloat": 5,
+            "timeSec": 2.213333333,
+            "sinceStartSec": 2.083333333,
+            "pos": 10,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 11,
+            "eighth": 11,
+            "beatFloat": 5.5,
+            "timeSec": 2.421666667,
+            "sinceStartSec": 2.291666667,
+            "pos": 11,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 12,
+            "eighth": 12,
+            "beatFloat": 6,
+            "timeSec": 2.63,
+            "sinceStartSec": 2.5,
+            "pos": 12,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 13,
+            "eighth": 13,
+            "beatFloat": 6.5,
+            "timeSec": 2.838333333,
+            "sinceStartSec": 2.708333333,
+            "pos": 13,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 14,
+            "eighth": 14,
+            "beatFloat": 7,
+            "timeSec": 3.046666667,
+            "sinceStartSec": 2.916666667,
+            "pos": 14,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 15,
+            "eighth": 15,
+            "beatFloat": 7.5,
+            "timeSec": 3.255,
+            "sinceStartSec": 3.125,
+            "pos": 15,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          }
+        ],
+        "spanSec": 3.125,
+        "notesPerSec": 12.16,
+        "notesPerSecByType": {
+          "kick": 2.56,
+          "snare": 0.64,
+          "hihat": 5.12,
+          "bass": 1.28,
+          "lead": 2.56
+        },
+        "lookaheadSec": 0.2,
+        "scheduleStepSec": 0.208333333
+      }
+    },
+    {
+      "id": "BPM-124",
+      "group": "beats8",
+      "bpm": 124,
+      "name": "124 BPM: восемь битов вперёд, шаг, частота нот",
+      "data": {
+        "bpm": 124,
+        "beatTimeSec": 0.483871,
+        "eighthStepSec": 0.241935484,
+        "startTimeSec": 0.13,
+        "eighthCount": 16,
+        "hits": [
+          {
+            "ordinal": 0,
+            "eighth": 0,
+            "beatFloat": 0,
+            "timeSec": 0.13,
+            "sinceStartSec": 0,
+            "pos": 0,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 1,
+            "eighth": 1,
+            "beatFloat": 0.5,
+            "timeSec": 0.371935484,
+            "sinceStartSec": 0.241935484,
+            "pos": 1,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 2,
+            "eighth": 2,
+            "beatFloat": 1,
+            "timeSec": 0.613870968,
+            "sinceStartSec": 0.483870968,
+            "pos": 2,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 3,
+            "eighth": 3,
+            "beatFloat": 1.5,
+            "timeSec": 0.855806452,
+            "sinceStartSec": 0.725806452,
+            "pos": 3,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 4,
+            "eighth": 4,
+            "beatFloat": 2,
+            "timeSec": 1.097741935,
+            "sinceStartSec": 0.967741935,
+            "pos": 4,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 5,
+            "eighth": 5,
+            "beatFloat": 2.5,
+            "timeSec": 1.339677419,
+            "sinceStartSec": 1.209677419,
+            "pos": 5,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 6,
+            "eighth": 6,
+            "beatFloat": 3,
+            "timeSec": 1.581612903,
+            "sinceStartSec": 1.451612903,
+            "pos": 6,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 7,
+            "eighth": 7,
+            "beatFloat": 3.5,
+            "timeSec": 1.823548387,
+            "sinceStartSec": 1.693548387,
+            "pos": 7,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 8,
+            "eighth": 8,
+            "beatFloat": 4,
+            "timeSec": 2.065483871,
+            "sinceStartSec": 1.935483871,
+            "pos": 8,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 9,
+            "eighth": 9,
+            "beatFloat": 4.5,
+            "timeSec": 2.307419355,
+            "sinceStartSec": 2.177419355,
+            "pos": 9,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 10,
+            "eighth": 10,
+            "beatFloat": 5,
+            "timeSec": 2.549354839,
+            "sinceStartSec": 2.419354839,
+            "pos": 10,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 11,
+            "eighth": 11,
+            "beatFloat": 5.5,
+            "timeSec": 2.791290323,
+            "sinceStartSec": 2.661290323,
+            "pos": 11,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 12,
+            "eighth": 12,
+            "beatFloat": 6,
+            "timeSec": 3.033225806,
+            "sinceStartSec": 2.903225806,
+            "pos": 12,
+            "kick": true,
+            "snare": true,
+            "hihatVol": 0.22,
+            "bass": true,
+            "lead": true
+          },
+          {
+            "ordinal": 13,
+            "eighth": 13,
+            "beatFloat": 6.5,
+            "timeSec": 3.27516129,
+            "sinceStartSec": 3.14516129,
+            "pos": 13,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          },
+          {
+            "ordinal": 14,
+            "eighth": 14,
+            "beatFloat": 7,
+            "timeSec": 3.517096774,
+            "sinceStartSec": 3.387096774,
+            "pos": 14,
+            "kick": true,
+            "snare": false,
+            "hihatVol": 0.22,
+            "bass": false,
+            "lead": true
+          },
+          {
+            "ordinal": 15,
+            "eighth": 15,
+            "beatFloat": 7.5,
+            "timeSec": 3.759032258,
+            "sinceStartSec": 3.629032258,
+            "pos": 15,
+            "kick": false,
+            "snare": false,
+            "hihatVol": 0.1,
+            "bass": false,
+            "lead": false
+          }
+        ],
+        "spanSec": 3.629032258,
+        "notesPerSec": 10.471111,
+        "notesPerSecByType": {
+          "kick": 2.204444,
+          "snare": 0.551111,
+          "hihat": 4.408889,
+          "bass": 1.102222,
+          "lead": 2.204444
+        },
+        "lookaheadSec": 0.2,
+        "scheduleStepSec": 0.241935484
+      }
+    },
+    {
+      "id": "SW-112-128",
+      "group": "switchBeat5",
+      "fromBpm": 112,
+      "toBpm": 128,
+      "name": "смена 112->128 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 112,
+        "toBpm": 128,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.808571429,
+        "before": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 0.397857143,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.83,
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.234375,
+        "observedNextEighthStepSec": 0.267857143,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-112-104",
+      "group": "switchBeat5",
+      "fromBpm": 112,
+      "toBpm": 104,
+      "name": "смена 112->104 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 112,
+        "toBpm": 104,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.808571429,
+        "before": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 0.397857143,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.83,
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.288462,
+        "observedNextEighthStepSec": 0.267857143,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-112-144",
+      "group": "switchBeat5",
+      "fromBpm": 112,
+      "toBpm": 144,
+      "name": "смена 112->144 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 112,
+        "toBpm": 144,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.808571429,
+        "before": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 0.397857143,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.83,
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.208333,
+        "observedNextEighthStepSec": 0.267857143,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-112-124",
+      "group": "switchBeat5",
+      "fromBpm": 112,
+      "toBpm": 124,
+      "name": "смена 112->124 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 112,
+        "toBpm": 124,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.808571429,
+        "before": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 0.397857143,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.83,
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.241935,
+        "observedNextEighthStepSec": 0.267857143,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.076428571,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-128-112",
+      "group": "switchBeat5",
+      "fromBpm": 128,
+      "toBpm": 112,
+      "name": "смена 128->112 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 128,
+        "toBpm": 112,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.47375,
+        "before": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 0.364375,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.48,
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.267857,
+        "observedNextEighthStepSec": 0.234375,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-128-104",
+      "group": "switchBeat5",
+      "fromBpm": 128,
+      "toBpm": 104,
+      "name": "смена 128->104 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 128,
+        "toBpm": 104,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.47375,
+        "before": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 0.364375,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.48,
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.288462,
+        "observedNextEighthStepSec": 0.234375,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-128-144",
+      "group": "switchBeat5",
+      "fromBpm": 128,
+      "toBpm": 144,
+      "name": "смена 128->144 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 128,
+        "toBpm": 144,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.47375,
+        "before": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 0.364375,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.48,
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.208333,
+        "observedNextEighthStepSec": 0.234375,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-128-124",
+      "group": "switchBeat5",
+      "fromBpm": 128,
+      "toBpm": 124,
+      "name": "смена 128->124 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 128,
+        "toBpm": 124,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.47375,
+        "before": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 0.364375,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.48,
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.241935,
+        "observedNextEighthStepSec": 0.234375,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.708125,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-104-112",
+      "group": "switchBeat5",
+      "fromBpm": 104,
+      "toBpm": 112,
+      "name": "смена 104->112 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 104,
+        "toBpm": 112,
+        "switchAtBeat": 5,
+        "switchAtSec": 3.014615385,
+        "before": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 0.418461538,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 3.03,
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.267857,
+        "observedNextEighthStepSec": 0.288461538,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-104-128",
+      "group": "switchBeat5",
+      "fromBpm": 104,
+      "toBpm": 128,
+      "name": "смена 104->128 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 104,
+        "toBpm": 128,
+        "switchAtBeat": 5,
+        "switchAtSec": 3.014615385,
+        "before": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 0.418461538,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 3.03,
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.234375,
+        "observedNextEighthStepSec": 0.288461538,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-104-144",
+      "group": "switchBeat5",
+      "fromBpm": 104,
+      "toBpm": 144,
+      "name": "смена 104->144 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 104,
+        "toBpm": 144,
+        "switchAtBeat": 5,
+        "switchAtSec": 3.014615385,
+        "before": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 0.418461538,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 3.03,
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.208333,
+        "observedNextEighthStepSec": 0.288461538,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-104-124",
+      "group": "switchBeat5",
+      "fromBpm": 104,
+      "toBpm": 124,
+      "name": "смена 104->124 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 104,
+        "toBpm": 124,
+        "switchAtBeat": 5,
+        "switchAtSec": 3.014615385,
+        "before": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 0.418461538,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 3.03,
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.241935,
+        "observedNextEighthStepSec": 0.288461538,
+        "resumeFrom": {
+          "nextNoteTimeSec": 3.303076923,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-144-112",
+      "group": "switchBeat5",
+      "fromBpm": 144,
+      "toBpm": 112,
+      "name": "смена 144->112 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 144,
+        "toBpm": 112,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.213333333,
+        "before": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 0.338333333,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.23,
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "eventsPlanned": 28
+        },
+        "after": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.267857,
+        "observedNextEighthStepSec": 0.208333333,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-144-128",
+      "group": "switchBeat5",
+      "fromBpm": 144,
+      "toBpm": 128,
+      "name": "смена 144->128 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 144,
+        "toBpm": 128,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.213333333,
+        "before": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 0.338333333,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.23,
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "eventsPlanned": 28
+        },
+        "after": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.234375,
+        "observedNextEighthStepSec": 0.208333333,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-144-104",
+      "group": "switchBeat5",
+      "fromBpm": 144,
+      "toBpm": 104,
+      "name": "смена 144->104 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 144,
+        "toBpm": 104,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.213333333,
+        "before": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 0.338333333,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.23,
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "eventsPlanned": 28
+        },
+        "after": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.288462,
+        "observedNextEighthStepSec": 0.208333333,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-144-124",
+      "group": "switchBeat5",
+      "fromBpm": 144,
+      "toBpm": 124,
+      "name": "смена 144->124 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 144,
+        "toBpm": 124,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.213333333,
+        "before": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 0.338333333,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.23,
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "eventsPlanned": 28
+        },
+        "after": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.241935,
+        "observedNextEighthStepSec": 0.208333333,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.63,
+          "currentEighth": 12,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-124-112",
+      "group": "switchBeat5",
+      "fromBpm": 124,
+      "toBpm": 112,
+      "name": "смена 124->112 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 124,
+        "toBpm": 112,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.549354839,
+        "before": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 0.371935484,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.58,
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 112,
+          "beatTimeSec": 0.535714,
+          "eighthStepSec": 0.267857,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.267857,
+        "observedNextEighthStepSec": 0.241935484,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-124-128",
+      "group": "switchBeat5",
+      "fromBpm": 124,
+      "toBpm": 128,
+      "name": "смена 124->128 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 124,
+        "toBpm": 128,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.549354839,
+        "before": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 0.371935484,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.58,
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 128,
+          "beatTimeSec": 0.46875,
+          "eighthStepSec": 0.234375,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.234375,
+        "observedNextEighthStepSec": 0.241935484,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-124-104",
+      "group": "switchBeat5",
+      "fromBpm": 124,
+      "toBpm": 104,
+      "name": "смена 124->104 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 124,
+        "toBpm": 104,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.549354839,
+        "before": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 0.371935484,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.58,
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 104,
+          "beatTimeSec": 0.576923,
+          "eighthStepSec": 0.288462,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.288462,
+        "observedNextEighthStepSec": 0.241935484,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "SW-124-144",
+      "group": "switchBeat5",
+      "fromBpm": 124,
+      "toBpm": 144,
+      "name": "смена 124->144 BPM на 5-м бите",
+      "data": {
+        "fromBpm": 124,
+        "toBpm": 144,
+        "switchAtBeat": 5,
+        "switchAtSec": 2.549354839,
+        "before": {
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 0.371935484,
+          "currentEighth": 1
+        },
+        "atSwitch": {
+          "clockSec": 2.58,
+          "bpm": 124,
+          "beatTimeSec": 0.483871,
+          "eighthStepSec": 0.241935,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "eventsPlanned": 27
+        },
+        "after": {
+          "bpm": 144,
+          "beatTimeSec": 0.416667,
+          "eighthStepSec": 0.208333,
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13
+        },
+        "newEighthStepSec": 0.208333,
+        "observedNextEighthStepSec": 0.241935484,
+        "resumeFrom": {
+          "nextNoteTimeSec": 2.791290323,
+          "currentEighth": 11,
+          "startTimeSec": 0.13,
+          "note": "setBPM меняет только bpm и beatTime; startTime/nextNoteTime/currentEighth остаются прежними (01-music.js:103)"
+        }
+      }
+    },
+    {
+      "id": "CLAMP-60",
+      "group": "clamp",
+      "inputBpm": 60,
+      "name": "граница/кламп 60 BPM",
+      "data": {
+        "inputBpm": 60,
+        "clampedBpm": 60,
+        "beatTimeSec": 1,
+        "eighthStepSec": 0.5,
+        "configBpm": 60,
+        "configSpeed": 200,
+        "tempoK": 0.46875,
+        "gravity": null
+      }
+    },
+    {
+      "id": "CLAMP-300",
+      "group": "clamp",
+      "inputBpm": 300,
+      "name": "граница/кламп 300 BPM",
+      "data": {
+        "inputBpm": 300,
+        "clampedBpm": 300,
+        "beatTimeSec": 0.2,
+        "eighthStepSec": 0.1,
+        "configBpm": 300,
+        "configSpeed": 1000,
+        "tempoK": 2.34375,
+        "gravity": null
+      }
+    },
+    {
+      "id": "CLAMP-59",
+      "group": "clamp",
+      "inputBpm": 59,
+      "name": "граница/кламп 59 BPM",
+      "data": {
+        "inputBpm": 59,
+        "clampedBpm": 60,
+        "beatTimeSec": 1,
+        "eighthStepSec": 0.5,
+        "configBpm": 60,
+        "configSpeed": 200,
+        "tempoK": 0.46875,
+        "gravity": null
+      }
+    },
+    {
+      "id": "CLAMP-301",
+      "group": "clamp",
+      "inputBpm": 301,
+      "name": "граница/кламп 301 BPM",
+      "data": {
+        "inputBpm": 301,
+        "clampedBpm": 300,
+        "beatTimeSec": 0.2,
+        "eighthStepSec": 0.1,
+        "configBpm": 300,
+        "configSpeed": 1000,
+        "tempoK": 2.34375,
+        "gravity": null
+      }
+    },
+    {
+      "id": "CLAMP-0",
+      "group": "clamp",
+      "inputBpm": 0,
+      "name": "граница/кламп 0 BPM",
+      "data": {
+        "inputBpm": 0,
+        "clampedBpm": 128,
+        "beatTimeSec": 0.46875,
+        "eighthStepSec": 0.234375,
+        "configBpm": 128,
+        "configSpeed": 426.666667,
+        "tempoK": 1,
+        "gravity": null
+      }
+    },
+    {
+      "id": "CLAMP--50",
+      "group": "clamp",
+      "inputBpm": -50,
+      "name": "граница/кламп -50 BPM",
+      "data": {
+        "inputBpm": -50,
+        "clampedBpm": 60,
+        "beatTimeSec": 1,
+        "eighthStepSec": 0.5,
+        "configBpm": 60,
+        "configSpeed": 200,
+        "tempoK": 0.46875,
+        "gravity": null
+      }
+    },
+    {
+      "id": "FADE-112",
+      "group": "layerFade",
+      "bpm": 112,
+      "name": "112 BPM: taу фэйда слоя 0.25 доли",
+      "data": {
+        "bpm": 112,
+        "beatTimeSec": 0.535714,
+        "fadeBeats": 0.25,
+        "formulaTau": "max(0.01, fadeBeats * beatTime / 3) (01-music.js:283)",
+        "tauSec": 0.044642857,
+        "target": 0.3,
+        "whenSec": 0.565714286
+      }
+    },
+    {
+      "id": "FADE-128",
+      "group": "layerFade",
+      "bpm": 128,
+      "name": "128 BPM: taу фэйда слоя 0.25 доли",
+      "data": {
+        "bpm": 128,
+        "beatTimeSec": 0.46875,
+        "fadeBeats": 0.25,
+        "formulaTau": "max(0.01, fadeBeats * beatTime / 3) (01-music.js:283)",
+        "tauSec": 0.0390625,
+        "target": 0.3,
+        "whenSec": 0.49875
+      }
+    },
+    {
+      "id": "FADE-104",
+      "group": "layerFade",
+      "bpm": 104,
+      "name": "104 BPM: taу фэйда слоя 0.25 доли",
+      "data": {
+        "bpm": 104,
+        "beatTimeSec": 0.576923,
+        "fadeBeats": 0.25,
+        "formulaTau": "max(0.01, fadeBeats * beatTime / 3) (01-music.js:283)",
+        "tauSec": 0.048076923,
+        "target": 0.3,
+        "whenSec": 0.606923077
+      }
+    },
+    {
+      "id": "FADE-144",
+      "group": "layerFade",
+      "bpm": 144,
+      "name": "144 BPM: taу фэйда слоя 0.25 доли",
+      "data": {
+        "bpm": 144,
+        "beatTimeSec": 0.416667,
+        "fadeBeats": 0.25,
+        "formulaTau": "max(0.01, fadeBeats * beatTime / 3) (01-music.js:283)",
+        "tauSec": 0.034722222,
+        "target": 0.3,
+        "whenSec": 0.446666667
+      }
+    },
+    {
+      "id": "FADE-124",
+      "group": "layerFade",
+      "bpm": 124,
+      "name": "124 BPM: taу фэйда слоя 0.25 доли",
+      "data": {
+        "bpm": 124,
+        "beatTimeSec": 0.483871,
+        "fadeBeats": 0.25,
+        "formulaTau": "max(0.01, fadeBeats * beatTime / 3) (01-music.js:283)",
+        "tauSec": 0.040322581,
+        "target": 0.3,
+        "whenSec": 0.513870968
+      }
+    },
+    {
+      "id": "PERIOD-112",
+      "group": "periodConsistency",
+      "bpm": 112,
+      "name": "112 BPM: согласованность с music-reference",
+      "data": {
+        "bpm": 112,
+        "beatTimeSec": 0.535714,
+        "eighthSec": 0.267857,
+        "loopSeconds": 60,
+        "loopSamples": 2646000,
+        "eventCount": 532,
+        "countByType": {
+          "bass": 56,
+          "hihat": 224,
+          "kick": 112,
+          "lead": 112,
+          "snare": 28
+        },
+        "periodCheck": {
+          "eighths": 224,
+          "distinctSlots": 224,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "PERIOD-128",
+      "group": "periodConsistency",
+      "bpm": 128,
+      "name": "128 BPM: согласованность с music-reference",
+      "data": {
+        "bpm": 128,
+        "beatTimeSec": 0.46875,
+        "eighthSec": 0.234375,
+        "loopSeconds": 52.5,
+        "loopSamples": 2315250,
+        "eventCount": 532,
+        "countByType": {
+          "bass": 56,
+          "hihat": 224,
+          "kick": 112,
+          "lead": 112,
+          "snare": 28
+        },
+        "periodCheck": {
+          "eighths": 224,
+          "distinctSlots": 224,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "PERIOD-104",
+      "group": "periodConsistency",
+      "bpm": 104,
+      "name": "104 BPM: согласованность с music-reference",
+      "data": {
+        "bpm": 104,
+        "beatTimeSec": 0.576923,
+        "eighthSec": 0.288462,
+        "loopSeconds": 64.615385,
+        "loopSamples": 2849538,
+        "eventCount": 532,
+        "countByType": {
+          "bass": 56,
+          "hihat": 224,
+          "kick": 112,
+          "lead": 112,
+          "snare": 28
+        },
+        "periodCheck": {
+          "eighths": 224,
+          "distinctSlots": 224,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "PERIOD-144",
+      "group": "periodConsistency",
+      "bpm": 144,
+      "name": "144 BPM: согласованность с music-reference",
+      "data": {
+        "bpm": 144,
+        "beatTimeSec": 0.416667,
+        "eighthSec": 0.208333,
+        "loopSeconds": 46.666667,
+        "loopSamples": 2058000,
+        "eventCount": 532,
+        "countByType": {
+          "bass": 56,
+          "hihat": 224,
+          "kick": 112,
+          "lead": 112,
+          "snare": 28
+        },
+        "periodCheck": {
+          "eighths": 224,
+          "distinctSlots": 224,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "PERIOD-124",
+      "group": "periodConsistency",
+      "bpm": 124,
+      "name": "124 BPM: согласованность с music-reference",
+      "data": {
+        "bpm": 124,
+        "beatTimeSec": 0.483871,
+        "eighthSec": 0.241935,
+        "loopSeconds": 54.193548,
+        "loopSamples": 2389935,
+        "eventCount": 532,
+        "countByType": {
+          "bass": 56,
+          "hihat": 224,
+          "kick": 112,
+          "lead": 112,
+          "snare": 28
+        },
+        "periodCheck": {
+          "eighths": 224,
+          "distinctSlots": 224,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "LEVEL-dust",
+      "group": "levelMeta",
+      "bpm": 112,
+      "name": "уровень ПУСТЫНЯ: BPM и трек",
+      "data": {
+        "id": "dust",
+        "name": "ПУСТЫНЯ",
+        "bpm": 112,
+        "music": "pustyea-112.mp3",
+        "subtitle": "разминка · 112 BPM",
+        "beatTimeSec": 0.535714,
+        "eighthSec": 0.267857,
+        "speedPxPerSec": 373.333333,
+        "tempoK": 0.875
+      }
+    },
+    {
+      "id": "LEVEL-pochinki",
+      "group": "levelMeta",
+      "bpm": 104,
+      "name": "уровень ЛЕС: BPM и трек",
+      "data": {
+        "id": "pochinki",
+        "name": "ЛЕС",
+        "bpm": 104,
+        "music": "les-104.mp3",
+        "subtitle": "плотнее · 104 BPM",
+        "beatTimeSec": 0.576923,
+        "eighthSec": 0.288462,
+        "speedPxPerSec": 346.666667,
+        "tempoK": 0.8125
+      }
+    },
+    {
+      "id": "LEVEL-military",
+      "group": "levelMeta",
+      "bpm": 144,
+      "name": "уровень ЗАВОД: BPM и трек",
+      "data": {
+        "id": "military",
+        "name": "ЗАВОД",
+        "bpm": 144,
+        "music": "military-144.mp3",
+        "subtitle": "жёстко · 144 BPM",
+        "beatTimeSec": 0.416667,
+        "eighthSec": 0.208333,
+        "speedPxPerSec": 480,
+        "tempoK": 1.125
+      }
+    },
+    {
+      "id": "LEVEL-school",
+      "group": "levelMeta",
+      "bpm": 124,
+      "name": "уровень ШКОЛА: BPM и трек",
+      "data": {
+        "id": "school",
+        "name": "ШКОЛА",
+        "bpm": 124,
+        "music": "school-124.mp3",
+        "subtitle": "финал · 124 BPM",
+        "beatTimeSec": 0.483871,
+        "eighthSec": 0.241935,
+        "speedPxPerSec": 413.333333,
+        "tempoK": 0.96875
+      }
+    }
+  ],
+  "sha256": "a689f29249d03fb6fe937960b29815e46c628f83d8c2e914bc2b6e80b9c51eab"
+}

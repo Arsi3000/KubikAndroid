@@ -1,0 +1,149 @@
+{
+  "format": "kubik-music-tempos-reference/1",
+  "purpose": "Блок tempos + periodCheck, извлечённые из music-reference.json без правки чисел",
+  "source": "tools/music/music-reference.json",
+  "sampleRate": 44100,
+  "model": {
+    "beatTimeSec": "60 / BPM (01-music.js:10,103)",
+    "eighthSec": "beatTime / 2 = 30 / BPM (01-music.js:247,418)",
+    "positionFromTime": "eighthFloat = (now - startTime) / (beatTime / 2); currentEighth = ceil(eighthFloat - 1e-6); nextNoteTime = startTime + currentEighth / 2 * beatTime (01-music.js:247-249, 412-414)",
+    "beatFromAudio": "beat = currentTime * levelBpm / 60 (01-music.js:66); fallback: beat += dt * levelBpm / 60 (01-music.js:69)",
+    "levelBeatToGame": "fromBeat = pausedElapsed * CONFIG.BPM / 60 (04-loop.js:66); startTime = musicStart + offsetSec (04-loop.js:19)",
+    "pattern": "pos = eighth % 16; bar = floor(pos/2) + floor(currentEighth/32); lead note = scale[bar % 7] (01-music.js:424,475-476)",
+    "loopPeriod": "L = 224 eighths = least common multiple of 16 (pos), 32 (bar step) and 7 (bar%7): L multiple of 16 and L/32 multiple of 7 => 224 (docs/ГРАБЛИ-И-ОШИБКИ.md:362-364)",
+    "eighthsPerBar": 8,
+    "eighthsPerPhrase": 16,
+    "eighthsPerLeadBar": 32,
+    "barsInLoop": 7
+  },
+  "tempos": [
+    {
+      "bpm": 128,
+      "level": null,
+      "tempo": {
+        "beatTimeSec": 0.46875,
+        "eighthSec": 0.234375,
+        "eighthFloat": 0.234375
+      },
+      "loop": {
+        "eighths": 224,
+        "beats": 112,
+        "barsOfFourBeats": 28,
+        "seconds": 52.5,
+        "samples44100": 2315250,
+        "eighthsUntilRepeat": 224
+      }
+    },
+    {
+      "bpm": 112,
+      "level": {
+        "id": "dust",
+        "name": "ПУСТЫНЯ",
+        "music": "pustyea-112.mp3"
+      },
+      "tempo": {
+        "beatTimeSec": 0.535714,
+        "eighthSec": 0.267857,
+        "eighthFloat": 0.26785714285714285
+      },
+      "loop": {
+        "eighths": 224,
+        "beats": 112,
+        "barsOfFourBeats": 28,
+        "seconds": 60,
+        "samples44100": 2646000,
+        "eighthsUntilRepeat": 224
+      }
+    },
+    {
+      "bpm": 104,
+      "level": {
+        "id": "pochinki",
+        "name": "ЛЕС",
+        "music": "les-104.mp3"
+      },
+      "tempo": {
+        "beatTimeSec": 0.576923,
+        "eighthSec": 0.288462,
+        "eighthFloat": 0.28846153846153844
+      },
+      "loop": {
+        "eighths": 224,
+        "beats": 112,
+        "barsOfFourBeats": 28,
+        "seconds": 64.615385,
+        "samples44100": 2849538,
+        "eighthsUntilRepeat": 224
+      }
+    },
+    {
+      "bpm": 144,
+      "level": {
+        "id": "military",
+        "name": "ЗАВОД",
+        "music": "military-144.mp3"
+      },
+      "tempo": {
+        "beatTimeSec": 0.416667,
+        "eighthSec": 0.208333,
+        "eighthFloat": 0.20833333333333334
+      },
+      "loop": {
+        "eighths": 224,
+        "beats": 112,
+        "barsOfFourBeats": 28,
+        "seconds": 46.666667,
+        "samples44100": 2058000,
+        "eighthsUntilRepeat": 224
+      }
+    },
+    {
+      "bpm": 124,
+      "level": {
+        "id": "school",
+        "name": "ШКОЛА",
+        "music": "school-124.mp3"
+      },
+      "tempo": {
+        "beatTimeSec": 0.483871,
+        "eighthSec": 0.241935,
+        "eighthFloat": 0.24193548387096775
+      },
+      "loop": {
+        "eighths": 224,
+        "beats": 112,
+        "barsOfFourBeats": 28,
+        "seconds": 54.193548,
+        "samples44100": 2389935,
+        "eighthsUntilRepeat": 224
+      }
+    }
+  ],
+  "periodCheck": {
+    "104": {
+      "eighths": 224,
+      "distinctSlots": 224,
+      "ok": true
+    },
+    "112": {
+      "eighths": 224,
+      "distinctSlots": 224,
+      "ok": true
+    },
+    "124": {
+      "eighths": 224,
+      "distinctSlots": 224,
+      "ok": true
+    },
+    "128": {
+      "eighths": 224,
+      "distinctSlots": 224,
+      "ok": true
+    },
+    "144": {
+      "eighths": 224,
+      "distinctSlots": 224,
+      "ok": true
+    }
+  }
+}

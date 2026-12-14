@@ -1,0 +1,943 @@
+{
+  "format": "kubik-practice-reference/2",
+  "purpose": "Эталон практики и чекпоинтов Kubik, снятый прогоном оригинального JS через node:vm",
+  "generation": {
+    "method": "executed original 03-fx.js / 06-physics.js via node:vm; expectations are NOT handwritten",
+    "generator": "tools/practice/gen-practice-reference.js",
+    "runtime": "tools/practice/practice-runtime.js",
+    "harness": "tools/practice/practice-harness.js",
+    "node": "v24.23.0",
+    "generatedAtUTC": "2026-12-18T14:14:07.920Z",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/06-physics/06-physics.js",
+          "sha256": "f94b8ad9fa8313526c9123704133f5464397a0195857dc6da94207e516736af6",
+          "bytes": 46157
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/04-loop/04-loop.js",
+          "sha256": "a03ab6ba66b37732e1729c72e222b5d496ae020de14a13d9ed4ddfc97fb94020",
+          "bytes": 2690
+        }
+      ],
+      "config": {
+        "pixelsPerBeat": 200,
+        "blockUnit": 44,
+        "BPM": 128,
+        "playerSize": 44,
+        "miniScale": 0.6,
+        "blockBeat": 0.22
+      },
+      "extracted": {
+        "03-fx.js": [
+          "CHECKPOINT_EVERY",
+          "SPEED_STEPS",
+          "LOCATION_PRESETS",
+          "LEVEL_DATA",
+          "normalizeObject",
+          "buildLevel",
+          "buildCheckpoints",
+          "updatePracticeUI",
+          "snapshotMode",
+          "checkpointIndexAtBeat",
+          "speedAtBeat",
+          "modeAtBeat",
+          "applyPlayerSize",
+          "resetPlayer"
+        ],
+        "06-physics.js": [
+          "die",
+          "processRespawn"
+        ],
+        "02-dom-state.js": [
+          "CONFIG",
+          "newBuffs"
+        ],
+        "04-loop.js": [
+          "startRun"
+        ]
+      }
+    }
+  },
+  "schema": {
+    "input.beats": "число = явный чекпоинт; объект {beat,mode?,speed?} = портал",
+    "input.beat": "бит, для которого вычисляется индекс чекпоинта",
+    "input.player": "{mode,gravityDir,vy?,activeBuffs?} — состояние до респавна",
+    "expected.checkpoints": "итог buildCheckpoints() из оригинального кода",
+    "expected.index": "результат checkpointIndexAtBeat(beat) из оригинального кода",
+    "expected.playerAfter": "состояние игрока после resetPlayer(fromBeat, snapshot)"
+  },
+  "steps": [
+    {
+      "id": "A01",
+      "input": {
+        "beats": [],
+        "beat": 0,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "input": {
+        "beats": [],
+        "beat": 8,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 1600,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 10,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A03",
+      "input": {
+        "beats": [],
+        "beat": 8.0000005,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 1600,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 10.0000005,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A04",
+      "input": {
+        "beats": [],
+        "beat": 7.999,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "A05",
+      "input": {
+        "beats": [],
+        "beat": 24,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24,
+          32
+        ],
+        "index": 2,
+        "playerAfter": {
+          "x": 4800,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 26,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A06",
+      "input": {
+        "beats": [],
+        "beat": 100,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "index": 11,
+        "playerAfter": {
+          "x": 19200,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 102,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "input": {
+        "beats": [],
+        "beat": -5,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "A08",
+      "input": {
+        "beats": [
+          {
+            "beat": 20,
+            "mode": "ship"
+          }
+        ],
+        "beat": 20,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          21,
+          24
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 3200,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 22,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "input": {
+        "beats": [
+          {
+            "beat": 30,
+            "speed": "fast"
+          }
+        ],
+        "beat": 31,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24,
+          31,
+          32,
+          40
+        ],
+        "index": 3,
+        "playerAfter": {
+          "x": 6200,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 33,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A10",
+      "input": {
+        "beats": [
+          {
+            "beat": 12.2,
+            "mode": "ball"
+          }
+        ],
+        "beat": 13,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          14,
+          16,
+          24
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 1600,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 15,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "input": {
+        "beats": [
+          5,
+          17,
+          33
+        ],
+        "beat": 20,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          5,
+          17,
+          33
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 3400,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 22,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A12",
+      "input": {
+        "beats": [
+          8,
+          8,
+          0,
+          -3,
+          40.5
+        ],
+        "beat": 40,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          40.5
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 1600,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 42,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A13",
+      "input": {
+        "beats": [
+          30,
+          10,
+          20
+        ],
+        "beat": 25,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          10,
+          20,
+          30
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 4000,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 27,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "A14",
+      "input": {
+        "beats": [
+          1
+        ],
+        "beat": 0,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          1
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "A15",
+      "input": {
+        "beats": [
+          {
+            "beat": 20,
+            "mode": "cube"
+          },
+          5,
+          17
+        ],
+        "beat": 18,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          5,
+          17
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 3400,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 20,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "input": {
+        "beats": [
+          10,
+          20,
+          30
+        ],
+        "beat": 20,
+        "player": {
+          "mode": "ship",
+          "gravityDir": -1,
+          "vy": 5,
+          "activeBuffs": {
+            "core": 2
+          }
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          10,
+          20,
+          30
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 4000,
+          "y": 0,
+          "vy": 0,
+          "mode": "ship",
+          "gravityDir": -1,
+          "invulnUntil": 22,
+          "alive": true,
+          "activeBuffs": {
+            "core": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "input": {
+        "beats": [
+          10,
+          20,
+          30
+        ],
+        "beat": 15,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          10,
+          20,
+          30
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 2000,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 17,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "input": {
+        "beats": [],
+        "beat": 0,
+        "player": {
+          "mode": "ship",
+          "gravityDir": -1,
+          "activeBuffs": {
+            "core": 2,
+            "cell": 1
+          }
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "input": {
+        "beats": [
+          10
+        ],
+        "beat": 10,
+        "player": {
+          "mode": "ball",
+          "gravityDir": 1,
+          "vy": 999,
+          "activeBuffs": {
+            "core": 1
+          }
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          10
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 2000,
+          "y": 0,
+          "vy": 0,
+          "mode": "ball",
+          "gravityDir": 1,
+          "invulnUntil": 12,
+          "alive": true,
+          "activeBuffs": {
+            "core": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "input": {
+        "beats": [],
+        "beat": 24,
+        "player": {
+          "mode": "ship",
+          "gravityDir": -1,
+          "activeBuffs": {
+            "core": 3,
+            "cell": 2
+          }
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24,
+          32
+        ],
+        "index": 2,
+        "playerAfter": {
+          "x": 4800,
+          "y": 0,
+          "vy": 0,
+          "mode": "ship",
+          "gravityDir": -1,
+          "invulnUntil": 26,
+          "alive": true,
+          "activeBuffs": {
+            "core": 3,
+            "cell": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "input": {
+        "beats": [
+          10,
+          20
+        ],
+        "beat": 19.999,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          10,
+          20
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 2000,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 21.999,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "input": {
+        "beats": [
+          {
+            "beat": 20,
+            "mode": "ball"
+          },
+          30
+        ],
+        "beat": 30,
+        "player": {
+          "mode": "ship",
+          "gravityDir": -1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          30
+        ],
+        "index": 0,
+        "playerAfter": {
+          "x": 6000,
+          "y": 0,
+          "vy": 0,
+          "mode": "ship",
+          "gravityDir": -1,
+          "invulnUntil": 32,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "input": {
+        "beats": [
+          8,
+          16
+        ],
+        "beat": 16,
+        "player": {
+          "mode": "ufo",
+          "gravityDir": 1,
+          "activeBuffs": {}
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 3200,
+          "y": 0,
+          "vy": 0,
+          "mode": "ufo",
+          "gravityDir": 1,
+          "invulnUntil": 18,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "input": {
+        "beats": [
+          40
+        ],
+        "beat": 5,
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          40
+        ],
+        "index": -1,
+        "playerAfter": {
+          "x": 0,
+          "y": 0,
+          "vy": 0,
+          "mode": "cube",
+          "gravityDir": 1,
+          "invulnUntil": 0,
+          "alive": true,
+          "activeBuffs": {
+            "chip": 0,
+            "key": 0,
+            "core": 0,
+            "cell": 0,
+            "sign": 0,
+            "clover": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "input": {
+        "beats": [],
+        "beat": 16,
+        "player": {
+          "mode": "wave",
+          "gravityDir": -1,
+          "vy": -3
+        }
+      },
+      "expected": {
+        "checkpoints": [
+          8,
+          16,
+          24
+        ],
+        "index": 1,
+        "playerAfter": {
+          "x": 3200,
+          "y": 0,
+          "vy": 0,
+          "mode": "wave",
+          "gravityDir": -1,
+          "invulnUntil": 18,
+          "alive": true,
+          "activeBuffs": {}
+        }
+      }
+    }
+  ]
+}
