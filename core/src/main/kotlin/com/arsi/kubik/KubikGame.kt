@@ -130,6 +130,9 @@ class KubikGame(
     /** До какого игрового времени игрок неуязвим (ядро даёт 0,8 с). */
     private var invulnUntil = 0.0
 
+    /** Кадр, на котором стенд сам «нажимает» экран (`-Dkubik.tap`), -1 — не нажимать. */
+    private var tapFrame = -1
+
     /** Когда гаснет вспышка каждой карточки баффа (ставится при трате заряда). */
     private val buffFlashes = HashMap<String, Double>()
 
@@ -315,6 +318,9 @@ class KubikGame(
         if (System.getProperty("kubik.tutorial") == "1") {
             repeat(2) { tutorial.onDeath(0.0) }
         }
+        // -Dkubik.tap=5 — на кадре 5 сделать тап (down+up), как палец по экрану.
+        // Нужен, чтобы проверять кнопки без телефона: на стенде нажимать нечем.
+        tapFrame = System.getProperty("kubik.tap")?.toIntOrNull() ?: -1
     }
 
     override fun pause() {
@@ -371,6 +377,17 @@ class KubikGame(
         if (state.phase == GameState.Phase.DEAD && state.processRespawn(stateClock)) {
             respawn()
         }
+        // Нажатия вне забега разбираем ЗДЕСЬ, каждый кадр, а не в stepGame.
+        // stepGame ниже вызывается только когда isRunning — то есть в меню его нет
+        // вовсе, и кнопка «НАЧАТЬ» не срабатывала: событие ложилось в очередь,
+        // а читать её было некому. Это и был «нажимаю — ничего не происходит».
+        if (tapFrame >= 0 && Gdx.graphics.frameId == tapFrame.toLong()) {
+            pressEvents.addLast(true)
+            pressEvents.addLast(false)
+            Gdx.app.log("Kubik", "стенд: тап на кадре $tapFrame, фаза ${state.phase}")
+        }
+        pumpUiPresses()
+
         // физика шагает только в игре: в паузе и на финише мир стоит
         if (state.isRunning && dt > 0.0) stepGame(dt)
 
@@ -423,6 +440,26 @@ class KubikGame(
                     "w=${instances.data[(instances.count - 1) * 10 + 3]}, r=${instances.data[(instances.count - 1) * 10 + 6]}]"
             )
             Gdx.app.exit()
+        }
+    }
+
+    /**
+     * Разобрать нажатия, пришедшие вне забега, — кнопки меню, паузы и финиша.
+     *
+     * Раньше это делалось в [stepGame], а он в меню не вызывается: очередь
+     * нажатий росла и не читалась, кнопка «НАЧАТЬ» молчала. UI-события не должны
+     * жить внутри игрового шага — у них разное условие работы.
+     */
+    private fun pumpUiPresses() {
+        if (state.isRunning) return
+        while (pressEvents.isNotEmpty()) {
+            val press = pressEvents.removeFirst()
+            if (!press) continue
+            onUiPress()
+            // Остаток (отпускание пальца) выбрасываем: иначе тап, начавший забег,
+            // в том же кадре прилетел бы в физику как прыжок.
+            pressEvents.clear()
+            return
         }
     }
 
@@ -628,6 +665,7 @@ class KubikGame(
             GameState.Phase.MENU -> {
                 // забег начинается с начала трека: игровое время и музыка стартуют вместе
                 music.restart()
+                Gdx.app.log("Kubik", "меню: старт забега (тап/кнопка)")
                 clock.reset()
                 // новый забег: обучение с нуля, инвентарь пуст, неуязвимости нет
                 tutorial.resetOnNewRun()
