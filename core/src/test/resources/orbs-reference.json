@@ -1,0 +1,2699 @@
+{
+  "meta": {
+    "description": "Эталон активации орбов Kubik, снятый прогоном настоящего tryActivateOrb через node:vm",
+    "node": "v24.23.0",
+    "method": "original-runtime.js → vm.runInContext(буквальный текст tryActivateOrb из 05-input.js)",
+    "note": "purple отсутствует в tryActivateOrb; фиксируется как сценарий без эффекта",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/05-input/05-input.js",
+          "sha256": "f0a691115a9db4a98b8fe1bc724c85a032ad249f3fc695d59e6d10eb64086f2a",
+          "bytes": 15789
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        }
+      ],
+      "config": {
+        "gravity": 2400,
+        "jumpImpulse": 780,
+        "playerSize": 44,
+        "miniScale": 0.6,
+        "groundHeight": 100,
+        "pixelsPerBeat": 200,
+        "BPM": 128
+      },
+      "extracted": {
+        "05-input.js": [
+          "tryActivateOrb",
+          "onAction-tryActivateOrb-guard"
+        ],
+        "03-fx.js": [
+          "flipGravity",
+          "applyPlayerSize",
+          "speedState",
+          "collectedOrbs"
+        ],
+        "02-dom-state.js": [
+          "CONFIG.gravity",
+          "CONFIG.jumpImpulse",
+          "CONFIG.playerSize",
+          "CONFIG.miniScale",
+          "CONFIG.groundHeight"
+        ]
+      }
+    }
+  },
+  "constants": {
+    "gravity": 2400,
+    "jumpImpulse": 780,
+    "playerSize": 44,
+    "miniScale": 0.6,
+    "groundHeight": 100,
+    "pixelsPerBeat": 200,
+    "BPM": 128,
+    "dashSpeedCap": 1.849,
+    "dashSpeedMul": 1.15,
+    "rotationStep": 1.5707963267948966,
+    "hitboxOverlap": "(px+pw)>obj.x && px<(obj.x+obj.w) && py<(obj.y+obj.h) && (py+ph)>obj.y"
+  },
+  "scenarios": [
+    {
+      "id": "C-Y01",
+      "group": "цвета",
+      "name": "yellow: импульс 780, grounded=false",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-R01",
+      "group": "цвета",
+      "name": "red: импульс 780*1.5 = 1170",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "red",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-G01",
+      "group": "цвета",
+      "name": "green: реверс + откат 780*0.9*(-1) = -702",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "green",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-B01",
+      "group": "цвета",
+      "name": "blue: только реверс гравитации, vy не меняется",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "blue",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-D01",
+      "group": "цвета",
+      "name": "dash: импульс 390 и скорость *1.15",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-K01",
+      "group": "цвета",
+      "name": "black: реверс + 780*0.6*(-1) = -468",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "black",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-S01",
+      "group": "цвета",
+      "name": "spider: прижим к полу/потолку + реверс",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "spider",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-X01",
+      "group": "граница",
+      "name": "левая граница: obj.x == px+pw (144) → промах",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 144,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-X02",
+      "group": "граница",
+      "name": "левая граница минус 0.1 → попадание",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 143.9,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-X03",
+      "group": "граница",
+      "name": "правая граница: px == obj.x+obj.w (146.4) → промах",
+      "input": {
+        "x": 146.4,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-X04",
+      "group": "граница",
+      "name": "правая граница минус 0.1 → попадание",
+      "input": {
+        "x": 146.3,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-Y01",
+      "group": "граница",
+      "name": "нижняя граница: obj.y == py+ph (144) → промах",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 144,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-Y02",
+      "group": "граница",
+      "name": "нижняя граница минус 0.1 → попадание",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 143.9,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-Y03",
+      "group": "граница",
+      "name": "верхняя граница: obj.y+obj.h == py (100) → промах",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 73.6,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-Y04",
+      "group": "граница",
+      "name": "верхняя граница плюс 0.1 → попадание",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 73.7,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-X01",
+      "group": "повтор",
+      "name": "два нажатия подряд: срабатывает только первое",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ],
+        "press": [
+          "down",
+          "down"
+        ]
+      }
+    },
+    {
+      "id": "R-X02",
+      "group": "повтор",
+      "name": "down → up → down: отпускание не возвращает орб",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "red",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ],
+        "press": [
+          "down",
+          "up",
+          "down"
+        ]
+      }
+    },
+    {
+      "id": "R-X03",
+      "group": "повтор",
+      "name": "орб уже в collectedOrbs → не срабатывает",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 1
+          }
+        ],
+        "collected": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "R-X04",
+      "group": "повтор",
+      "name": "implemented=false → орб не активен",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": false,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-X05",
+      "group": "повтор",
+      "name": "объект pad вместо orb → не срабатывает",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "pad",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-X06",
+      "group": "повтор",
+      "name": "два орба в кадре: первый по порядку level, затем второй",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 1
+          },
+          {
+            "type": "orb",
+            "color": "red",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 2
+          }
+        ],
+        "press": [
+          "down",
+          "down"
+        ]
+      }
+    },
+    {
+      "id": "R-X07",
+      "group": "повтор",
+      "name": "чужой uid в collected не мешает новому орбу",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 5
+          }
+        ],
+        "collected": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "M-B01",
+      "group": "режимы",
+      "name": "ball + yellow: режим остаётся ball, vy=780",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "ball",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "M-U01",
+      "group": "режимы",
+      "name": "ufo + red: режим остаётся ufo, vy=1170",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "ufo",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "red",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "M-S01",
+      "group": "режимы",
+      "name": "ship + blue: реверс гравитации, ship не меняется",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "ship",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "blue",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "M-C01",
+      "group": "режимы",
+      "name": "cube + dash: ускорение и прыжок работают и в cube",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "M-W01",
+      "group": "режимы",
+      "name": "wave + green: реверс и откат и в wave",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "wave",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "green",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "M-R01",
+      "group": "режимы",
+      "name": "robot + black: режим не меняется, применяется эффект орба",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "robot",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "black",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-01",
+      "group": "hold/coyote",
+      "name": "grounded=true, holding=true, comboJumps=2, coyoteUntil=99 + yellow",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": true,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "holding": true,
+          "comboJumps": 2,
+          "coyoteUntil": 99
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-02",
+      "group": "hold/coyote",
+      "name": "те же флаги + blue: выставляет grounded=false, чистить comboJumps не должен",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": true,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "holding": true,
+          "comboJumps": 2,
+          "coyoteUntil": 99
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "blue",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-03",
+      "group": "hold/coyote",
+      "name": "coyoteUntil=0, comboJumps=0 + red: комбо не начинается",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "coyoteUntil": 0,
+          "comboJumps": 0
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "red",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-04",
+      "group": "hold/coyote",
+      "name": "holding=true + dash: удержание не влияет на скорость орба",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "holding": true
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-02",
+      "group": "гравитация",
+      "name": "green при gravityDir=-1 → +702, dir=+1",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "green",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-03",
+      "group": "гравитация",
+      "name": "black при gravityDir=-1 → +468, dir=+1",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "black",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-04",
+      "group": "гравитация",
+      "name": "blue при gravityDir=-1 → dir=+1",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "blue",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-05",
+      "group": "гравитация",
+      "name": "spider при gravityDir=-1 → y=0, dir=+1",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "spider",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-06",
+      "group": "гравитация",
+      "name": "green при уже инвертированном vy=-500 → -702",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": -500,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "green",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-01",
+      "group": "скорость",
+      "name": "dash с mul=0.8 → 0.92",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ],
+        "startSpeedMul": 0.8
+      }
+    },
+    {
+      "id": "S-02",
+      "group": "скорость",
+      "name": "dash с mul=1.7 → упрётся в лимит 1.849",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ],
+        "startSpeedMul": 1.7
+      }
+    },
+    {
+      "id": "S-03",
+      "group": "скорость",
+      "name": "dash с mul=1.849 → без изменений",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ],
+        "startSpeedMul": 1.849
+      }
+    },
+    {
+      "id": "S-04",
+      "group": "скорость",
+      "name": "два dash орба подряд: 1 → 1.15 → 1.3225",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 1
+          },
+          {
+            "type": "orb",
+            "color": "dash",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4,
+            "uid": 2
+          }
+        ],
+        "press": [
+          "down",
+          "down"
+        ]
+      }
+    },
+    {
+      "id": "U-01",
+      "group": "неизвестные",
+      "name": "purple: в tryActivateOrb ветки нет — только сбор и поворот",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "purple",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "U-02",
+      "group": "неизвестные",
+      "name": "цвет не задан: эффекта нет, орб помечен собранным",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-01",
+      "group": "прочее",
+      "name": "vy=-1000 перед жёлтым → перезапись в 780",
+      "input": {
+        "x": 100,
+        "player": {
+          "y": 100,
+          "vy": -1000,
+          "grounded": false,
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1
+        },
+        "level": [
+          {
+            "type": "orb",
+            "color": "yellow",
+            "implemented": true,
+            "x": 120,
+            "y": 100,
+            "w": 26.4,
+            "h": 26.4
+          }
+        ]
+      }
+    }
+  ],
+  "expected": [
+    {
+      "id": "C-Y01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "C-R01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 1170,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "C-G01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": -702,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "C-B01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "C-D01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1.15,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "C-K01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": -468,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "C-S01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 556,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "L-X01",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-X02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-X03",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-X04",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-Y01",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-Y02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-Y03",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "L-Y04",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 1170,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X03",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X04",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X05",
+      "expected": {
+        "activatedFirst": false,
+        "firedCount": 0,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 0,
+        "speedMul": 1,
+        "collected": [],
+        "sfx": [],
+        "pulseLayer": [],
+        "scoreRhythm": 0,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X06",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 2,
+        "vy": 1170,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 3.141592653589793,
+        "speedMul": 1,
+        "collected": [
+          1,
+          2
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ],
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 2,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "R-X07",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          5
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "M-B01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "ball",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "M-U01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 1170,
+        "y": 100,
+        "mode": "ufo",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "M-S01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "ship",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "M-C01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1.15,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "M-W01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": -702,
+        "y": 100,
+        "mode": "wave",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "M-R01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": -468,
+        "y": 100,
+        "mode": "robot",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "H-01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": true,
+        "comboJumps": 2,
+        "coyoteUntil": 99,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "H-02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": true,
+        "holding": true,
+        "comboJumps": 2,
+        "coyoteUntil": 99,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "H-03",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 1170,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "H-04",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": true,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1.15,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "G-02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 702,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "G-03",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 468,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "G-04",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "G-05",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 0,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "G-06",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": -702,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 1
+      }
+    },
+    {
+      "id": "S-01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 0.9199999999999999,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "S-02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1.849,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "S-03",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1.849,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "S-04",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 2,
+        "vy": 390,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 3.141592653589793,
+        "speedMul": 1.3224999999999998,
+        "collected": [
+          1,
+          2
+        ],
+        "sfx": [
+          "jump",
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ],
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 2,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "U-01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "U-02",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 0,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    },
+    {
+      "id": "E-01",
+      "expected": {
+        "activatedFirst": true,
+        "firedCount": 1,
+        "vy": 780,
+        "y": 100,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "grounded": false,
+        "holding": false,
+        "comboJumps": 0,
+        "coyoteUntil": 0,
+        "rotation": 1.5707963267948966,
+        "speedMul": 1,
+        "collected": [
+          1
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "pulseLayer": [
+          [
+            "hihat",
+            2
+          ]
+        ],
+        "scoreRhythm": 1,
+        "gravityIndicator": 0
+      }
+    }
+  ]
+}
