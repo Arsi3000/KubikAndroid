@@ -218,6 +218,32 @@ object OriginalGen {
                 if (kotlin.math.abs(o.beat - 20.17) < 0.01) objs[i] = o.copy(beat = 19.7)
                 else if (kotlin.math.abs(o.beat - 20.91) < 0.01) objs[i] = o.copy(beat = 21.4)
             }
+
+            // ---- Постобработка ЛЕС (12-levels.js:186-207). В первой версии порта её не
+            // было, и уровень собирался по старому генератору: 191 объект вместо 138,
+            // 51 наземный шип и 94 жёсткие полки.
+            // Жёсткие полки → проходимые снизу: в лесу везде нужен проход снизу.
+            for (i in objs.indices) {
+                if (objs[i].type == "platform") objs[i] = objs[i].copy(type = "platform_oneway")
+            }
+            // Наземные одиночные шипы убираем, ковры после бита 150 (зона шара) — тоже,
+            // оставшиеся ковры сужаем до 0,65 бита: проходимая ширина.
+            var i = objs.size - 1
+            while (i >= 0) {
+                val o = objs[i]
+                if (o.type == "spike_carpet" && o.beat >= 150) { objs.removeAt(i); i--; continue }
+                if (o.type == "spike_carpet" && o.fromBeat != null && o.toBeat != null) {
+                    objs[i] = o.copy(toBeat = to2(o.fromBeat + 0.65))
+                }
+                val cur = objs[i]
+                // в оригинале `o.y === undefined || o.y === 0 || o.y === null` —
+                // у наземных объектов высота не задана (в порте это y = null или 0)
+                val onGround = (cur.y ?: 0) == 0
+                if ((cur.type == "spike" || cur.type == "spike_small") && onGround) {
+                    objs.removeAt(i)
+                }
+                i--
+            }
         }
         return objs
     }

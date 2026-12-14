@@ -6,14 +6,14 @@
     "generator": "tools/levels/gen-levels-full-reference.js",
     "runtime": "tools/levels/original-runtime.js",
     "node": "v24.23.0",
-    "generatedAtUTC": "2026-12-17T20:11:09.591Z",
+    "generatedAtUTC": "2026-12-18T13:35:38.081Z",
     "source": {
       "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
       "files": [
         {
           "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/12-levels/12-levels.js",
-          "sha256": "bf2b37d903450ce482de665b520ac8da35991a364b89e6745b6e7f642e887b49",
-          "bytes": 16976
+          "sha256": "e039957c6dbc3a197dc550bfb7fd3bd07f8b40dcf5cb9c4fff71d2e8beb5d25e",
+          "bytes": 18923
         },
         {
           "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
@@ -1023,812 +1023,586 @@
       },
       "objects": [
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 6.85,
           "v": 2,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 7.22,
-          "v": 2.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 6.59,
           "v": 4,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 8.9,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 11.87,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 14.54,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 17.21,
           "v": 5,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 20.39,
-          "v": 5.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 19.29,
           "v": 4,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 21.78,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 24.5,
           "v": 6,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 26.58,
           "v": 4,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 29,
           "v": 6,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 31.32,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 33.64,
           "v": 8,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 36.52,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 38.72,
           "v": 8,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 41.09,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 43.66,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 45.94,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 48.06,
           "v": 4,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 50.11,
           "v": 2,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 52.26,
           "v": 3,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 54.97,
           "v": 4,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 58.14,
-          "v": 4.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 57.65,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 60.25,
           "v": 4,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 62.61,
           "v": 3,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 64.64,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 67.19,
           "v": 3,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 69.66,
           "v": 5,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 72.83,
-          "v": 5.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 72.05,
           "v": 3,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 74.64,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 77.27,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 80.08,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 82.63,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 85.36,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 87.71,
           "v": 9,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 90.09,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 92.25,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 94.69,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 97.24,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 100.14,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 102.63,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 104.94,
           "v": 8,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 107.22,
           "v": 6,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 110.01,
           "v": 4,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 112.6,
           "v": 2,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 114.8,
           "v": 4,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 117.21,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 119.37,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 121.47,
           "v": 6,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 123.67,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 126.5,
           "v": 4,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 128.56,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 131.34,
           "v": 6,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 133.43,
           "v": 8,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 136.22,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 139.12,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 141.56,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 144.18,
           "v": 3,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 146.8,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 148.89,
           "v": 3,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 151.24,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 153.45,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 156.29,
           "v": 9,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 158.36,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 160.53,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 163.44,
           "v": 4,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 166.62,
-          "v": 4.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 165.83,
           "v": 6,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 169.01,
-          "v": 6.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 168.71,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 170.78,
           "v": 5,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 172.98,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 175.55,
           "v": 9,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 177.71,
           "v": 7,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 180.89,
-          "v": 7.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 180.6,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 183.34,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 186.06,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 188.3,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 190.43,
           "v": 5,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 193.39,
           "v": 7,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 196.56,
-          "v": 7.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 195.83,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 197.99,
           "v": 6,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 200.65,
           "v": 8,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 203.46,
           "v": 10,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 205.97,
           "v": 8,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 209.14,
-          "v": 8.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 208.01,
           "v": 6,
           "w": 3
         },
         {
-          "type": "spike",
-          "beat": 211.18,
-          "v": 6.5
-        },
-        {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 210.75,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 213.21,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 215.87,
           "v": 9,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 218.38,
           "v": 7,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 221.22,
           "v": 8,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 223.47,
           "v": 9,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 225.71,
           "v": 9,
           "w": 3
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 228.5,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 231,
           "v": 7,
           "w": 2
         },
         {
-          "type": "platform",
+          "type": "platform_oneway",
           "beat": 233.83,
           "v": 5,
           "w": 3
         },
         {
-          "type": "spike_small",
-          "beat": 6.08
-        },
-        {
-          "type": "spike_small",
-          "beat": 12.83
-        },
-        {
-          "type": "spike_small",
-          "beat": 13.57
-        },
-        {
-          "type": "spike_small",
-          "beat": 19.7
-        },
-        {
-          "type": "spike_small",
-          "beat": 21.4
-        },
-        {
-          "type": "spike_small",
-          "beat": 26.3
-        },
-        {
-          "type": "spike",
-          "beat": 32.52
-        },
-        {
-          "type": "spike",
-          "beat": 38.57
-        },
-        {
-          "type": "spike",
-          "beat": 45.86
-        },
-        {
-          "type": "spike_small",
-          "beat": 52.8
-        },
-        {
-          "type": "spike_small",
-          "beat": 59.52
-        },
-        {
-          "type": "spike",
-          "beat": 65.29
-        },
-        {
-          "type": "spike_small",
-          "beat": 66.03
-        },
-        {
-          "type": "spike",
-          "beat": 72.4
-        },
-        {
-          "type": "spike_small",
-          "beat": 78.57
-        },
-        {
-          "type": "spike",
-          "beat": 85.82
-        },
-        {
-          "type": "spike",
-          "beat": 93.47
-        },
-        {
-          "type": "spike_small",
-          "beat": 101.28
-        },
-        {
-          "type": "spike_small",
-          "beat": 108.96
-        },
-        {
-          "type": "spike",
-          "beat": 116.06
-        },
-        {
-          "type": "spike",
-          "beat": 122.23
-        },
-        {
-          "type": "spike_small",
-          "beat": 122.97
-        },
-        {
-          "type": "spike",
-          "beat": 128.41
-        },
-        {
-          "type": "spike",
-          "beat": 136.07
-        },
-        {
-          "type": "spike",
-          "beat": 142.03
-        },
-        {
-          "type": "spike_small",
-          "beat": 149.53
-        },
-        {
-          "type": "spike",
-          "beat": 156.49
-        },
-        {
-          "type": "spike",
-          "beat": 163.16
-        },
-        {
-          "type": "spike",
-          "beat": 170.78
-        },
-        {
-          "type": "spike",
-          "beat": 177.94
-        },
-        {
-          "type": "spike",
-          "beat": 183.61
-        },
-        {
-          "type": "spike",
-          "beat": 189.86
-        },
-        {
-          "type": "spike_small",
-          "beat": 190.61
-        },
-        {
-          "type": "spike_small",
-          "beat": 196.8
-        },
-        {
-          "type": "spike_small",
-          "beat": 203.9
-        },
-        {
-          "type": "spike_small",
-          "beat": 210.42
-        },
-        {
-          "type": "spike_small",
-          "beat": 211.17
-        },
-        {
-          "type": "spike",
-          "beat": 216.89
-        },
-        {
-          "type": "spike",
-          "beat": 223.92
-        },
-        {
-          "type": "spike",
-          "beat": 230.9
-        },
-        {
-          "type": "spike_small",
-          "beat": 237.07
-        },
-        {
           "type": "spike_carpet",
           "beat": 45.9,
           "fromBeat": 45.9,
-          "toBeat": 46.78
+          "toBeat": 46.55
         },
         {
           "type": "spike_carpet",
           "beat": 86.4,
           "fromBeat": 86.4,
-          "toBeat": 87.28
+          "toBeat": 87.05
         },
         {
           "type": "spike_carpet",
           "beat": 128.25,
           "fromBeat": 128.25,
-          "toBeat": 129.13
-        },
-        {
-          "type": "spike_carpet",
-          "beat": 163.35,
-          "fromBeat": 163.35,
-          "toBeat": 164.23
-        },
-        {
-          "type": "spike_carpet",
-          "beat": 203.85,
-          "fromBeat": 203.85,
-          "toBeat": 204.73
+          "toBeat": 128.9
         },
         {
           "type": "chain_block",

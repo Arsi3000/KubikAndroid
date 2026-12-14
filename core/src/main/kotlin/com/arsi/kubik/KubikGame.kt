@@ -40,6 +40,7 @@ import com.arsi.kubik.physics.PhysicsConfig
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
+import com.arsi.kubik.physics.Orbs
 import com.arsi.kubik.physics.Portals
 import com.arsi.kubik.render.Brick
 import com.arsi.kubik.render.Camera25D
@@ -119,7 +120,7 @@ class KubikGame(
     private var palette: Palette = Palette.DEFAULT
 
     /** Частицы: смерть, монеты, реликвия. Живут в мире, шагают только в игре. */
-    private val particles = Particles(320)
+    private val particles = Particles(550)   // как в 03-fx.js:34 — пул на 550
 
     /** Тряска камеры: текущая амплитуда в пикселях, гаснет `*0.9` за кадр. */
     private var shakeAmp = 0f
@@ -664,6 +665,21 @@ class KubikGame(
                 // вне забега нажатие — это кнопка интерфейса, а не прыжок
                 if (press) onUiPress(ev.x, ev.y)
                 continue
+            }
+            // Орбы: в оригинале `if (type === 'down' && tryActivateOrb()) return;` —
+            // сработавший орб СЪЕДАЕТ нажатие, обычного прыжка не будет.
+            if (press) {
+                val orb = Orbs.tryActivate(player, world, collected, speedMul, ceiling = CEILING)
+                if (orb.hit) {
+                    // Оригинал: tryActivateOrb вернул true → onAction выходит сразу.
+                    // Ни частиц, ни снятия подсказки, ни holding — только звук и поворот
+                    // (их делает сама активация).
+                    player = orb.player
+                    speedMul = orb.speedMul
+                    collected += orb.orbUid
+                    sfx.play("jump")
+                    continue
+                }
             }
             player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
             if (press) {
