@@ -103,6 +103,38 @@ class PortalsTest {
     }
 
     @Test
+    fun `портал mini уменьшает и хитбокс, full возвращает`() {
+        val mini = Portals.check(
+            p.copy(x = 110.0), prevX = 90.0,
+            world = listOf(portal(1, 100.0, mode = "mini")), speedMul = 1.0,
+        ).player
+        assertEquals(44.0 * 0.6, mini.h, 1e-9)
+        val full = Portals.check(
+            mini.copy(x = 210.0), prevX = 190.0,
+            world = listOf(portal(2, 200.0, mode = "full")), speedMul = 1.0,
+        ).player
+        assertEquals(44.0, full.h, 1e-9)
+    }
+
+    @Test
+    fun `портал без mode и speed ничего не меняет`() {
+        val r = Portals.check(
+            p.copy(x = 110.0, mode = PlayerMode.BALL), prevX = 90.0,
+            world = listOf(portal(1, 100.0)), speedMul = 1.243,
+        )
+        assertEquals(PlayerMode.BALL, r.player.mode, "пустой портал режим не сбрасывает")
+        assertEquals(1.243, r.speedMul, 1e-9)
+        assertEquals(listOf(1L), r.fired)
+    }
+
+    @Test
+    fun `смена режима не сбрасывает накопленное удержание робота`() {
+        val robot = p.copy(x = 110.0, holdElapsed = 8.5)
+        val r = Portals.check(robot, prevX = 90.0, world = listOf(portal(1, 100.0, mode = "ball")), speedMul = 1.0)
+        assertEquals(8.5, r.player.holdElapsed, 1e-9, "в оригинале setMode holdElapsed не трогает")
+    }
+
+    @Test
     fun `портал mini уменьшает игрока`() {
         val r = Portals.check(
             p.copy(x = 110.0), prevX = 90.0,

@@ -1,0 +1,3736 @@
+{
+  "format": "kubik-portals-reference/1",
+  "purpose": "Эталон checkPortals()+setMode(), снятый исполнением оригинального JS через node:vm",
+  "generation": {
+    "method": "executed original JS via node:vm; expectations are NOT handwritten",
+    "generator": "tools/portals/gen-reference.js",
+    "runtime": "tools/portals/original-runtime.js",
+    "node": "v24.23.0",
+    "generatedAtUTC": "2026-12-17T15:53:40.508Z",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/06-physics/06-physics.js",
+          "sha256": "f94b8ad9fa8313526c9123704133f5464397a0195857dc6da94207e516736af6",
+          "bytes": 46157
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        }
+      ],
+      "config": {
+        "pixelsPerBeat": 200,
+        "BPM": 128,
+        "speed": 426.6666666666667
+      },
+      "extracted": {
+        "06-physics.js": [
+          "checkPortals",
+          "checkTriggers",
+          "findTriggerTargets",
+          "applyTrigger",
+          "portalThisFrame"
+        ],
+        "03-fx.js": [
+          "SPEED_STEPS",
+          "speedState",
+          "applyPlayerSize",
+          "setMode"
+        ]
+      }
+    },
+    "note": "prevX воспроизводится подбором dt в checkPortals: dt = (x-prevX)/(CONFIG.speed*startSpeedMul), CONFIG.speed = pixelsPerBeat*BPM/60."
+  },
+  "fields": {
+    "input": "prevX, x, startSpeedMul, portals[{uid,x,mode,speed,type,...}], player[полное состояние]",
+    "expected": "mode, speedMul, grounded, vy, gravityDir, fired + расширенные поля setMode"
+  },
+  "scenarios": [
+    {
+      "id": "A01",
+      "desc": "портал строго внутри (95<100<=105)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "desc": "портал ровно на prevX — НЕ срабатывает (obj.x > prevX строго)",
+      "input": {
+        "prevX": 100,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "A03",
+      "desc": "портал ровно на player.x — срабатывает (obj.x <= player.x)",
+      "input": {
+        "prevX": 95,
+        "x": 100,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "A04",
+      "desc": "портал правее player.x — не срабатывает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 101,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "A05",
+      "desc": "портал левее prevX — не срабатывает (уже пройден)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 94,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "A06",
+      "desc": "порталов нет — состояние не меняется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "A07",
+      "desc": "не-портал (block) на пути игнорируется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "type": "block",
+            "mode": "ship"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "A08",
+      "desc": "два портала в одном кадре — оба по порядку(level)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 98,
+            "mode": "ship"
+          },
+          {
+            "uid": 2,
+            "x": 102,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "A09",
+      "desc": "два портала в обратном порядке в level — последний побеждает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 102,
+            "mode": "ball"
+          },
+          {
+            "uid": 2,
+            "x": 98,
+            "mode": "ship"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "A10",
+      "desc": " narrow frame: prevX=100.5, x=100.5 — ничего не пересечено",
+      "input": {
+        "prevX": 100.5,
+        "x": 100.5,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100.5,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "B01",
+      "desc": "переход cube → ball (грязное состояние; grounded=true)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "desc": "переход cube → ship (грязное состояние; grounded=false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ship"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "desc": "переход cube → ufo (грязное состояние; grounded=false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ufo"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ufo",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "desc": "переход cube → wave (грязное состояние; grounded=false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "wave"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "wave",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "desc": "переход cube → swing (грязное состояние; grounded=false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "swing"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "swing",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "desc": "переход cube → robot (грязное состояние; grounded=false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "robot"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "robot",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "desc": "переход cube → cube (грязное состояние; grounded=true)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "cube"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "B08",
+      "desc": "переход cube → spider (грязное состояние; grounded=true)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "spider"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "spider",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "desc": "переход ship → ball (не из cube)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "ship"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "desc": "тот же режим: ball → ball — setMode возвращается раньше (03-fx.js:956)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ball"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "ball"
+        }
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "B11",
+      "desc": "тот же режим: ship → ship — состояние НЕ трогается",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ship"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "ship"
+        }
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "B12",
+      "desc": "неизвестный режим «dragon» — setMode всё равно применяет его",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "dragon"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "dragon",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "desc": "портал mini — applyPlayerSize(true), без сброса физики",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "mini"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": false,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C02",
+      "desc": "портал full — applyPlayerSize(false)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "full"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": false,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C03",
+      "desc": "портал mini когда уже mini — без изменений",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "mini"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C04",
+      "desc": "портал dual — только player.dual=true (06-physics.js:610)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": false,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C05",
+      "desc": "портал dual при уже включённом dual",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C06",
+      "desc": "портал без mode и без speed — только fired, состояние не тронуто",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "C07",
+      "desc": "mini и speed на одном портале — скорость раньше размера",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "mini",
+            "speed": "fast"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": false,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": false,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "desc": "slow: 1 → slow и обратная связь",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "slow"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 0.807,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "desc": "normal: 1 → normal и обратная связь",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "normal"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "D03",
+      "desc": "fast: 1 → fast и обратная связь",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "fast"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D04",
+      "desc": "veryfast: 1 → veryfast и обратная связь",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "veryfast"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.502,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D05",
+      "desc": "extreme: 1 → extreme и обратная связь",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "extreme"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.849,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D06",
+      "desc": "скорость уже равна множителю портала — mul не меняется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "normal"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "D07",
+      "desc": "неизвестная скорость «turbo» — множитель не меняется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "turbo"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "D08",
+      "desc": "speed и mode на ОДНОМ портале — скорость раньше, режим НЕ применяется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ship",
+            "speed": "fast"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D09",
+      "desc": "два speed-портала в кадре — последний множитель побеждает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 98,
+            "speed": "fast"
+          },
+          {
+            "uid": 2,
+            "x": 102,
+            "speed": "slow"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 0.807,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D10",
+      "desc": "speed → mode (два портала): оба работают в порядке level",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 98,
+            "speed": "veryfast"
+          },
+          {
+            "uid": 2,
+            "x": 102,
+            "mode": "wave"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "wave",
+        "speedMul": 1.502,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "desc": "mode → speed (два портала): режим применён, затем скорость",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 98,
+            "mode": "wave"
+          },
+          {
+            "uid": 2,
+            "x": 102,
+            "speed": "extreme"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "wave",
+        "speedMul": 1.849,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "desc": "startSpeedMul=0.807 + slow-портал — equality ветка",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 0.807,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "slow"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 0.807,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "D13",
+      "desc": "startSpeedMul=1.243 + slow-портал — множитель понижается",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1.243,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "slow"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 0.807,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "desc": "trigger с грубым значением, портал рядом — trigger тоже срабатывает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "ship"
+          },
+          {
+            "uid": 2,
+            "x": 103,
+            "type": "trigger",
+            "action": "rotate",
+            "target": 1,
+            "value": 45
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [
+          2
+        ],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "desc": "trigger правее player.x — не срабатывает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 101,
+            "type": "trigger",
+            "action": "rotate",
+            "target": 2,
+            "value": 45
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [
+          1
+        ],
+        "sfx": []
+      }
+    },
+    {
+      "id": "E03",
+      "desc": "уже fired trigger — повторно не срабатывает",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "type": "trigger",
+            "action": "rotate",
+            "target": 2,
+            "value": 45,
+            "_fired": true
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [
+          1
+        ],
+        "sfx": []
+      }
+    },
+    {
+      "id": "E04",
+      "desc": "trigger ровно на prevX — не срабатывает (строго > prevX)",
+      "input": {
+        "prevX": 100,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "type": "trigger",
+            "action": "rotate",
+            "target": 2,
+            "value": 45
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [],
+        "triggered": false,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "F01",
+      "desc": "два портала + триггер в одном кадре — порядок: speed → mode → trigger",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 97,
+            "speed": "fast"
+          },
+          {
+            "uid": 2,
+            "x": 99,
+            "mode": "wave"
+          },
+          {
+            "uid": 3,
+            "x": 101,
+            "type": "trigger",
+            "action": "rotate",
+            "target": 2,
+            "value": 45
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "wave",
+        "speedMul": 1.243,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [
+          3
+        ],
+        "sfx": [
+          "mode",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "desc": "портал с dual + speed — dual НЕ включается (speed ветка)",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "dual",
+            "speed": "fast"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": false,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": false,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "desc": "портал mode=robot с мусорным speed — speed не найден, режим применяется",
+      "input": {
+        "prevX": 95,
+        "x": 105,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "mode": "robot",
+            "speed": "turbo"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 321.5,
+        "gravityDir": -1,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "gravityTarget": -1,
+        "holding": true,
+        "rotation": 137.5,
+        "mini": true,
+        "holdStart": 9.75,
+        "holdElapsed": 8.5,
+        "waveElapsed": 12.25,
+        "spiderLock": 7.5,
+        "dual": true,
+        "trailLen": 4,
+        "snakeTrailLen": 3,
+        "modeTransition": 0.66,
+        "waveBase": 55.5,
+        "triggersFired": [],
+        "sfx": []
+      }
+    },
+    {
+      "id": "F04",
+      "desc": "длинный кадр: prevX=0, x=1000, три портала",
+      "input": {
+        "prevX": 0,
+        "x": 1000,
+        "startSpeedMul": 1,
+        "portals": [
+          {
+            "uid": 1,
+            "x": 100,
+            "speed": "slow"
+          },
+          {
+            "uid": 2,
+            "x": 400,
+            "mode": "ball"
+          },
+          {
+            "uid": 3,
+            "x": 800,
+            "mode": "ship"
+          }
+        ],
+        "player": {
+          "y": 123,
+          "vy": 321.5,
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "holding": true,
+          "grounded": true,
+          "rotation": 137.5,
+          "trail": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "snakeTrail": [
+            1,
+            2,
+            3
+          ],
+          "holdStart": 9.75,
+          "holdElapsed": 8.5,
+          "waveElapsed": 12.25,
+          "spiderLock": 7.5,
+          "mini": true,
+          "dual": true,
+          "waveBase": 55.5,
+          "modeTransition": 0.66,
+          "mode": "cube"
+        }
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 0.807,
+        "grounded": false,
+        "vy": 0,
+        "gravityDir": 1,
+        "fired": [
+          1,
+          2,
+          3
+        ],
+        "triggered": true,
+        "gravityTarget": 1,
+        "holding": false,
+        "rotation": 0,
+        "mini": true,
+        "holdStart": 0,
+        "holdElapsed": 8.5,
+        "waveElapsed": 0,
+        "spiderLock": 0,
+        "dual": true,
+        "trailLen": 0,
+        "snakeTrailLen": 0,
+        "modeTransition": 1,
+        "waveBase": null,
+        "triggersFired": [],
+        "sfx": [
+          "mode",
+          "mode",
+          "mode"
+        ]
+      }
+    }
+  ]
+}

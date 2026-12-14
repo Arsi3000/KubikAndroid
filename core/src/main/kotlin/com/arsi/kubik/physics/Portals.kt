@@ -35,6 +35,9 @@ object Portals {
         "extreme" to 1.849,
     )
 
+    /** `CONFIG.miniScale` из `02-dom-state.js:155`. */
+    const val MINI_SCALE: Double = 0.6
+
     /** Режимы, в которых игрок не стоит на земле. `setMode`, строка 963. */
     private val AIRBORNE = setOf("ship", "ufo", "wave", "swing", "robot")
 
@@ -85,15 +88,20 @@ object Portals {
                 }
                 continue                  // ветка скорости возвращается раньше режима
             }
-            val mode = (obj.mode as? String) ?: "cube"
+            // D7 (найдено эталоном агента): в оригинале ветка `else if (obj.mode)` —
+            // портал без `mode` и без `speed` только «считается пересечённым» и ничего не меняет.
+            // Раньше здесь стояло `?: "cube"`, и пустой портал сбрасывал игрока в куб.
+            val mode = obj.mode as? String ?: continue
             if (mode == "dual") {
                 // K1: двойной режим — в порте не реализован, помечаем как смену,
                 // чтобы звук был тем же. Само поведение появится вместе с гравитацией-переключателем.
                 continue
             }
             if (mode == "mini" || mode == "full") {
-                // Размер игрока: `applyPlayerSize(mini)`. Половина высоты хитбокса.
-                p = p.copy(mini = mode == "mini")
+                // `applyPlayerSize()` из `03-fx.js:948-952`: не только флаг, но и хитбокс —
+                // `player.w = player.h = playerSize * (mini ? 0.6 : 1)`. Без этого мини-куб
+                // рисовался маленьким, а сталкивался как обычный.
+                p = applySize(p, mode == "mini")
                 continue
             }
             val next = modeOf(mode)
@@ -128,7 +136,15 @@ object Portals {
         rotation = 0.0,
         spiderLock = 0.0,
         holdStart = 0.0,
-        holdElapsed = 0.0,
+        // `holdElapsed` НЕ сбрасывается: в оригинале `setMode` (`03-fx.js:954-978`) его
+        // не трогает, а в порте он копит бонус удержания робота (`PhysicsCore`).
+        // Эталон агента (сценарий F03) поймал лишний сброс.
         waveElapsed = 0.0,
     )
+
+    /** `applyPlayerSize()` из `03-fx.js:948-952`. */
+    fun applySize(p: PlayerState, mini: Boolean): PlayerState {
+        val size = PhysicsConfig.PLAYER_SIZE * (if (mini) MINI_SCALE else 1.0)
+        return p.copy(mini = mini, h = size)
+    }
 }
