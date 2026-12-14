@@ -13,10 +13,15 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.GlyphLayout
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.utils.ScreenUtils
+import com.arsi.kubik.game.LevelProgress
+import com.arsi.kubik.game.PrefsProgressStore
+import com.arsi.kubik.game.Progress
 import com.arsi.kubik.level.LevelData
+import com.arsi.kubik.level.LevelMeta
 import com.arsi.kubik.level.LevelObject
 import com.arsi.kubik.level.RawObject
 import com.arsi.kubik.level.WorldObject
+import com.arsi.kubik.level.LevelSet
 import com.arsi.kubik.level.generateLevelData
 import com.arsi.kubik.level.normalizeObject
 import com.arsi.kubik.physics.Collision
@@ -118,7 +123,13 @@ class KubikGame(
      * нажал и отпустил между двумя render() — прыжка не было вовсе.
      * События приходят из InputAdapter и разбираются по одному в stepGame().
      */
-    private val pressEvents = ArrayDeque<Boolean>()
+    private val pressEvents = ArrayDeque<PressEvent>()
+
+    /**
+     * Нажатие/отпускание с координатами экрана в системе libGDX (y от НИЗА).
+     * Координаты нужны экрану выбора уровня: без них карточку не выбрать.
+     */
+    private data class PressEvent(val down: Boolean, val x: Int, val y: Int)
     private var gameTime = 0.0
 
     /**
@@ -132,6 +143,10 @@ class KubikGame(
 
     /** Кадр, на котором стенд сам «нажимает» экран (`-Dkubik.tap`), -1 — не нажимать. */
     private var tapFrame = -1
+
+    /** Координаты стендового тапа (`-Dkubik.tapx`/`tapy`), -1 — центр экрана. */
+    private var tapX = -1
+    private var tapY = -1
 
     /** Когда гаснет вспышка каждой карточки баффа (ставится при трате заряда). */
     private val buffFlashes = HashMap<String, Double>()
@@ -151,6 +166,25 @@ class KubikGame(
 
     /** `finishPending`: игрок уже за финишной чертой, но добегает FINISH_RUNOUT. */
     private var finishPending = false
+
+    /** Какой из четырёх уровней играем (индекс в [LevelSet.LEVELS]). */
+    private var levelIndex: Int = 0
+
+    /** Прогресс по уровням. Читается и пишется через Preferences — переживает перезапуск. */
+    private lateinit var progress: Progress
+
+    /** Открыт экран выбора уровня. С него начинается игра, как в оригинале. */
+    private var selectOpen = true
+
+    /** Прямоугольники карточек на экране выбора: (индекс уровня, x, y, w, h) в координатах libGDX. */
+    private val cardRects = ArrayList<FloatArray>()
+
+    /** Прямоугольники кнопок экрана финиша: «Заново» и «Дальше» (если есть следующий). */
+    private var finishRestartRect = FloatArray(4)
+    private var finishNextRect = FloatArray(4)
+
+    /** Кнопка «УРОВНИ» в меню уровня — возврат на экран выбора. */
+    private var menuLevelsRect = FloatArray(4)
 
     private var frames = 0
     private var fpsTimer = 0f
@@ -197,9 +231,49 @@ class KubikGame(
         // Уровень загружен — по правилам оригинала ждём нажатия «Начать» (attempts = 1).
         state.loadLevel()
 
-        // Для съёмки экранов без пальца: -Dkubik.phase=pause|finish|dead ставит
-        // нужное состояние сразу. На игру не влияет, если свойство не задано.
-        // -Dkubik.buffs=core:2,cell:1 — выдать заряды для съёмки полосы баффов
+        Gdx.input.inputProcessor = object : InputAdapter() {
+            override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
+                // Сначала кнопка паузы: у неё своя зона в правом верхнем углу.
+                // Иначе тап по ней был бы прыжком — и игрок не смог бы поставить паузу.
+                if (state.isRunning && inPauseZone(screenX, screenY)) {
+                    state.togglePause(stateClock)
+                    holding = false
+                    pressEvents.clear()
+                    return true
+                }
+                pressEvents.addLast(PressEvent(true, screenX, Gdx.graphics.height - screenY)); return true
+            }
+            override fun touchUp(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
+                pressEvents.addLast(PressEvent(false, screenX, Gdx.graphics.height - screenY)); return true
+            }
+            override fun keyDown(keycode: Int): Boolean {
+                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
+                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
+                ) { pressEvents.addLast(PressEvent(true, -1, -1)); return true }
+                return false
+            }
+            override fun keyUp(keycode: Int): Boolean {
+                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
+                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
+                ) { pressEvents.addLast(PressEvent(false, -1, -1)); return true }
+                return false
+            }
+        }
+
+        // Прогресс: Preferences на Android — SharedPreferences, на десктопе — файл.
+        progress = Progress(LevelSet.LEVELS, PrefsProgressStore(Gdx.app.getPreferences("kubik-progress")))
+
+        // Экран выбора уровня. -Dkubik.level=N или -Dkubik.select=0 пропускает выбор —
+        // нужно стенду: кадр снимается без пальца, а нажимать карточку некому.
+        levelIndex = System.getProperty("kubik.level")?.toIntOrNull()
+            ?: System.getProperty("kubik.select")?.let { 0 } ?: 0
+        selectOpen = System.getProperty("kubik.select") != "0"
+
+        loadLevel(levelIndex)
+
+        // Принудительная фаза для съёмки ставится ПОСЛЕ загрузки уровня:
+        // loadLevel() по правилам оригинала сбрасывает состояние в MENU,
+        // и раньше снимок «finish» показывал меню вместо экрана финиша.
         when (System.getProperty("kubik.phase")) {
             "play" -> state.start(0.0)
             "pause" -> { state.start(0.0); state.pause(0.0) }
@@ -213,36 +287,25 @@ class KubikGame(
             }
         }
 
-        Gdx.input.inputProcessor = object : InputAdapter() {
-            override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
-                // Сначала кнопка паузы: у неё своя зона в правом верхнем углу.
-                // Иначе тап по ней был бы прыжком — и игрок не смог бы поставить паузу.
-                if (state.isRunning && inPauseZone(screenX, screenY)) {
-                    state.togglePause(stateClock)
-                    holding = false
-                    pressEvents.clear()
-                    return true
-                }
-                pressEvents.addLast(true); return true
-            }
-            override fun touchUp(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
-                pressEvents.addLast(false); return true
-            }
-            override fun keyDown(keycode: Int): Boolean {
-                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
-                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
-                ) { pressEvents.addLast(true); return true }
-                return false
-            }
-            override fun keyUp(keycode: Int): Boolean {
-                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
-                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
-                ) { pressEvents.addLast(false); return true }
-                return false
-            }
-        }
+        Gdx.gl.glClearColor(0.05f, 0.06f, 0.09f, 1f)
 
-        level = generateLevelData(levelSeed, beats = levelBeats)
+        // Отладочные свойства — В САМОМ КОНЦЕ create(), после respawn().
+        // respawn() по правилам оригинала создаёт новый инвентарь, поэтому выданные
+        // раньше заряды он стирал — полоса баффов на съёмке не появлялась.
+        applyDebugProps()
+    }
+
+    /**
+     * Загрузить уровень по индексу: генерация, кирпичи, респавн.
+     *
+     * В оригинале истинный `loadLevelById()` (`12-levels.js:209-236`) сначала проверяет
+     * разблокировку и только потом строит карту, сбрасывая попытки в 1 и ожидая «Начать».
+     * Здесь так же: закрытый уровень не загрузится, экран выбора просто не пустит.
+     */
+    private fun loadLevel(index: Int) {
+        levelIndex = index.coerceIn(0, LevelSet.LEVELS.size - 1)
+        val meta = LevelSet.LEVELS[levelIndex]
+        level = LevelSet.generate(levelIndex)
         world = level.objects.mapIndexed { i, o ->
             normalizeObject(
                 raw = toRaw(o),
@@ -259,24 +322,37 @@ class KubikGame(
 
         buildStaticScene()
         respawn()
+        state.loadLevel()
 
-        Gdx.gl.glClearColor(0.05f, 0.06f, 0.09f, 1f)
         Gdx.app.log(
             "Kubik",
-            "уровень seed=$levelSeed: объектов ${world.size}, блоков ${staticCount}, " +
+            "уровень ${meta.id} (${meta.name}), seed=${meta.seed}, ${meta.beats} бит: " +
+                "объектов ${world.size}, блоков ${staticCount}, " +
                 "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}"
         )
+    }
 
-        // Отладочные свойства — В САМОМ КОНЦЕ create(), после respawn().
-        // respawn() по правилам оригинала создаёт новый инвентарь, поэтому выданные
-        // раньше заряды он стирал — полоса баффов на съёмке не появлялась.
-        applyDebugProps()
+    /** Сколько бит в текущем уровне — для процента прохождения. */
+    private fun currentBeats(): Double = LevelSet.LEVELS[levelIndex].beats.toDouble()
+
+    /** Записать итог забега в прогресс. Вызывается на смерти и на финише. */
+    private fun saveProgress(done: Boolean) {
+        if (!::progress.isInitialized) return
+        val percent = state.progressPercent(player.beat, currentBeats())
+        progress.record(levelIndex, done = done, progress = percent, attempts = state.attempts)
     }
 
     /** Объект генератора → входная структура геометрии. */
     private fun toRaw(o: LevelObject) = RawObject(
         type = o.type,
         beat = o.beat,
+        // v/w/fromBeat/toBeat/r приходят от генератора оригинала: без них полки теряют
+        // высоту и ширину, а ковры шипов — длину, и уровень рассыпается в плоские блоки
+        v = o.v,
+        w = o.w,
+        fromBeat = o.fromBeat,
+        toBeat = o.toBeat,
+        r = o.r,
         y = o.y?.toDouble(),
         height = o.height?.toDouble(),
         color = o.color,
@@ -321,6 +397,8 @@ class KubikGame(
         // -Dkubik.tap=5 — на кадре 5 сделать тап (down+up), как палец по экрану.
         // Нужен, чтобы проверять кнопки без телефона: на стенде нажимать нечем.
         tapFrame = System.getProperty("kubik.tap")?.toIntOrNull() ?: -1
+        tapX = System.getProperty("kubik.tapx")?.toIntOrNull() ?: -1
+        tapY = System.getProperty("kubik.tapy")?.toIntOrNull() ?: -1
     }
 
     override fun pause() {
@@ -382,8 +460,11 @@ class KubikGame(
         // вовсе, и кнопка «НАЧАТЬ» не срабатывала: событие ложилось в очередь,
         // а читать её было некому. Это и был «нажимаю — ничего не происходит».
         if (tapFrame >= 0 && Gdx.graphics.frameId == tapFrame.toLong()) {
-            pressEvents.addLast(true)
-            pressEvents.addLast(false)
+            // координаты в системе libGDX: y от НИЗА экрана, как в PressEvent
+            val tx = if (tapX >= 0) tapX else Gdx.graphics.width / 2
+            val ty = if (tapY >= 0) tapY else Gdx.graphics.height / 2
+            pressEvents.addLast(PressEvent(true, tx, ty))
+            pressEvents.addLast(PressEvent(false, tx, ty))
             Gdx.app.log("Kubik", "стенд: тап на кадре $tapFrame, фаза ${state.phase}")
         }
         pumpUiPresses()
@@ -454,8 +535,8 @@ class KubikGame(
         if (state.isRunning) return
         while (pressEvents.isNotEmpty()) {
             val press = pressEvents.removeFirst()
-            if (!press) continue
-            onUiPress()
+            if (!press.down) continue
+            onUiPress(press.x, press.y)
             // Остаток (отпускание пальца) выбрасываем: иначе тап, начавший забег,
             // в том же кадре прилетел бы в физику как прыжок.
             pressEvents.clear()
@@ -470,16 +551,16 @@ class KubikGame(
         gameTime = clock.elapsed
 
         // Автопрыжок для съёмки кадров без пальца
-        if (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L) pressEvents.addLast(!holding)
+        if (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L) pressEvents.addLast(PressEvent(!holding, -1, -1))
 
         // Разбираем ВСЕ нажатия, накопившиеся с прошлого кадра: пара down+up,
         // пришедшая между кадрами, должна дать прыжок, а не пропасть.
         while (pressEvents.isNotEmpty()) {
-            val press = pressEvents.removeFirst()
+            val ev = pressEvents.removeFirst()
+            val press = ev.down
             if (!state.isRunning) {
-                // вне забега нажатие — это кнопка интерфейса, а не прыжок:
-                // меню → начать, пауза → продолжить, финиш → заново
-                if (press) onUiPress()
+                // вне забега нажатие — это кнопка интерфейса, а не прыжок
+                if (press) onUiPress(ev.x, ev.y)
                 continue
             }
             player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
@@ -530,6 +611,8 @@ class KubikGame(
                         tutorial.onDeath(player.x)
                         // ячейка сохранила попытку — передаём это в счётчик
                         state.die(stateClock, savedByCell = hit.savedByCell)
+                        // лучший процент пишем ДО respawn(): после него player.x уже 0
+                        saveProgress(done = false)
                         respawn()
                         return
                     }
@@ -598,6 +681,8 @@ class KubikGame(
             passed = true
             finishPending = false
             state.finish()
+            // уровень пройден: done=true и 100 % — открывает следующий
+            saveProgress(done = true)
         }
     }
 
@@ -659,10 +744,27 @@ class KubikGame(
         return screenX >= w - s - 16 && screenY <= s + 16
     }
 
-    /** Нажатие вне забега: кнопки меню, паузы и финиша — тап и пробел равнозначны. */
-    private fun onUiPress() {
+    /**
+     * Нажатие вне забега: экран выбора уровня, кнопки меню, паузы и финиша.
+     * Тап и пробел равнозначны; у пробела координаты (-1,-1) — он жмёт «главную» кнопку.
+     */
+    private fun onUiPress(x: Int, y: Int) {
+        if (selectOpen) {
+            selectTap(x, y)
+            return
+        }
+        if (state.phase == GameState.Phase.FINISH) {
+            finishTap(x, y)
+            return
+        }
         when (state.phase) {
             GameState.Phase.MENU -> {
+                // кнопка «УРОВНИ» левее и выше кнопки «НАЧАТЬ» — проверяем её первой,
+                // иначе тап по ней начинал бы забег
+                if (inside(menuLevelsRect, x, y)) {
+                    selectOpen = true
+                    return
+                }
                 // забег начинается с начала трека: игровое время и музыка стартуют вместе
                 music.restart()
                 Gdx.app.log("Kubik", "меню: старт забега (тап/кнопка)")
@@ -685,6 +787,56 @@ class KubikGame(
         }
     }
 
+    /**
+     * Тап по экрану выбора уровня. Карточка — не текст, а прямоугольник:
+     * палец на телефоне промахивается мимо строки, если ловить только буквы.
+     */
+    private fun selectTap(x: Int, y: Int) {
+        if (x < 0) {   // пробел: открываем первый доступный уровень
+            val idx = LevelSet.LEVELS.indices.firstOrNull { progress.isUnlocked(it) } ?: 0
+            openLevel(idx)
+            return
+        }
+        for (r in cardRects) {
+            val idx = r[0].toInt()
+            if (x >= r[1] && x <= r[1] + r[3] && y >= r[2] && y <= r[2] + r[4]) {
+                if (progress.isUnlocked(idx)) openLevel(idx)
+                else Gdx.app.log("Kubik", "уровень ${LevelSet.LEVELS[idx].id} закрыт: сначала пройди предыдущий")
+                return
+            }
+        }
+    }
+
+    /** Загрузить уровень с экрана выбора и перейти к меню уровня. */
+    private fun openLevel(index: Int) {
+        loadLevel(index)
+        selectOpen = false
+        music.restart()
+        clock.reset()
+        Gdx.app.log("Kubik", "выбран уровень ${LevelSet.LEVELS[index].id}")
+    }
+
+    /**
+     * Тап по экрану финиша. В оригинале две кнопки — «Заново» и «Дальше»
+     * (`finishRestart` / `finishNextLevel`). Пробел и промах считаются «Заново»:
+     * так экран не превращается в ловушку, из которой нет выхода одним касанием.
+     */
+    private fun finishTap(x: Int, y: Int) {
+        val next = LevelSet.hasNext(levelIndex)
+        if (next && inside(finishNextRect, x, y)) {
+            state.finishNext(stateClock, hasNextLevel = true)
+            openLevel(levelIndex + 1)
+            return
+        }
+        if (!inside(finishRestartRect, x, y) && x >= 0 && next) return
+        // «Заново»
+        state.finishRestart(stateClock)
+        respawn()
+    }
+
+    private fun inside(r: FloatArray, x: Int, y: Int): Boolean =
+        r.size == 4 && x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]
+
     private fun drawHud(w: Float, h: Float) {
         val calls = renderer.drawCalls + 1   // +1: SpriteBatch с текстом
         batch.begin()
@@ -702,6 +854,12 @@ class KubikGame(
             batch.setColor(Color.WHITE)
         }
 
+        if (selectOpen) {
+            screenSelect(w, h)
+            batch.end()
+            return
+        }
+
         when (state.phase) {
             GameState.Phase.MENU -> screenMenu(w, h)
             GameState.Phase.PAUSED -> screenCenter(w, h, "ПАУЗА", "Тап — продолжить", h * 0.58f, h * 0.46f)
@@ -713,7 +871,7 @@ class KubikGame(
                 centered(bigFont, "УРОВЕНЬ ПРОЙДЕН", w, h * 0.70f)
                 centered(midFont, state.starsText(), w, h * 0.59f)
                 centered(font, "попыток: ${state.attempts}", w, h * 0.52f)
-                centered(midFont, "Тап — пройти заново", w, h * 0.42f)
+                drawFinishButtons(w, h)
             }
             GameState.Phase.PLAYING -> {
                 pauseButton(w, h)
@@ -781,11 +939,121 @@ class KubikGame(
         1f,
     )
 
+    /**
+     * Экран выбора уровня — порт `renderLevelSelect()` (`12-levels.js:258-300`).
+     *
+     * Четыре карточки в столбик: имя, подзаголовок со сложностью, лучший результат
+     * и звёзды прохождения. Заблокированная карточка затемнена и подписана «закрыт»,
+     * тап по ней ничего не делает — как в оригинале, где показывается статус
+     * «Сначала пройди ЛЕС».
+     */
+    private fun screenSelect(w: Float, h: Float) {
+        cardRects.clear()
+        centered(bigFont, "УРОВНИ", w, h * 0.90f)
+        val done = progress.doneCount()
+        centered(font, "пройдено $done из ${LevelSet.LEVELS.size}", w, h * 0.84f)
+
+        val cw = minOf(w * 0.72f, 620f)
+        val ch = 74f
+        val gap = 12f
+        val total = LevelSet.LEVELS.size * ch + (LevelSet.LEVELS.size - 1) * gap
+        var y = h * 0.50f + total / 2f - ch
+        val x = (w - cw) / 2f
+
+        for ((i, meta) in LevelSet.LEVELS.withIndex()) {
+            val p = progress.of(i)
+            val open = progress.isUnlocked(i)
+            // фон карточки: открытая — своя, закрытая — тёмная и приглушённая
+            if (open) batch.setColor(0.11f, 0.15f, 0.22f, 0.92f)
+            else batch.setColor(0.07f, 0.08f, 0.11f, 0.85f)
+            batch.draw(white, x, y, cw, ch)
+            // полоска слева цветом локации — чтобы карточки различались, а не сливались
+            batch.setColor(if (open) Color(1f, 0.69f, 0.18f, 0.95f) else Color(0.30f, 0.34f, 0.42f, 0.8f))
+            batch.draw(white, x, y, 6f, ch)
+            batch.setColor(Color.WHITE)
+
+            val nameColor = if (open) Color(0.96f, 0.97f, 1f, 1f) else Color(0.45f, 0.48f, 0.55f, 1f)
+            midFont.draw(batch, "${i + 1}. ${meta.name}", x + 20f, y + ch - 22f)
+            font.draw(batch, avatarLine(meta, p, open), x + 20f, y + 24f)
+
+            // справа: сложность и звёзды, если пройден
+            val diff = midFont
+            val dl = GlyphLayout(diff, meta.diff)
+            diff.draw(batch, dl, x + cw - dl.width - 18f, y + ch - 22f)
+            if (p.done) {
+                val stars = "★".repeat(maxStars(p.attempts)) + "☆".repeat(5 - maxStars(p.attempts))
+                val sl = GlyphLayout(font, stars)
+                font.draw(batch, sl, x + cw - sl.width - 18f, y + 24f)
+            }
+
+            cardRects.add(floatArrayOf(i.toFloat(), x, y, cw, ch))
+            y -= ch + gap
+        }
+        centered(font, "Тап по карточке — играть", w, h * 0.10f)
+    }
+
+    /**
+     * Строка под названием карточки. Сложность здесь НЕ повторяется:
+     * она стоит справа, и в первой версии «Легко» печаталось дважды в одной строке.
+     */
+    private fun avatarLine(meta: LevelMeta, p: LevelProgress, open: Boolean): String = when {
+        !open -> "закрыт · сначала пройди предыдущий"
+        p.done -> "пройден · лучший ${p.best}% · попыток ${p.attempts}"
+        p.best > 0 -> "доходил до ${p.best}% · попыток ${p.attempts}"
+        else -> "${meta.beats} бит · ${meta.seconds.toInt()} с"
+    }
+
+    /** Звёзды по попыткам — та же формула, что в [GameState.stars]. */
+    private fun maxStars(attempts: Int): Int = maxOf(1, 5 - maxOf(0, attempts - 1))
+
+    /** Кнопки экрана финиша: «Заново» и «Дальше» (если следующий уровень есть). */
+    private fun drawFinishButtons(w: Float, h: Float) {
+        val hasNext = LevelSet.hasNext(levelIndex)
+        val bw = minOf(w * 0.36f, 260f)
+        val bh = 64f
+        val by = h * 0.24f
+        val gap = 24f
+        if (hasNext) {
+            val left = (w - (bw * 2 + gap)) / 2f
+            finishRestartRect = floatArrayOf(left, by, bw, bh)
+            finishNextRect = floatArrayOf(left + bw + gap, by, bw, bh)
+            batch.setColor(0.16f, 0.20f, 0.28f, 0.95f)
+            batch.draw(white, finishRestartRect[0], by, bw, bh)
+            batch.setColor(1f, 0.69f, 0.18f, 0.95f)
+            batch.draw(white, finishNextRect[0], by, bw, bh)
+            batch.setColor(Color.WHITE)
+            centerIn(midFont, "ЗАНОВО", finishRestartRect[0], bw, by + bh * 0.64f, Color(0.86f, 0.90f, 0.96f, 1f))
+            centerIn(midFont, "ДАЛЬШЕ", finishNextRect[0], bw, by + bh * 0.64f, Color(0.09f, 0.07f, 0.04f, 1f))
+        } else {
+            val left = (w - bw) / 2f
+            finishRestartRect = floatArrayOf(left, by, bw, bh)
+            finishNextRect = FloatArray(4)
+            batch.setColor(1f, 0.69f, 0.18f, 0.95f)
+            batch.draw(white, left, by, bw, bh)
+            batch.setColor(Color.WHITE)
+            centerIn(midFont, "ЗАНОВО", left, bw, by + bh * 0.64f, Color(0.09f, 0.07f, 0.04f, 1f))
+        }
+        centered(font, "это был последний уровень" .takeIf { !hasNext } ?: "", w, by - 26f)
+    }
+
     /** Экран меню: название, подсказка, кнопка. */
     private fun screenMenu(w: Float, h: Float) {
-        centered(bigFont, "KUBIK", w, h * 0.66f)
+        val meta = LevelSet.LEVELS[levelIndex]
+        centered(bigFont, "KUBIK", w, h * 0.78f)
+        centered(midFont, meta.name, w, h * 0.68f)
+        // Кнопка возврата на выбор уровня: без неё из меню уровня не выйти,
+        // кроме как перезапуском приложения.
+        val lw = 150f
+        val lh = 44f
+        val lx = 16f
+        val ly = h - lh - 16f
+        menuLevelsRect = floatArrayOf(lx, ly, lw, lh)
+        batch.setColor(0.13f, 0.17f, 0.24f, 0.92f)
+        batch.draw(white, lx, ly, lw, lh)
+        batch.setColor(Color.WHITE)
+        centerIn(font, "УРОВНИ", lx, lw, ly + lh * 0.62f, Color(0.86f, 0.90f, 0.96f, 1f))
         centered(midFont, "нажмите, чтобы начать", w, h * 0.52f)
-        centered(font, "уровень $levelSeed · попыток ${state.attempts}", w, h * 0.44f)
+        centered(font, "${meta.diff} · попыток ${state.attempts}", w, h * 0.44f)
         // кнопка: не только текст, у неё есть рамка и заливка, иначе непонятно, куда жать
         val bw = minOf(w * 0.56f, 420f)
         val bh = 74f

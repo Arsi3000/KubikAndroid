@@ -1,0 +1,4495 @@
+{
+  "format": "kubik-levels-full-reference/1",
+  "purpose": "Полный пообъектный эталон 4 уровней Kubik: meta, profile и все объекты из generateLevelObjects(idx)",
+  "generation": {
+    "method": "executed original 12-levels.js via node:vm; meta/profile/objects are NOT handwritten",
+    "generator": "tools/levels/gen-levels-full-reference.js",
+    "runtime": "tools/levels/original-runtime.js",
+    "node": "v24.23.0",
+    "generatedAtUTC": "2026-12-17T20:11:09.591Z",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/12-levels/12-levels.js",
+          "sha256": "bf2b37d903450ce482de665b520ac8da35991a364b89e6745b6e7f642e887b49",
+          "bytes": 16976
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        }
+      ],
+      "config": {
+        "pixelsPerBeat": 200,
+        "blockUnit": 44,
+        "blockBeat": 0.22
+      },
+      "extracted": {
+        "12-levels.js": [
+          "GD_PROGRESS_KEY",
+          "GD_LEVELS",
+          "loadProgress",
+          "saveProgress",
+          "getLevelProgress",
+          "recordLevelResult",
+          "isLevelUnlocked",
+          "levelRng",
+          "levelProfile",
+          "generateLevelObjects",
+          "getLevelData",
+          "renderLevelSelect"
+        ],
+        "02-dom-state.js": [
+          "CONFIG.pixelsPerBeat",
+          "CONFIG.blockUnit"
+        ],
+        "03-fx.js": [
+          "LOCATION_PRESETS",
+          "LEVEL_DATA"
+        ]
+      },
+      "helpers": "const LOCATION_PRESETS = [\n    { name:'ПУСТЫНЯ', skyTop:'#3a2a1a', skyBottom:'#6b4f2a', groundColor:'#8a6a3a', accent:'#e8c9a0' },\n    { name:'ЛЕС',     skyTop:'#0f1a12', skyBottom:'#1e3320', groundColor:'#2d4024', accent:'#7fa650' },\n    { name:'ЗАВОД',   skyTop:'#0d1b2a', skyBottom:'#16304a', groundColor:'#263d33', accent:'#5fa8d3' },\n    { name:'ШКОЛА',   skyTop:'#1a1526', skyBottom:'#2c2340', groundColor:'#3a3046', accent:'#b58cff' },\n];\n\nconst LEVEL_DATA = {\n    bpm: 128,\n    locations: LOCATION_PRESETS.map(l => ({ ...l })),\n    objects: [\n    // spike@4.5 удалён после повторных столкновений автобота.\n    { type: 'orb', beat: 4.2, color: 'yellow', y: 110 },\n    // spike_small@6.5 удалён после повторных столкновений автобота.\n    { type: 'orb', beat: 8.2, color: 'blue', y: 160 },\n    { type: 'spike', beat: 15 }, // перенесён из 10.5 после остановки автобота на ~19%\n    { type: 'spike_small', beat: 13.5 },\n    { type: 'orb', beat: 14.5, color: 'yellow', y: 90 },\n    // ПЛАН 4: исходная лестница 2→4→6 возвращена: ботная симуляция проходит\n    // её прыжком, а сглаженная 2→3→4 давала застревание на beat 18.8.\n    // ПЛАН 4: удалена связка «лестница платформ 2→4→6 + ковёр 19.5–21.5».\n    // Ботная симуляция застревала на beat 18–19, задевая боковую грань v4/v6.\n    // Участок становится плоским: шипы 13.5 и 25, orb 14.5 — бот проходит его\n    // обычными прыжками, как остальные шипы.\n    { type: 'coin', beat: 18.0 },\n    { type: 'platform', beat: 24, v: 6, w: 3 },\n    // spike@25 удалён: перенос на 33 не помог прохождению.\n    // ПЛАН 4: ковёр 27–29.5 с наложенным шипом 28.5 и лестница 26.5 v4 → 29.5 v2\n    // давали петлю смерти на beat 26–28. Заменены одиночным шипом 28.5.\n    { type: 'spike', beat: 34, y: 0 }, // пробный перенос с 28.5\n    { type: 'orb', beat: 31, color: 'yellow', y: 80 },\n    // spike@36 удалён после неудачного переноса на 38 и повторных столкновений.\n    // ПЛАН 4: убрана «лестница» платформ 34.2/36.5/38.5 и разрежена серия\n    // потолочных шипов — бот застревал на beat 33–37. Оставлен один flip-шип.\n    // ПЛАН 4: шипы 37.5 и 41.5 убраны — бот циклился 35–37.\n    { type: 'coin', beat: 39 },\n    { type: 'orb', beat: 40.5, color: 'blue', y: 150 },\n    // spike@45.5 удалён: бот погибает на нём после очистки участка 42–42.5.\n    // ПЛАН 4: ship-секция разрежена — плотный кластер flip-шипов 49/51/53\n    // и chain_saw 55 давали петлю на beat 54. Оставлены два шипа с зазором.\n    { type: 'portal', beat: 47, mode: 'ship' },\n    { type: 'spike', beat: 51, y: 120, flip: true },\n    { type: 'spike', beat: 57, y: 180, flip: true },\n    { type: 'orb', beat: 60.5, color: 'yellow', y: 170 },\n    { type: 'portal', beat: 62, mode: 'cube' },\n    // ПЛАН 4: весь кластер 64–79 очищен (включая дубль spike 76.5) —\n    // безопасный коридор после портала 62.\n    { type: 'orb', beat: 78, color: 'red', y: 140 },\n    // ПЛАН 4: platform 81 удалёна — ship бился о неё на y=0.\n\n    // ПЛАН 4: кластер врагов 82–93 и ковёр 81–83.5 заменены на монеты —\n    // ботная симуляция не предсказывала столкновение с enemy на платформах.\n    { type: 'coin', beat: 82 },\n    { type: 'platform', beat: 85, v: 4, w: 3 },\n    { type: 'coin', beat: 86 },\n    { type: 'platform', beat: 88.5, v: 6, w: 3 },\n    { type: 'coin', beat: 89.5 },\n    // ПЛАН 4: platform 92 → platform_oneway (проход снизу), platform 100.5 удалёна\n    // — death-loop 96–101: бот спрыгивал с 92 и бился о бок 100.5.\n    { type: 'platform_oneway', beat: 92, v: 4, w: 3 },\n    { type: 'coin', beat: 93 },\n    { type: 'orb', beat: 95, color: 'yellow', y: 160 },\n    // ПЛАН 4: шипы 96.5/98.5 удалены — death-loop 96–101.\n    // ПЛАН 4: третий ковёр 101 удалён — death-loop 99–101. Заменён монетой.\n    { type: 'coin', beat: 101 },\n    // ПЛАН 4: четвёртый ковёр 122 убран — бот циклился 113–122.\n    { type: 'coin', beat: 122 },\n    { type: 'platform', beat: 103.5, v: 4, w: 3 },\n    { type: 'platform', beat: 106.5, v: 5, w: 3 },\n    { type: 'orb', beat: 105, color: 'blue', y: 200 },\n    { type: 'platform', beat: 109.5, v: 4, w: 3 },\n    // ПЛАН 4: кластер 113.5 flip + platform 115.5 + spike 118.5 давал death-loop\n    // 114–120. Убран flip и платформа, оставлен один spike 118.5.\n    { type: 'coin', beat: 118.5 }, // ПЛАН 4: spike→coin (death-loop 113–120)\n    // ПЛАН 4: arrow/chain-блоки 127–142 заменены простыми шипами —\n    // симуляция не моделировала их движение, давая петлю смерти.\n    // ПЛАН 4: весь коридор 110–126 очищен —death-loop 113–120.\n    { type: 'coin', beat: 121 },\n    { type: 'coin', beat: 124 },\n    { type: 'spike', beat: 129.5 },\n    { type: 'coin', beat: 134.5 }, // ПЛАН 4: spike_small→coin\n    { type: 'spike', beat: 140 },\n    { type: 'orb', beat: 144, color: 'yellow', y: 120 },\n    { type: 'relic', beat: 203, id: 1 },\n    { type: 'platform', beat: 24.8, v: 6, w: 2 },\n    // spike@42.5 удалён: реальная повторная смерть автобота после удаления enemy@42.\n    { type: 'platform', beat: 49, v: 4, w: 3 },\n    { type: 'platform', beat: 56, v: 5, w: 3 },\n    // ПЛАН 4: коридор 62–80 очищен от шипов/платформ — бот циклился 65–71.\n    { type: 'coin', beat: 65.8 },\n    { type: 'coin', beat: 69.5 },\n    { type: 'coin', beat: 71.5 },\n    { type: 'coin', beat: 77.5 },\n    { type: 'coin', beat: 79.8 },\n    // ПЛАН 4: platform 95.5/98.2 удалены.\n    { type: 'coin', beat: 95.5 },\n    { type: 'coin', beat: 98.2 },\n    { type: 'spike_small', beat: 104 },\n    { type: 'platform', beat: 102.8, v: 5, w: 2 },\n    { type: 'spike', beat: 104 },\n    { type: 'platform', beat: 108.2, v: 5, w: 2 },\n    // ПЛАН 4: wave-кластер 110–123 удалён (не фильтруется по mode).\n    { type: 'coin', beat: 110.5 },\n    { type: 'coin', beat: 111.8 },\n    { type: 'coin', beat: 116.5 },\n    { type: 'coin', beat: 119.5 },\n    { type: 'coin', beat: 123 },\n    { type: 'platform', beat: 126.5, v: 4, w: 3 },\n    { type: 'platform', beat: 131, v: 2, w: 3 },\n    { type: 'platform', beat: 136, v: 4, w: 3 },\n    { type: 'platform', beat: 141.5, v: 3, w: 2 },\n    { type: 'platform', beat: 145.2, v: 2, w: 2 },\n    { type: 'spike', beat: 149 },\n    // platform@47.5 удалена: столкновение автобота в режиме ship (beat≈48).\n    { type: 'platform', beat: 54, v: 10, w: 3 },\n    // ПЛАН 4: высокие платформы 93.5/101.5/105 (v9–10) в ship-режиме\n    // давали death-loop 96–100 — удалены, полёт опять свободный.\n    // ПЛАН 4: platform 84.5 удалёна.\n\n    // ПЛАН 4: platform 118.5 удалёна — ловушка.\n\n    { type: 'platform', beat: 128, v: 8, w: 2 },\n    { type: 'platform', beat: 133.5, v: 6, w: 3 },\n    { type: 'platform', beat: 138, v: 9, w: 2 },\n    { type: 'platform', beat: 142.5, v: 6, w: 2 },\n    { type: 'platform', beat: 146.5, v: 7, w: 2 },\n    // spike@46.5 удалён: автобот погибает на нём в повторном прогоне.\n    { type: 'spike_small', beat: 51.5 },\n    { type: 'spike', beat: 55.5, y: 352, flip: true },\n    { type: 'spike', beat: 60.5 },\n    // ПЛАН 4: кластер 68/74.5/76.5 удалён — шары не фильтруются по mode,\n    // все опасности сосуществуют и дают death-loop 65–80.\n    { type: 'coin', beat: 68 },\n    { type: 'coin', beat: 74.5 },\n    { type: 'coin', beat: 76.5 },\n    // ПЛАН 4: ship-шипы 85.5/90.5/94.5 удалены — death-loop 81–99.\n    { type: 'coin', beat: 85.5 },\n    { type: 'coin', beat: 90.5 },\n    { type: 'coin', beat: 94.5 },\n    { type: 'spike_small', beat: 104.5 },\n    // ПЛАН 4: remaining-mode кластер 110–122 удалён.\n    { type: 'coin', beat: 110.5 },\n    { type: 'coin', beat: 114.5 },\n    { type: 'coin', beat: 122.5 },\n    { type: 'spike_small', beat: 130.5 },\n    { type: 'spike', beat: 135.5, y: 352, flip: true },\n    { type: 'spike_small', beat: 143.5 },\n    { type: 'spike', beat: 148.5 },\n    { type: 'coin', beat: 5, artId: 1 },\n    { type: 'coin', beat: 12, artId: 2 },\n    { type: 'coin', beat: 20.5, artId: 3 },\n    { type: 'coin', beat: 30, artId: 4 },\n    { type: 'coin', beat: 34, artId: 5 },\n    { type: 'coin', beat: 43, artId: 6 },\n    { type: 'coin', beat: 50, artId: 7 },\n    { type: 'coin', beat: 58, artId: 1 },\n    { type: 'coin', beat: 67, artId: 2 },\n    { type: 'coin', beat: 73, artId: 3 },\n    { type: 'coin', beat: 83, artId: 4 },\n    { type: 'coin', beat: 87, artId: 5 },\n    { type: 'coin', beat: 91, artId: 6 },\n    { type: 'coin', beat: 99, artId: 7 },\n    { type: 'coin', beat: 108, artId: 1 },\n    { type: 'coin', beat: 117, artId: 2 },\n    { type: 'coin', beat: 126, artId: 3 },\n    { type: 'coin', beat: 135, artId: 4 },\n    { type: 'coin', beat: 143, artId: 5 },\n    { type: 'coin', beat: 146, artId: 6 },\n    // ДОБАВЛЕНИЕ ПРЕПЯТСТВИЙ (уровень 1): +40% к 1-й трети, +30% ко 2-й, +25% к 3-й.\n    // Каждое добавляется отдельно и проверяется автоботом перед следующим.\n    // 1/9: spike_small в пустом участке 13.5→25 (1-я треть).\n    { type: 'spike_small', beat: 19.5 },\n    // Ковёр 22–23 удалён по просьбе: автобот трижды погиб на нём в реальной игре.\n    // 3/9: враг в пустом участке 32.5→42.5 (1-я треть), сбивается прыжком.\n    // enemy@42 удалён: повторные смерти автобота при реальном прогоне.\n    // 4/9: блок-ostrёе перед 42.5 (1-я треть) — 1-я треть доведена до +40%.\n    // arrow_block удалён: перенос 43→46 не устранил повторные столкновения автобота.\n    // 5/9: шестерня в пустом участке 60.5→101 (2-я треть).\n    { type: 'gear', beat: 70, v: 3, r: 2 },\n    // 6/9: цепь с пилой после gear (2-я треть) — 2-я треть доведена до +30%.\n    { type: 'chain_saw', beat: 84, v: 5, r: 0.9 },\n    // 7/9: пика в пустом участке 101→149 (3-я треть).\n    { type: 'spike', beat: 112 },\n    // 8/9: цепной блок в 3-й трети.\n    { type: 'chain_block', beat: 120 },\n    // 9/9: маленькая пика перед финалом (3-я треть) — 3-я треть доведена до +25%.\n    { type: 'spike_small', beat: 139 },\n    // ПЛАН 4: вторая половина первой карты (beat 75–150). Препятствий в\n    // первой половине 26 → добавляем 26 + 15% = 30 всеми видами, шаг 2.4 бита.\n    ...Array.from({ length: 30 }, (_, i) => {\n        const beat = 82 + i * 2.2;                  // 82 … 145.8 (пусто до 101)\n        const kinds = [\n            { type:'spike_small' }, { type:'spike' },\n            { type:'spike_carpet', fromBeat:beat, toBeat:beat + 0.5 },\n            { type:'spike_small', v:1 }, { type:'platform', v:2, w:1.2 },\n            { type:'spike', v:1 }, { type:'chain_block' },\n            { type:'platform', v:3, w:1 }\n        ];\n        // Первый объект серии сдвинут с 82 на 83.5: там одновременно была\n        // монета, а узкий spike_small ловил бота на земле.\n        return { ...kinds[i % kinds.length], beat: i === 0 ? 83.5 : beat };\n    }).filter((_, i) => i !== 4), // platform@90.8: перенос на 94.8 не устранил столкновения\n    // Дополнительная финальная секция: интервалы в битах оставляют место для прыжка.\n    { type: 'spike_small', beat: 152 },\n    { type: 'spike_carpet', beat: 155, fromBeat: 155, toBeat: 155.75 },\n    { type: 'spike', beat: 159 },\n    { type: 'spike_small', beat: 165 },\n    { type: 'spike', beat: 168.5 },\n    { type: 'spike_small', beat: 173 },\n    { type: 'spike_carpet', beat: 177, fromBeat: 177, toBeat: 177.75 },\n    { type: 'spike', beat: 182 },\n    { type: 'spike_small', beat: 186 },\n    { type: 'spike_carpet', beat: 190, fromBeat: 190, toBeat: 190.75 },\n    { type: 'spike', beat: 195 },\n    { type: 'spike_small', beat: 200 },\n] };"
+    },
+    "notes": "числа записаны как есть (JS number), порядок объектов и ключей — как в оригинале"
+  },
+  "levels": [
+    {
+      "id": "dust",
+      "idx": 0,
+      "meta": {
+        "id": "dust",
+        "name": "ПУСТЫНЯ",
+        "subtitle": "разминка · 112 BPM",
+        "diff": "Легко",
+        "loc": 0,
+        "bpm": 112,
+        "music": "pustyea-112.mp3"
+      },
+      "profile": {
+        "beats": 150,
+        "spikeGap": 5.5,
+        "platEvery": 1.285,
+        "hazards": 0.55,
+        "highChance": 0.35,
+        "seed": 1301
+      },
+      "objects": [
+        {
+          "type": "platform",
+          "beat": 3,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 4.31,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 5.82,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 7.16,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 8.77,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 10.17,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 12.52,
+          "v": 5.5
+        },
+        {
+          "type": "platform",
+          "beat": 12.08,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 13.62,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 15.46,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 16.81,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 18.2,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 19.79,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 21.15,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 22.46,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 24.34,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 25.7,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 27.07,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 28.84,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 30.14,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 32.49,
+          "v": 4.5
+        },
+        {
+          "type": "platform",
+          "beat": 31.54,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 33.32,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 35.03,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 36.42,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 37.83,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 39.2,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 40.64,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 42.34,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 43.88,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 46.23,
+          "v": 4.5
+        },
+        {
+          "type": "platform",
+          "beat": 45.46,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 46.81,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 48.77,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 51.12,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 50.54,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 52.05,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 53.68,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 55.22,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 56.51,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 58.28,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 59.8,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 61.67,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 63.18,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 64.87,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 66.45,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 67.83,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 69.55,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 71.18,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 73.53,
+          "v": 2.5
+        },
+        {
+          "type": "platform",
+          "beat": 72.76,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 74.54,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 75.9,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 77.45,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 79.07,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 80.52,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 82.22,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 83.86,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 85.41,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 87.01,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 88.63,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 90.02,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 91.44,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 93,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 94.7,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 96.03,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 97.59,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 99.24,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 100.68,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 102.58,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 104.05,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 105.63,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 107.16,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 109.51,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 109.01,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 110.64,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 112.3,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 113.79,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 116.14,
+          "v": 5.5
+        },
+        {
+          "type": "platform",
+          "beat": 115.5,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 116.98,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 118.81,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 120.15,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 122.5,
+          "v": 2.5
+        },
+        {
+          "type": "platform",
+          "beat": 121.81,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 123.75,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 126.1,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 125.55,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 127.12,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 129.47,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 128.48,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 130.46,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 132.04,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 133.4,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 134.74,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 136.28,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 137.59,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 139.94,
+          "v": 5.5
+        },
+        {
+          "type": "platform",
+          "beat": 139.53,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 141.37,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 143.26,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 144.83,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 146.43,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike",
+          "beat": 10.29
+        },
+        {
+          "type": "spike",
+          "beat": 17.28
+        },
+        {
+          "type": "spike_small",
+          "beat": 23.58
+        },
+        {
+          "type": "spike",
+          "beat": 29.48
+        },
+        {
+          "type": "spike",
+          "beat": 35.2
+        },
+        {
+          "type": "spike_small",
+          "beat": 35.75
+        },
+        {
+          "type": "spike",
+          "beat": 41.92
+        },
+        {
+          "type": "spike",
+          "beat": 48.75
+        },
+        {
+          "type": "spike_small",
+          "beat": 49.3
+        },
+        {
+          "type": "spike_small",
+          "beat": 55.14
+        },
+        {
+          "type": "spike_small",
+          "beat": 61.41
+        },
+        {
+          "type": "spike",
+          "beat": 68.26
+        },
+        {
+          "type": "spike_small",
+          "beat": 75.21
+        },
+        {
+          "type": "spike",
+          "beat": 81.81
+        },
+        {
+          "type": "spike",
+          "beat": 88.28
+        },
+        {
+          "type": "spike",
+          "beat": 94.48
+        },
+        {
+          "type": "spike_small",
+          "beat": 95.03
+        },
+        {
+          "type": "spike_small",
+          "beat": 100.38
+        },
+        {
+          "type": "spike_small",
+          "beat": 105.99
+        },
+        {
+          "type": "spike",
+          "beat": 112.93
+        },
+        {
+          "type": "spike",
+          "beat": 119.4
+        },
+        {
+          "type": "spike",
+          "beat": 126.46
+        },
+        {
+          "type": "spike",
+          "beat": 132.71
+        },
+        {
+          "type": "spike",
+          "beat": 139.07
+        },
+        {
+          "type": "spike",
+          "beat": 145.11
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 34,
+          "fromBeat": 34,
+          "toBeat": 36
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 60,
+          "fromBeat": 60,
+          "toBeat": 62
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 89,
+          "fromBeat": 89,
+          "toBeat": 91
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 116,
+          "fromBeat": 116,
+          "toBeat": 118
+        },
+        {
+          "type": "chain_saw",
+          "beat": 18,
+          "v": 6
+        },
+        {
+          "type": "chain_block",
+          "beat": 40.82,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "chain_block",
+          "beat": 67.78,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "gear",
+          "beat": 90.34,
+          "v": 5,
+          "r": 34
+        },
+        {
+          "type": "chain_block",
+          "beat": 117.72,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "orb",
+          "beat": 12,
+          "v": 5,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 28.22,
+          "v": 6,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 44.97,
+          "v": 6,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 58.53,
+          "v": 6,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 74.77,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 92.37,
+          "v": 6,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 106.06,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 120.75,
+          "v": 4,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 136.34,
+          "v": 5,
+          "color": "red"
+        },
+        {
+          "type": "portal",
+          "beat": 63,
+          "mode": "ship"
+        },
+        {
+          "type": "portal",
+          "beat": 111,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 93,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 6,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 15.61,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 25.16,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 32.91,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 40.72,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 50.11,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 59.74,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 67.41,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 74.71,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 82.37,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 91.99,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 99.37,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 106.9,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 114.73,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 123.01,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 130.04,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 139.07,
+          "v": 3
+        }
+      ]
+    },
+    {
+      "id": "pochinki",
+      "idx": 1,
+      "meta": {
+        "id": "pochinki",
+        "name": "ЛЕС",
+        "subtitle": "плотнее · 104 BPM",
+        "diff": "Средне",
+        "loc": 1,
+        "bpm": 104,
+        "music": "les-104.mp3"
+      },
+      "profile": {
+        "beats": 178,
+        "spikeGap": 4.2,
+        "platEvery": 1.5,
+        "hazards": 0.75,
+        "highChance": 0.5,
+        "seed": 2207
+      },
+      "objects": [
+        {
+          "type": "platform",
+          "beat": 6.85,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 7.22,
+          "v": 2.5
+        },
+        {
+          "type": "platform",
+          "beat": 6.59,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 8.9,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 11.87,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 14.54,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 17.21,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 20.39,
+          "v": 5.5
+        },
+        {
+          "type": "platform",
+          "beat": 19.29,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 21.78,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 24.5,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 26.58,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 29,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 31.32,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 33.64,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 36.52,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 38.72,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 41.09,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 43.66,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 45.94,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 48.06,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 50.11,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 52.26,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 54.97,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 58.14,
+          "v": 4.5
+        },
+        {
+          "type": "platform",
+          "beat": 57.65,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 60.25,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 62.61,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 64.64,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 67.19,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 69.66,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 72.83,
+          "v": 5.5
+        },
+        {
+          "type": "platform",
+          "beat": 72.05,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 74.64,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 77.27,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 80.08,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 82.63,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 85.36,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 87.71,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 90.09,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 92.25,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 94.69,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 97.24,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 100.14,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 102.63,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 104.94,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 107.22,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 110.01,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 112.6,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 114.8,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 117.21,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 119.37,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 121.47,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 123.67,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 126.5,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 128.56,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 131.34,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 133.43,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 136.22,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 139.12,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 141.56,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 144.18,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 146.8,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 148.89,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 151.24,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 153.45,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 156.29,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 158.36,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 160.53,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 163.44,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 166.62,
+          "v": 4.5
+        },
+        {
+          "type": "platform",
+          "beat": 165.83,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 169.01,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 168.71,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 170.78,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 172.98,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 175.55,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 177.71,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 180.89,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 180.6,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 183.34,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 186.06,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 188.3,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 190.43,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 193.39,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 196.56,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 195.83,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 197.99,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 200.65,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 203.46,
+          "v": 10,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 205.97,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 209.14,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 208.01,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 211.18,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 210.75,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 213.21,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 215.87,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 218.38,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 221.22,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 223.47,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 225.71,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 228.5,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 231,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 233.83,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "spike_small",
+          "beat": 6.08
+        },
+        {
+          "type": "spike_small",
+          "beat": 12.83
+        },
+        {
+          "type": "spike_small",
+          "beat": 13.57
+        },
+        {
+          "type": "spike_small",
+          "beat": 19.7
+        },
+        {
+          "type": "spike_small",
+          "beat": 21.4
+        },
+        {
+          "type": "spike_small",
+          "beat": 26.3
+        },
+        {
+          "type": "spike",
+          "beat": 32.52
+        },
+        {
+          "type": "spike",
+          "beat": 38.57
+        },
+        {
+          "type": "spike",
+          "beat": 45.86
+        },
+        {
+          "type": "spike_small",
+          "beat": 52.8
+        },
+        {
+          "type": "spike_small",
+          "beat": 59.52
+        },
+        {
+          "type": "spike",
+          "beat": 65.29
+        },
+        {
+          "type": "spike_small",
+          "beat": 66.03
+        },
+        {
+          "type": "spike",
+          "beat": 72.4
+        },
+        {
+          "type": "spike_small",
+          "beat": 78.57
+        },
+        {
+          "type": "spike",
+          "beat": 85.82
+        },
+        {
+          "type": "spike",
+          "beat": 93.47
+        },
+        {
+          "type": "spike_small",
+          "beat": 101.28
+        },
+        {
+          "type": "spike_small",
+          "beat": 108.96
+        },
+        {
+          "type": "spike",
+          "beat": 116.06
+        },
+        {
+          "type": "spike",
+          "beat": 122.23
+        },
+        {
+          "type": "spike_small",
+          "beat": 122.97
+        },
+        {
+          "type": "spike",
+          "beat": 128.41
+        },
+        {
+          "type": "spike",
+          "beat": 136.07
+        },
+        {
+          "type": "spike",
+          "beat": 142.03
+        },
+        {
+          "type": "spike_small",
+          "beat": 149.53
+        },
+        {
+          "type": "spike",
+          "beat": 156.49
+        },
+        {
+          "type": "spike",
+          "beat": 163.16
+        },
+        {
+          "type": "spike",
+          "beat": 170.78
+        },
+        {
+          "type": "spike",
+          "beat": 177.94
+        },
+        {
+          "type": "spike",
+          "beat": 183.61
+        },
+        {
+          "type": "spike",
+          "beat": 189.86
+        },
+        {
+          "type": "spike_small",
+          "beat": 190.61
+        },
+        {
+          "type": "spike_small",
+          "beat": 196.8
+        },
+        {
+          "type": "spike_small",
+          "beat": 203.9
+        },
+        {
+          "type": "spike_small",
+          "beat": 210.42
+        },
+        {
+          "type": "spike_small",
+          "beat": 211.17
+        },
+        {
+          "type": "spike",
+          "beat": 216.89
+        },
+        {
+          "type": "spike",
+          "beat": 223.92
+        },
+        {
+          "type": "spike",
+          "beat": 230.9
+        },
+        {
+          "type": "spike_small",
+          "beat": 237.07
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 45.9,
+          "fromBeat": 45.9,
+          "toBeat": 46.78
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 86.4,
+          "fromBeat": 86.4,
+          "toBeat": 87.28
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 128.25,
+          "fromBeat": 128.25,
+          "toBeat": 129.13
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 163.35,
+          "fromBeat": 163.35,
+          "toBeat": 164.23
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 203.85,
+          "fromBeat": 203.85,
+          "toBeat": 204.73
+        },
+        {
+          "type": "chain_block",
+          "beat": 24.3,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "chain_block",
+          "beat": 50.14,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "gear",
+          "beat": 82.5,
+          "v": 4,
+          "r": 34
+        },
+        {
+          "type": "chain_block",
+          "beat": 110.54,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "chain_saw",
+          "beat": 142.88,
+          "v": 7
+        },
+        {
+          "type": "chain_block",
+          "beat": 172.34,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "chain_block",
+          "beat": 201.5,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "orb",
+          "beat": 16.2,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 40.14,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 63.13,
+          "v": 5,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 86.63,
+          "v": 3,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 106.25,
+          "v": 4,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 125.63,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 148.95,
+          "v": 4,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 169.22,
+          "v": 4,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 192.6,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 213.15,
+          "v": 4,
+          "color": "yellow"
+        },
+        {
+          "type": "portal",
+          "beat": 101.25,
+          "mode": "ball"
+        },
+        {
+          "type": "portal",
+          "beat": 178.2,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 148.5,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 8.1,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 17.64,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 30.47,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 42.32,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 53.97,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 66.51,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 77.92,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 87.87,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 97.65,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 107.1,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 120.51,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 132.84,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 142.97,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 155.18,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 165.56,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 178.46,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 189.54,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 200.7,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 211.23,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 221.21,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 231.58,
+          "v": 2
+        }
+      ]
+    },
+    {
+      "id": "military",
+      "idx": 2,
+      "meta": {
+        "id": "military",
+        "name": "ЗАВОД",
+        "subtitle": "жёстко · 144 BPM",
+        "diff": "Сложно",
+        "loc": 2,
+        "bpm": 144,
+        "music": "military-144.mp3"
+      },
+      "profile": {
+        "beats": 175,
+        "spikeGap": 3.3,
+        "platEvery": 1.28,
+        "hazards": 0.95,
+        "highChance": 0.6,
+        "seed": 3313
+      },
+      "objects": [
+        {
+          "type": "platform",
+          "beat": 3,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 4.96,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 6.84,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 8.2,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 9.88,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 11.26,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 13.11,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 14.97,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 16.74,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 18.46,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 20.81,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 20.24,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 22.59,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 22.05,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 23.5,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 25.25,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 26.82,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 28.54,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 30.08,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 31.41,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 32.72,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 34.01,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 35.49,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 37.39,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 39.22,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 40.66,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 42.52,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 44.87,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 44.24,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 45.71,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 47.64,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 49.06,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 51,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 52.92,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 54.87,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 56.42,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 57.98,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 59.3,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 61.14,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 62.9,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 64.48,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 66.28,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 67.73,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 69.48,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 70.89,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 73.24,
+          "v": 10.5
+        },
+        {
+          "type": "platform",
+          "beat": 72.55,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 74.2,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 75.61,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 77.96,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 77.46,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 79.21,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 80.73,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 83.08,
+          "v": 4.5
+        },
+        {
+          "type": "platform",
+          "beat": 82.17,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 83.52,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 84.84,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 86.51,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 88.39,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 90.74,
+          "v": 3.5
+        },
+        {
+          "type": "platform",
+          "beat": 90.37,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 92.08,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 93.89,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 95.87,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 97.33,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 99.22,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 100.72,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 102.52,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 104.38,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 106.25,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 108.15,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 109.54,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 111.46,
+          "v": 10,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 113.19,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 115.08,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 117.02,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 118.3,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 119.95,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 121.75,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 123.61,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 125.44,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 127.79,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 127.11,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 128.66,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 130.07,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 131.5,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 132.84,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 134.28,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 135.89,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 137.28,
+          "v": 3,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 138.68,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 140.63,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 141.93,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 144.28,
+          "v": 6.5
+        },
+        {
+          "type": "platform",
+          "beat": 143.44,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 145.36,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 146.74,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 148.27,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 150.24,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 151.9,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 153.41,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 155.32,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 156.64,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 158.42,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 160.77,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 159.89,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 161.4,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 163.26,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 165.61,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 165.01,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 166.75,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 168.18,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 169.46,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 171.81,
+          "v": 10.5
+        },
+        {
+          "type": "platform",
+          "beat": 171.33,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike_small",
+          "beat": 8.55
+        },
+        {
+          "type": "spike",
+          "beat": 12.8
+        },
+        {
+          "type": "spike",
+          "beat": 16.6
+        },
+        {
+          "type": "spike",
+          "beat": 21.31
+        },
+        {
+          "type": "spike",
+          "beat": 25.8
+        },
+        {
+          "type": "spike_small",
+          "beat": 26.35
+        },
+        {
+          "type": "spike_small",
+          "beat": 30.28
+        },
+        {
+          "type": "spike",
+          "beat": 33.64
+        },
+        {
+          "type": "spike_small",
+          "beat": 38.4
+        },
+        {
+          "type": "spike_small",
+          "beat": 38.95
+        },
+        {
+          "type": "spike",
+          "beat": 42.3
+        },
+        {
+          "type": "spike",
+          "beat": 46.47
+        },
+        {
+          "type": "spike_small",
+          "beat": 47.02
+        },
+        {
+          "type": "spike",
+          "beat": 50.15
+        },
+        {
+          "type": "spike_small",
+          "beat": 50.7
+        },
+        {
+          "type": "spike",
+          "beat": 54.56
+        },
+        {
+          "type": "spike",
+          "beat": 58.83
+        },
+        {
+          "type": "spike_small",
+          "beat": 62.89
+        },
+        {
+          "type": "spike",
+          "beat": 67.77
+        },
+        {
+          "type": "spike_small",
+          "beat": 68.32
+        },
+        {
+          "type": "spike_small",
+          "beat": 71.4
+        },
+        {
+          "type": "spike_small",
+          "beat": 75.26
+        },
+        {
+          "type": "spike",
+          "beat": 78.93
+        },
+        {
+          "type": "spike",
+          "beat": 83.32
+        },
+        {
+          "type": "spike_small",
+          "beat": 87.94
+        },
+        {
+          "type": "spike",
+          "beat": 92.41
+        },
+        {
+          "type": "spike_small",
+          "beat": 97.27
+        },
+        {
+          "type": "spike",
+          "beat": 100.57
+        },
+        {
+          "type": "spike_small",
+          "beat": 104.87
+        },
+        {
+          "type": "spike_small",
+          "beat": 105.42
+        },
+        {
+          "type": "spike",
+          "beat": 109.3
+        },
+        {
+          "type": "spike",
+          "beat": 112.67
+        },
+        {
+          "type": "spike_small",
+          "beat": 117.07
+        },
+        {
+          "type": "spike",
+          "beat": 121.67
+        },
+        {
+          "type": "spike_small",
+          "beat": 126.12
+        },
+        {
+          "type": "spike",
+          "beat": 129.97
+        },
+        {
+          "type": "spike",
+          "beat": 133.82
+        },
+        {
+          "type": "spike_small",
+          "beat": 137.55
+        },
+        {
+          "type": "spike",
+          "beat": 142.2
+        },
+        {
+          "type": "spike",
+          "beat": 146.69
+        },
+        {
+          "type": "spike_small",
+          "beat": 147.24
+        },
+        {
+          "type": "spike",
+          "beat": 151.07
+        },
+        {
+          "type": "spike",
+          "beat": 154.85
+        },
+        {
+          "type": "spike",
+          "beat": 158.46
+        },
+        {
+          "type": "spike_small",
+          "beat": 161.92
+        },
+        {
+          "type": "spike",
+          "beat": 166.43
+        },
+        {
+          "type": "spike_small",
+          "beat": 169.73
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 34,
+          "fromBeat": 34,
+          "toBeat": 36
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 60,
+          "fromBeat": 60,
+          "toBeat": 62
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 92,
+          "fromBeat": 92,
+          "toBeat": 94
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 124,
+          "fromBeat": 124,
+          "toBeat": 126
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 152,
+          "fromBeat": 152,
+          "toBeat": 154
+        },
+        {
+          "type": "gear",
+          "beat": 18,
+          "v": 3,
+          "r": 34
+        },
+        {
+          "type": "gear",
+          "beat": 35.1,
+          "v": 3,
+          "r": 34
+        },
+        {
+          "type": "chain_saw",
+          "beat": 50.52,
+          "v": 7
+        },
+        {
+          "type": "gear",
+          "beat": 65.87,
+          "v": 5,
+          "r": 34
+        },
+        {
+          "type": "enemy",
+          "beat": 84.22,
+          "v": 1
+        },
+        {
+          "type": "enemy",
+          "beat": 99.69,
+          "v": 1
+        },
+        {
+          "type": "chain_block",
+          "beat": 118.5,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "chain_saw",
+          "beat": 138.37,
+          "v": 6
+        },
+        {
+          "type": "chain_block",
+          "beat": 156.93,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "orb",
+          "beat": 12,
+          "v": 4,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 27.34,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 43.94,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 57.84,
+          "v": 3,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 71.01,
+          "v": 5,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 86.3,
+          "v": 6,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 103.89,
+          "v": 3,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 117.93,
+          "v": 3,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 131.04,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 147.15,
+          "v": 5,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 160.88,
+          "v": 5,
+          "color": "red"
+        },
+        {
+          "type": "portal",
+          "beat": 74,
+          "mode": "ball"
+        },
+        {
+          "type": "portal",
+          "beat": 130,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 109,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 6,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 15.27,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 22.91,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 30.5,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 38.54,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 47.28,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 56.58,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 64.38,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 71.39,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 78.41,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 85.89,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 94.49,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 104.38,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 112.21,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 119.45,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 128.26,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 137.34,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 145.66,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 154.7,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 161.93,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 171,
+          "v": 1
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "idx": 3,
+      "meta": {
+        "id": "school",
+        "name": "ШКОЛА",
+        "subtitle": "финал · 124 BPM",
+        "diff": "Босс",
+        "loc": 3,
+        "bpm": 124,
+        "music": "school-124.mp3"
+      },
+      "profile": {
+        "beats": 185,
+        "spikeGap": 3,
+        "platEvery": 1.2,
+        "hazards": 1.05,
+        "highChance": 0.65,
+        "seed": 4429
+      },
+      "objects": [
+        {
+          "type": "platform",
+          "beat": 3,
+          "v": 2,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 4.64,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 5.86,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 7.39,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 9.25,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 10.91,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 12.49,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 14.36,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 15.68,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 17.26,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 18.79,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 20,
+          "v": 3,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 21.75,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 23.32,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 25.2,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 26.68,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 27.94,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 29.6,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 31.28,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 32.81,
+          "v": 10,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 34.57,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 36.27,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 38.62,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 37.5,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 38.85,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 40.11,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 41.66,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 43.45,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 44.71,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 46.25,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 47.93,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 49.81,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 51.2,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 52.48,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 53.76,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 55.49,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 57.19,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 58.87,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 60.29,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 61.64,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 63.39,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 65.26,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 66.66,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 68.22,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 69.68,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 71.52,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 73.05,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 74.93,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 76.19,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 77.82,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 79.27,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 81.03,
+          "v": 4,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 82.75,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 84.28,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 86.02,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 87.66,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 88.98,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 90.81,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 92.35,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 93.67,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 95.51,
+          "v": 5,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 97.1,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 99.45,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 98.52,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 100.11,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 101.59,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 103.94,
+          "v": 10.5
+        },
+        {
+          "type": "platform",
+          "beat": 103.07,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 105.42,
+          "v": 10.5
+        },
+        {
+          "type": "platform",
+          "beat": 104.56,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 106.1,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 107.64,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 109.99,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 108.85,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 110.36,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 111.81,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 113.22,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 114.83,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 116.31,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 117.75,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 119.11,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 120.78,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 122.04,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 123.86,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 125.14,
+          "v": 6,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 126.41,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 127.67,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 129.4,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 130.68,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 132.14,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 134.49,
+          "v": 9.5
+        },
+        {
+          "type": "platform",
+          "beat": 133.44,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 135.16,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 137.51,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 137.01,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 139.36,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 138.45,
+          "v": 10,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 139.78,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 141.35,
+          "v": 6,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 143.1,
+          "v": 8,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 144.58,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 146.31,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 148.66,
+          "v": 7.5
+        },
+        {
+          "type": "platform",
+          "beat": 147.97,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 150.32,
+          "v": 9.5
+        },
+        {
+          "type": "platform",
+          "beat": 149.43,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 150.67,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 152.08,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 153.3,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 154.7,
+          "v": 5,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 156.09,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 157.32,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 159.14,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 160.85,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 162.23,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 164.1,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 165.7,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 167.33,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike",
+          "beat": 169.68,
+          "v": 8.5
+        },
+        {
+          "type": "platform",
+          "beat": 168.63,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 170.33,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 172.02,
+          "v": 9,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 173.78,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 175.67,
+          "v": 9,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 177.47,
+          "v": 7,
+          "w": 3
+        },
+        {
+          "type": "platform",
+          "beat": 179.07,
+          "v": 7,
+          "w": 2
+        },
+        {
+          "type": "platform",
+          "beat": 180.81,
+          "v": 8,
+          "w": 3
+        },
+        {
+          "type": "spike_small",
+          "beat": 4.5
+        },
+        {
+          "type": "spike_small",
+          "beat": 8.02
+        },
+        {
+          "type": "spike_small",
+          "beat": 12.32
+        },
+        {
+          "type": "spike",
+          "beat": 15.36
+        },
+        {
+          "type": "spike",
+          "beat": 19.28
+        },
+        {
+          "type": "spike",
+          "beat": 23.88
+        },
+        {
+          "type": "spike",
+          "beat": 27.68
+        },
+        {
+          "type": "spike_small",
+          "beat": 28.23
+        },
+        {
+          "type": "spike",
+          "beat": 31.78
+        },
+        {
+          "type": "spike_small",
+          "beat": 32.33
+        },
+        {
+          "type": "spike",
+          "beat": 35.79
+        },
+        {
+          "type": "spike",
+          "beat": 39.69
+        },
+        {
+          "type": "spike",
+          "beat": 43.97
+        },
+        {
+          "type": "spike_small",
+          "beat": 47.41
+        },
+        {
+          "type": "spike_small",
+          "beat": 51.89
+        },
+        {
+          "type": "spike",
+          "beat": 55.33
+        },
+        {
+          "type": "spike_small",
+          "beat": 59.1
+        },
+        {
+          "type": "spike",
+          "beat": 62.52
+        },
+        {
+          "type": "spike",
+          "beat": 66.34
+        },
+        {
+          "type": "spike_small",
+          "beat": 66.89
+        },
+        {
+          "type": "spike",
+          "beat": 70.72
+        },
+        {
+          "type": "spike",
+          "beat": 74.75
+        },
+        {
+          "type": "spike_small",
+          "beat": 77.75
+        },
+        {
+          "type": "spike",
+          "beat": 81.22
+        },
+        {
+          "type": "spike_small",
+          "beat": 85.77
+        },
+        {
+          "type": "spike",
+          "beat": 90.12
+        },
+        {
+          "type": "spike_small",
+          "beat": 93.2
+        },
+        {
+          "type": "spike_small",
+          "beat": 93.75
+        },
+        {
+          "type": "spike",
+          "beat": 96.79
+        },
+        {
+          "type": "spike",
+          "beat": 99.96
+        },
+        {
+          "type": "spike_small",
+          "beat": 103.26
+        },
+        {
+          "type": "spike",
+          "beat": 107.59
+        },
+        {
+          "type": "spike_small",
+          "beat": 111.62
+        },
+        {
+          "type": "spike_small",
+          "beat": 112.17
+        },
+        {
+          "type": "spike_small",
+          "beat": 115.57
+        },
+        {
+          "type": "spike",
+          "beat": 119.96
+        },
+        {
+          "type": "spike",
+          "beat": 123.92
+        },
+        {
+          "type": "spike_small",
+          "beat": 124.47
+        },
+        {
+          "type": "spike",
+          "beat": 128.16
+        },
+        {
+          "type": "spike",
+          "beat": 131.31
+        },
+        {
+          "type": "spike",
+          "beat": 135.66
+        },
+        {
+          "type": "spike",
+          "beat": 139.75
+        },
+        {
+          "type": "spike",
+          "beat": 143.64
+        },
+        {
+          "type": "spike",
+          "beat": 146.76
+        },
+        {
+          "type": "spike_small",
+          "beat": 147.31
+        },
+        {
+          "type": "spike_small",
+          "beat": 151.18
+        },
+        {
+          "type": "spike",
+          "beat": 154.4
+        },
+        {
+          "type": "spike",
+          "beat": 158.83
+        },
+        {
+          "type": "spike",
+          "beat": 163.02
+        },
+        {
+          "type": "spike",
+          "beat": 166.29
+        },
+        {
+          "type": "spike",
+          "beat": 170.76
+        },
+        {
+          "type": "spike",
+          "beat": 175.19
+        },
+        {
+          "type": "spike",
+          "beat": 178.25
+        },
+        {
+          "type": "spike",
+          "beat": 181.64
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 34,
+          "fromBeat": 34,
+          "toBeat": 36
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 64,
+          "fromBeat": 64,
+          "toBeat": 66
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 90,
+          "fromBeat": 90,
+          "toBeat": 92
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 120,
+          "fromBeat": 120,
+          "toBeat": 122
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 147,
+          "fromBeat": 147,
+          "toBeat": 149
+        },
+        {
+          "type": "spike_carpet",
+          "beat": 174,
+          "fromBeat": 174,
+          "toBeat": 176
+        },
+        {
+          "type": "gear",
+          "beat": 18,
+          "v": 3,
+          "r": 34
+        },
+        {
+          "type": "gear",
+          "beat": 33.07,
+          "v": 5,
+          "r": 34
+        },
+        {
+          "type": "chain_saw",
+          "beat": 48.95,
+          "v": 7
+        },
+        {
+          "type": "arrow_block",
+          "beat": 60.98,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "chain_saw",
+          "beat": 74.29,
+          "v": 6
+        },
+        {
+          "type": "enemy",
+          "beat": 86.6,
+          "v": 1
+        },
+        {
+          "type": "gear",
+          "beat": 97.73,
+          "v": 3,
+          "r": 34
+        },
+        {
+          "type": "arrow_block",
+          "beat": 111.44,
+          "v": 2,
+          "w": 2
+        },
+        {
+          "type": "chain_saw",
+          "beat": 121.54,
+          "v": 6
+        },
+        {
+          "type": "chain_saw",
+          "beat": 136.11,
+          "v": 7
+        },
+        {
+          "type": "gear",
+          "beat": 151.23,
+          "v": 3,
+          "r": 34
+        },
+        {
+          "type": "chain_block",
+          "beat": 165.89,
+          "v": 4,
+          "w": 2
+        },
+        {
+          "type": "orb",
+          "beat": 12,
+          "v": 6,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 29.87,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 46.18,
+          "v": 3,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 61,
+          "v": 6,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 76.46,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 93.79,
+          "v": 5,
+          "color": "blue"
+        },
+        {
+          "type": "orb",
+          "beat": 107.92,
+          "v": 3,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 123.68,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 138.42,
+          "v": 3,
+          "color": "yellow"
+        },
+        {
+          "type": "orb",
+          "beat": 155.75,
+          "v": 4,
+          "color": "red"
+        },
+        {
+          "type": "orb",
+          "beat": 171.97,
+          "v": 5,
+          "color": "yellow"
+        },
+        {
+          "type": "portal",
+          "beat": 78,
+          "mode": "ball"
+        },
+        {
+          "type": "portal",
+          "beat": 137,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 115,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 6,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 15.07,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 22.21,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 29.9,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 38.82,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 48.6,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 55.9,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 65.02,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 74.32,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 82.96,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 91.19,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 100.94,
+          "v": 3
+        },
+        {
+          "type": "coin",
+          "beat": 109.66,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 117.76,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 125.4,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 134.86,
+          "v": 2
+        },
+        {
+          "type": "coin",
+          "beat": 144.21,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 153.73,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 161.73,
+          "v": 1
+        },
+        {
+          "type": "coin",
+          "beat": 169.46,
+          "v": 4
+        },
+        {
+          "type": "coin",
+          "beat": 177.37,
+          "v": 1
+        }
+      ]
+    }
+  ]
+}
