@@ -141,6 +141,14 @@ class KubikGame(
     /** До какого игрового времени игрок неуязвим (ядро даёт 0,8 с). */
     private var invulnUntil = 0.0
 
+    /**
+     * Последнее касание, как его увидела игра: «касание x=640 y=519 экран 2560x1600».
+     * Показывается внизу экрана выбора. Нужно ровно для одного: когда у человека
+     * «не нажимается», по фотографии экрана видно, дошло ли касание и с какими
+     * координатами — без adb и logcat.
+     */
+    private var lastTapInfo: String = "касаний ещё не было"
+
     /** Кадр, на котором стенд сам «нажимает» экран (`-Dkubik.tap`), -1 — не нажимать. */
     private var tapFrame = -1
 
@@ -176,8 +184,26 @@ class KubikGame(
     /** Открыт экран выбора уровня. С него начинается игра, как в оригинале. */
     private var selectOpen = true
 
-    /** Прямоугольники карточек на экране выбора: (индекс уровня, x, y, w, h) в координатах libGDX. */
-    private val cardRects = ArrayList<FloatArray>()
+    /**
+     * Геометрия карточек экрана выбора — ОДНА функция на отрисовку и на тап.
+     *
+     * Раньше прямоугольники заполнялись в момент рисования (`cardRects`), а тап читал
+     * этот список. Значит на устройстве, где первый кадр мог не совпасть с моментом
+     * касания, список был пуст и тап уходил в никуда — «нажать не могу».
+     * Теперь координаты считаются из размера экрана по требованию: рассинхрона нет
+     * по построению.
+     */
+    private fun cardRect(i: Int, w: Float, h: Float): FloatArray {
+        val n = LevelSet.LEVELS.size
+        val cw = minOf(w * 0.86f, 760f)
+        val ch = minOf(h * 0.115f, 104f)
+        val gap = 14f
+        val total = n * ch + (n - 1) * gap
+        val x = (w - cw) / 2f
+        val top = h * 0.52f + total / 2f
+        val y = top - (i + 1) * ch - i * gap
+        return floatArrayOf(x, y, cw, ch)
+    }
 
     /** Прямоугольники кнопок экрана финиша: «Заново» и «Дальше» (если есть следующий). */
     private var finishRestartRect = FloatArray(4)
@@ -235,6 +261,11 @@ class KubikGame(
             override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
                 // Сначала кнопка паузы: у неё своя зона в правом верхнем углу.
                 // Иначе тап по ней был бы прыжком — и игрок не смог бы поставить паузу.
+                // Диагностика нажатий: если на телефоне «не нажимается», в logcat сразу
+                // видно, дошло ли касание до игры и с какими координатами.
+                lastTapInfo = "касание x=$screenX y=${Gdx.graphics.height - screenY} " +
+                    "экран ${Gdx.graphics.width}x${Gdx.graphics.height}"
+                Gdx.app.log("Kubik", "$lastTapInfo фаза ${state.phase} выбор=$selectOpen")
                 if (state.isRunning && inPauseZone(screenX, screenY)) {
                     state.togglePause(stateClock)
                     holding = false
@@ -797,14 +828,23 @@ class KubikGame(
             openLevel(idx)
             return
         }
-        for (r in cardRects) {
-            val idx = r[0].toInt()
-            if (x >= r[1] && x <= r[1] + r[3] && y >= r[2] && y <= r[2] + r[4]) {
-                if (progress.isUnlocked(idx)) openLevel(idx)
-                else Gdx.app.log("Kubik", "уровень ${LevelSet.LEVELS[idx].id} закрыт: сначала пройди предыдущий")
+        val w = Gdx.graphics.width.toFloat()
+        val h = Gdx.graphics.height.toFloat()
+        lastTapInfo = "тап x=$x y=$y при экране ${w.toInt()}x${h.toInt()}"
+        for (i in LevelSet.LEVELS.indices) {
+            val r = cardRect(i, w, h)
+            // поле допуска 8 px по краям: палец бьёт не в пиксель
+            if (x >= r[0] - 8 && x <= r[0] + r[2] + 8 && y >= r[1] - 8 && y <= r[1] + r[3] + 8) {
+                lastTapInfo += " -> карточка $i"
+                Gdx.app.log("Kubik", "$lastTapInfo")
+                if (progress.isUnlocked(i)) openLevel(i)
+                else Gdx.app.log("Kubik", "уровень ${LevelSet.LEVELS[i].id} закрыт: сначала пройди предыдущий")
                 return
             }
         }
+        lastTapInfo += " -> мимо, открываю первый"
+        Gdx.app.log("Kubik", "$lastTapInfo")
+        openLevel(LevelSet.LEVELS.indices.firstOrNull { progress.isUnlocked(it) } ?: 0)
     }
 
     /** Загрузить уровень с экрана выбора и перейти к меню уровня. */
@@ -948,19 +988,13 @@ class KubikGame(
      * «Сначала пройди ЛЕС».
      */
     private fun screenSelect(w: Float, h: Float) {
-        cardRects.clear()
-        centered(bigFont, "УРОВНИ", w, h * 0.90f)
+        centered(bigFont, "УРОВНИ", w, h * 0.91f)
         val done = progress.doneCount()
         centered(font, "пройдено $done из ${LevelSet.LEVELS.size}", w, h * 0.84f)
 
-        val cw = minOf(w * 0.72f, 620f)
-        val ch = 74f
-        val gap = 12f
-        val total = LevelSet.LEVELS.size * ch + (LevelSet.LEVELS.size - 1) * gap
-        var y = h * 0.50f + total / 2f - ch
-        val x = (w - cw) / 2f
-
         for ((i, meta) in LevelSet.LEVELS.withIndex()) {
+            val r = cardRect(i, w, h)
+            val x = r[0]; val y = r[1]; val cw = r[2]; val ch = r[3]
             val p = progress.of(i)
             val open = progress.isUnlocked(i)
             // фон карточки: открытая — своя, закрытая — тёмная и приглушённая
@@ -986,10 +1020,11 @@ class KubikGame(
                 font.draw(batch, sl, x + cw - sl.width - 18f, y + 24f)
             }
 
-            cardRects.add(floatArrayOf(i.toFloat(), x, y, cw, ch))
-            y -= ch + gap
         }
-        centered(font, "Тап по карточке — играть", w, h * 0.10f)
+        centered(font, "Тап по карточке — играть", w, h * 0.12f)
+        // Диагностика внизу: при жалобе «не нажимается» человек фотографирует экран,
+        // и сразу видно, дошло ли касание и куда оно попало.
+        font.draw(batch, lastTapInfo, 16f, 26f)
     }
 
     /**
