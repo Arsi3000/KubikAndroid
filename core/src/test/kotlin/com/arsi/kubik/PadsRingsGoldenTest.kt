@@ -58,8 +58,8 @@ class PadsRingsGoldenTest {
         y = o.num("y") ?: 0.0,
         vy = o.num("vy") ?: 0.0,
         grounded = o.get("grounded")?.asBoolean ?: true,
-        gravityDir = o.num("gravityDir")?.toInt() ?: 1,
-        gravityTarget = o.num("gravityTarget")?.toInt() ?: 1,
+        gravityDir = o.num("gravityDir")?.toDouble() ?: 1.0,
+        gravityTarget = o.num("gravityTarget")?.toDouble() ?: 1.0,
         mini = o.get("mini")?.asBoolean ?: false,
         h = o.num("h") ?: 44.0,
     )

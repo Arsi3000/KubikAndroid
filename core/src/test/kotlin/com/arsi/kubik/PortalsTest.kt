@@ -49,11 +49,11 @@ class PortalsTest {
     @Test
     fun `смена режима сбрасывает скорость и гравитацию`() {
         // влетаем в портал падая и вниз головой — после смены режима всё с нуля
-        val falling = p.copy(x = 110.0, vy = -900.0, gravityDir = -1, gravityTarget = -1, rotation = 3.0)
+        val falling = p.copy(x = 110.0, vy = -900.0, gravityDir = -1.0, gravityTarget = -1.0, rotation = 3.0)
         val r = Portals.check(falling, prevX = 90.0, world = listOf(portal(1, 100.0, mode = "ship")), speedMul = 1.0)
         assertEquals(0.0, r.player.vy, 1e-9)
-        assertEquals(1, r.player.gravityDir)
-        assertEquals(1, r.player.gravityTarget)
+        assertEquals(1.0, r.player.gravityDir, 1e-9)
+        assertEquals(1.0, r.player.gravityTarget, 1e-9)
         assertEquals(0.0, r.player.rotation, 1e-9)
     }
 

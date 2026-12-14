@@ -93,8 +93,12 @@ object Portals {
             // Раньше здесь стояло `?: "cube"`, и пустой портал сбрасывал игрока в куб.
             val mode = obj.mode as? String ?: continue
             if (mode == "dual") {
-                // K1: двойной режим — в порте не реализован, помечаем как смену,
-                // чтобы звук был тем же. Само поведение появится вместе с гравитацией-переключателем.
+                // `obj.mode === 'dual'` → `player.dual = true` (06-physics.js:614-616).
+                // Второго игрока нет: флаг только для отрисовки зеркальной иконки
+                // (07-render.js:1386-1402) и сбрасывается лишь полным рестартом.
+                // Если у портала есть И speed, и mode — срабатывает ветка speed выше,
+                // и dual не включается: так в оригинале.
+                p = p.copy(dual = true)
                 continue
             }
             if (mode == "mini" || mode == "full") {
@@ -129,8 +133,8 @@ object Portals {
     fun applyMode(p: PlayerState, mode: PlayerMode): PlayerState = p.copy(
         mode = mode,
         vy = 0.0,
-        gravityDir = 1,
-        gravityTarget = 1,
+        gravityDir = 1.0,
+        gravityTarget = 1.0,
         holding = false,
         grounded = mode.name.lowercase() !in AIRBORNE,
         rotation = 0.0,

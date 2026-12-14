@@ -59,8 +59,8 @@ class OrbsGoldenTest {
                 vy = pj.get("vy").asDouble,
                 grounded = pj.get("grounded").asBoolean,
                 mode = mode(pj.get("mode").asString),
-                gravityDir = pj.get("gravityDir").asInt,
-                gravityTarget = pj.get("gravityTarget").asInt,
+                gravityDir = pj.get("gravityDir").asDouble,
+                gravityTarget = pj.get("gravityTarget").asDouble,
             )
 
             val world = inp.getAsJsonArray("level").mapIndexed { idx, el ->
@@ -114,8 +114,8 @@ class OrbsGoldenTest {
             if (!res.hit) continue
             assertEquals(exp.get("vy").asDouble, res.player.vy, 1e-6, "$id: vy")
             assertEquals(exp.get("y").asDouble, res.player.y, 1e-6, "$id: y")
-            assertEquals(exp.get("gravityDir").asInt, res.player.gravityDir, "$id: gravityDir")
-            assertEquals(exp.get("gravityTarget").asInt, res.player.gravityTarget, "$id: gravityTarget")
+            assertEquals(exp.get("gravityDir").asDouble, res.player.gravityDir, 1e-9, "$id: gravityDir")
+            assertEquals(exp.get("gravityTarget").asDouble, res.player.gravityTarget, 1e-9, "$id: gravityTarget")
             assertEquals(exp.get("grounded").asBoolean, res.player.grounded, "$id: grounded")
             assertEquals(exp.get("rotation").asDouble, res.player.rotation, 1e-9, "$id: поворот")
             assertEquals(exp.get("speedMul").asDouble, res.speedMul, 1e-9, "$id: множитель скорости")
@@ -178,12 +178,12 @@ class OrbsGoldenTest {
             val orb = WorldObject(1, "orb", 0.0, 120.0, 100.0, 26.4, 26.4, implemented = true, color = color)
             val p = PlayerState(
                 x = 100.0, y = 100.0, grounded = false, h = 44.0,
-                gravityDir = -1, gravityTarget = -1,
+                gravityDir = -1.0, gravityTarget = -1.0,
             )
             val r = Orbs.tryActivate(p, listOf(orb), emptySet(), 1.0)
             assertTrue(r.hit, "$color: должен сработать")
             assertEquals(vy, r.player.vy, 1e-9, "$color при gravityDir=-1")
-            assertEquals(-1, r.player.gravityDir, "$color: гравитацию не трогает")
+            assertEquals(-1.0, r.player.gravityDir, 1e-9, "$color: гравитацию не трогает")
         }
     }
 
@@ -191,7 +191,7 @@ class OrbsGoldenTest {
     fun `green и black при перевёрнутой гравитации дают положительный vy`() {
         val g = WorldObject(1, "orb", 0.0, 120.0, 100.0, 26.4, 26.4, implemented = true, color = "green")
         val b = WorldObject(1, "orb", 0.0, 120.0, 100.0, 26.4, 26.4, implemented = true, color = "black")
-        val p = PlayerState(x = 100.0, y = 100.0, grounded = false, h = 44.0, gravityDir = -1, gravityTarget = -1)
+        val p = PlayerState(x = 100.0, y = 100.0, grounded = false, h = 44.0, gravityDir = -1.0, gravityTarget = -1.0)
         assertEquals(702.0, Orbs.tryActivate(p, listOf(g), emptySet(), 1.0).player.vy, 1e-9)
         assertEquals(468.0, Orbs.tryActivate(p, listOf(b), emptySet(), 1.0).player.vy, 1e-9)
     }

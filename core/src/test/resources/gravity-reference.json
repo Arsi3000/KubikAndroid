@@ -1,0 +1,5511 @@
+{
+  "kind": "gravity-reference",
+  "version": 1,
+  "note": "Эталон снят прогоном настоящего кода GD (node:vm), ожидания не пишутся руками.",
+  "generation": {
+    "generatedAt": "2026-12-18T07:24:24.230Z",
+    "node": "v24.23.0",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/06-physics/06-physics.js",
+          "sha256": "f94b8ad9fa8313526c9123704133f5464397a0195857dc6da94207e516736af6",
+          "bytes": 46157
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        }
+      ],
+      "config": {
+        "pixelsPerBeat": 200,
+        "BPM": 128,
+        "speed": 426.6666666666667,
+        "gravity": 2400,
+        "jumpImpulse": 780,
+        "playerSize": 44,
+        "groundHeight": 100,
+        "worldBlocksHigh": 14,
+        "blockUnit": 44,
+        "miniScale": 0.6,
+        "shipThrustUp": 2600,
+        "shipThrustDown": 1800,
+        "shipMaxV": 650,
+        "robotHoldBonus": 420,
+        "robotHoldTime": 0.22,
+        "ballImpulse": 400,
+        "ufoImpulse": 620,
+        "robotJump": 700,
+        "worldPx": 616,
+        "visiblePx": 600
+      },
+      "extracted": {
+        "06-physics.js": [
+          "checkPortals",
+          "checkTriggers",
+          "findTriggerTargets",
+          "applyTrigger",
+          "updateGravityZones",
+          "physicsStep",
+          "portalThisFrame"
+        ],
+        "03-fx.js": [
+          "SPEED_STEPS",
+          "speedState",
+          "TEMPO",
+          "updateGravityIndicator",
+          "applyPlayerSize",
+          "setMode",
+          "flipGravity"
+        ]
+      }
+    },
+    "executionOrder": "checkPortals(dt) → updateGravityZones(dt) → physicsStep × N"
+  },
+  "scenarios": [
+    {
+      "id": "A01",
+      "desc": "вход в зону: игрок пересекает левую границу (x+ w > gx1)",
+      "input": {
+        "id": "A01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A02",
+      "desc": "игрок перед зоной — target остаётся 1",
+      "input": {
+        "id": "A02",
+        "x": 50,
+        "prevX": 40,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A03",
+      "desc": "игрок за зоной (x >= gx2) — target 1",
+      "input": {
+        "id": "A03",
+        "x": 450,
+        "prevX": 440,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A04",
+      "desc": "левая граница касается: player.x + w === gx1 — ещё не в зоне",
+      "input": {
+        "id": "A04",
+        "x": 56,
+        "prevX": 46,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false,
+          "w": 44
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A05",
+      "desc": "ptoBeat задаёт правую границу: toBeat=2 → gx2=400",
+      "input": {
+        "id": "A05",
+        "x": 395,
+        "prevX": 385,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A06",
+      "desc": "без toBeat — граница obj.x + obj.w",
+      "input": {
+        "id": "A06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 0,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600,
+            "w": 200
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A07",
+      "desc": "зона с implemented=false — игнорируется",
+      "input": {
+        "id": "A07",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": false,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "A08",
+      "desc": "не-зона (portal) с dir=-1 — игнорируется",
+      "input": {
+        "id": "A08",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "dir": -1,
+            "toBeat": 2
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B01",
+      "desc": "переворот в воздухе (y=100) внутри полной зоны",
+      "input": {
+        "id": "B01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B02",
+      "desc": "переворот на земле (y=0) внутри полной зоны",
+      "input": {
+        "id": "B02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "y": 0,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 0,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": true,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B03",
+      "desc": "переворот у потолка (y=560, h=44) — граница bottom=600",
+      "input": {
+        "id": "B03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 556,
+          "vy": 0,
+          "grounded": false,
+          "dual": false,
+          "h": 44
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 556,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 556,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B04",
+      "desc": "зона yBottom=300 → top=300; игрок y=250 ВНЕ (ниже по экрану)",
+      "input": {
+        "id": "B04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 300
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 250,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 250,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 250,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B05",
+      "desc": "зона yBottom=300 → top=300; игрок y=350 ВНУТРИ",
+      "input": {
+        "id": "B05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 300
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 350,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 350,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 350,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B06",
+      "desc": "зона yTop=100 → bottom=500; игрок y=470,h=44 ВНУТРИ",
+      "input": {
+        "id": "B06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 100,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 470,
+          "vy": 0,
+          "grounded": false,
+          "dual": false,
+          "h": 44
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 470,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 470,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B07",
+      "desc": "зона yTop=100 → bottom=500; игрок y=510 ВНЕ",
+      "input": {
+        "id": "B07",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 100,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 510,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 510,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 510,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B08",
+      "desc": "yTop=200,yBottom=400 → коридор 200..400; игрок 250 внутри",
+      "input": {
+        "id": "B08",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 200,
+            "yBottom": 400
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 250,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 250,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 250,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "B09",
+      "desc": "yTop=200,yBottom=400; игрок 150 вне",
+      "input": {
+        "id": "B09",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 200,
+            "yBottom": 400
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 150,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 150,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 150,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C01",
+      "desc": "dir=-1: гравитация тянет вверх (target=-1)",
+      "input": {
+        "id": "C01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C02",
+      "desc": "dir=1: target=1, из перевёрнутого состояния возврат",
+      "input": {
+        "id": "C02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": 1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": -0.916667,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          true
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": -0.916667,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C03",
+      "desc": "dir=-2: любое значение !==1 становится target (переворот)",
+      "input": {
+        "id": "C03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -2,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -2,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -2,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C04",
+      "desc": "dir=0: target=0 — гравитации как бы нет, dir ползёт к 0",
+      "input": {
+        "id": "C04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": 0,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": 0,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": 0,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C05",
+      "desc": "кадр dt=0.0167: s=0.0835 → dir 1→0.835",
+      "input": {
+        "id": "C05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.0167,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.833,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.833,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C06",
+      "desc": "длинный кадр dt=0.05 → s=0.25 → dir 1→0.5",
+      "input": {
+        "id": "C06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.05,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.5,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.5,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "C07",
+      "desc": "очень короткий кадр dt=0.001 → s=0.005 → dir 1→0.99",
+      "input": {
+        "id": "C07",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.001,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.99,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.99,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D01",
+      "desc": "две зоны: dir=-1 и dir=1 в одном кадре — последняя в level побеждает",
+      "input": {
+        "id": "D01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.5,
+            "dir": 1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D02",
+      "desc": "две зоны: dir=1 затем dir=-1 — target=-1",
+      "input": {
+        "id": "D02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": 1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.5,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D03",
+      "desc": "вторая зона вне по Y — первая задаёт target",
+      "input": {
+        "id": "D03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.5,
+            "dir": 1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 100
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 400,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 400,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 400,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D04",
+      "desc": "переворот на grounded: grounded НЕ меняется в момент смены target",
+      "input": {
+        "id": "D04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "y": 0,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 0,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": true,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D05",
+      "desc": "vy не обнуляется в момент переворота",
+      "input": {
+        "id": "D05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 320.5,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 320.5,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 320.5,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "D06",
+      "desc": "y не меняется в момент переворота",
+      "input": {
+        "id": "D06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 123.5,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 123.5,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 123.5,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E01",
+      "desc": "портал И зона в кадре — portalThisFrame блокирует зону (target остаётся 1)",
+      "input": {
+        "id": "E01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "ball"
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.6,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "ball",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [
+          "mode"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": true,
+            "dual": false,
+            "mode": "ball"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E02",
+      "desc": "портал speed + зона — зона всё равно подавлена",
+      "input": {
+        "id": "E02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "speed": "fast"
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.6,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [
+          "mode"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E03",
+      "desc": "портал без mode/speed + зона — triggered=true, зона подавлена",
+      "input": {
+        "id": "E03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.6,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E04",
+      "desc": "портал МИМО + зона — зона работает",
+      "input": {
+        "id": "E04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 200
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E05",
+      "desc": "portalThisFrame вручную сброшен — зона применяется (контроль)",
+      "input": {
+        "id": "E05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "zone": true,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "E06",
+      "desc": "триггер в кадре БЕЗ портала — зона НЕ блокируется",
+      "input": {
+        "id": "E06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "trigger",
+            "x": 100,
+            "action": "rotate",
+            "target": 2,
+            "value": 45
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 1,
+        "triggersFired": [
+          1
+        ],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [
+          "Триггер: rotate (0)"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F01",
+      "desc": "dual-портал → dual=true, 10 шагов physical cube при dir=1",
+      "input": {
+        "id": "F01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": -200,
+        "y": 290.833333,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 299.833333,
+            "vy": -20,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 299.5,
+            "vy": -40,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 299,
+            "vy": -60,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 298.333333,
+            "vy": -80,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 297.5,
+            "vy": -100,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 296.5,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 295.333333,
+            "vy": -140,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 294,
+            "vy": -160,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 292.5,
+            "vy": -180,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 290.833333,
+            "vy": -200,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F02",
+      "desc": "dual-портал при уже включённом dual — 10 шагов",
+      "input": {
+        "id": "F02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": -100,
+          "grounded": false,
+          "dual": true
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": -300,
+        "y": 282.5,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": -100,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 299,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 297.833333,
+            "vy": -140,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 296.5,
+            "vy": -160,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 295,
+            "vy": -180,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 293.333333,
+            "vy": -200,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 291.5,
+            "vy": -220,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 289.5,
+            "vy": -240,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 287.333333,
+            "vy": -260,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 285,
+            "vy": -280,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 282.5,
+            "vy": -300,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F03",
+      "desc": "dual + зона в одном кадре: dual=true, но зона подавлена порталом; 10 шагов",
+      "input": {
+        "id": "F03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.6,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": -200,
+        "y": 290.833333,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 299.833333,
+            "vy": -20,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 299.5,
+            "vy": -40,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 299,
+            "vy": -60,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 298.333333,
+            "vy": -80,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 297.5,
+            "vy": -100,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 296.5,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 295.333333,
+            "vy": -140,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 294,
+            "vy": -160,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 292.5,
+            "vy": -180,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 290.833333,
+            "vy": -200,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F04",
+      "desc": "dual-портал + speed на нём — dual НЕ включается (ветка speed), 10 шагов",
+      "input": {
+        "id": "F04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual",
+            "speed": "fast"
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1.243,
+        "grounded": false,
+        "vy": -200,
+        "y": 290.833333,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [
+          "mode"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 299.833333,
+            "vy": -20,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 299.5,
+            "vy": -40,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 299,
+            "vy": -60,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 298.333333,
+            "vy": -80,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 297.5,
+            "vy": -100,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 296.5,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 295.333333,
+            "vy": -140,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 294,
+            "vy": -160,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 292.5,
+            "vy": -180,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 290.833333,
+            "vy": -200,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F05",
+      "desc": "dual в режиме ship: dual=true, физика ship (тяга вверх), 10 шагов",
+      "input": {
+        "id": "F05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "mode": "ship",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "ship",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": -150,
+        "y": 293.125,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 1,
+            "y": 299.875,
+            "vy": -15,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 2,
+            "y": 299.625,
+            "vy": -30,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 3,
+            "y": 299.25,
+            "vy": -45,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 4,
+            "y": 298.75,
+            "vy": -60,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 5,
+            "y": 298.125,
+            "vy": -75,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 6,
+            "y": 297.375,
+            "vy": -90,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 7,
+            "y": 296.5,
+            "vy": -105,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 8,
+            "y": 295.5,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 9,
+            "y": 294.375,
+            "vy": -135,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          },
+          {
+            "step": 10,
+            "y": 293.125,
+            "vy": -150,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "ship"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F06",
+      "desc": "dual + перевёрнутая гравитация (dir=-1): 10 шагов куба вверх",
+      "input": {
+        "id": "F06",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 200,
+        "y": 309.166667,
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 300.166667,
+            "vy": 20,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 300.5,
+            "vy": 40,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 301,
+            "vy": 60,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 301.666667,
+            "vy": 80,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 302.5,
+            "vy": 100,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 303.5,
+            "vy": 120,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 304.666667,
+            "vy": 140,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 306,
+            "vy": 160,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 307.5,
+            "vy": 180,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 309.166667,
+            "vy": 200,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "F07",
+      "desc": "dual-портал чуть раньше зоны: в кадре портала зона подавлена, dual=true, 10 шагов",
+      "input": {
+        "id": "F07",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "portal",
+            "x": 100,
+            "mode": "dual"
+          },
+          {
+            "uid": 2,
+            "type": "gravity",
+            "x": 90,
+            "toBeat": 1.5,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 300,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 10,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": -200,
+        "y": 290.833333,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": true,
+        "fired": [
+          1
+        ],
+        "triggered": true,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [],
+        "sfx": [],
+        "status": [
+          "Двойной режим: включён"
+        ],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 300,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 1,
+            "y": 299.833333,
+            "vy": -20,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 2,
+            "y": 299.5,
+            "vy": -40,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 3,
+            "y": 299,
+            "vy": -60,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 4,
+            "y": 298.333333,
+            "vy": -80,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 5,
+            "y": 297.5,
+            "vy": -100,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 6,
+            "y": 296.5,
+            "vy": -120,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 7,
+            "y": 295.333333,
+            "vy": -140,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 8,
+            "y": 294,
+            "vy": -160,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 9,
+            "y": 292.5,
+            "vy": -180,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          },
+          {
+            "step": 10,
+            "y": 290.833333,
+            "vy": -200,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "G01",
+      "desc": "10 кадров зоны dir=-1 при dt=1/120 (11 вызовов): dir 1 → 0.0833",
+      "input": {
+        "id": "G01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 10,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.083333,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.083333,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": [
+          {
+            "frame": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 1,
+            "gravityDir": 0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 2,
+            "gravityDir": 0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 3,
+            "gravityDir": 0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 4,
+            "gravityDir": 0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 5,
+            "gravityDir": 0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 6,
+            "gravityDir": 0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 7,
+            "gravityDir": 0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 8,
+            "gravityDir": 0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 9,
+            "gravityDir": 0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 10,
+            "gravityDir": 0.083333,
+            "gravityTarget": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "desc": "30 кадров зоны dir=-1 при dt=1/120: dir доходит до -1 и clamping",
+      "input": {
+        "id": "G02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 30,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": [
+          {
+            "frame": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 1,
+            "gravityDir": 0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 2,
+            "gravityDir": 0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 3,
+            "gravityDir": 0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 4,
+            "gravityDir": 0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 5,
+            "gravityDir": 0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 6,
+            "gravityDir": 0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 7,
+            "gravityDir": 0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 8,
+            "gravityDir": 0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 9,
+            "gravityDir": 0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 10,
+            "gravityDir": 0.083333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 11,
+            "gravityDir": 0,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 12,
+            "gravityDir": -0.083333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 13,
+            "gravityDir": -0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 14,
+            "gravityDir": -0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 15,
+            "gravityDir": -0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 16,
+            "gravityDir": -0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 17,
+            "gravityDir": -0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 18,
+            "gravityDir": -0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 19,
+            "gravityDir": -0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 20,
+            "gravityDir": -0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 21,
+            "gravityDir": -0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 22,
+            "gravityDir": -0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 23,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 24,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 25,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 26,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 27,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 28,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 29,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 30,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "G03",
+      "desc": "12 кадров dir=-1 при dt=1/120: dir переходит через 0 в отрицательную сторону",
+      "input": {
+        "id": "G03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 12,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": -0.083333,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": -0.083333,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": [
+          {
+            "frame": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 1,
+            "gravityDir": 0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 2,
+            "gravityDir": 0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 3,
+            "gravityDir": 0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 4,
+            "gravityDir": 0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 5,
+            "gravityDir": 0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 6,
+            "gravityDir": 0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 7,
+            "gravityDir": 0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 8,
+            "gravityDir": 0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 9,
+            "gravityDir": 0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 10,
+            "gravityDir": 0.083333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 11,
+            "gravityDir": 0,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 12,
+            "gravityDir": -0.083333,
+            "gravityTarget": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "G04",
+      "desc": "120 кадров dir=-1 при dt=1/120: полный переход за 0.2 с",
+      "input": {
+        "id": "G04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 120,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": [
+          {
+            "frame": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 1,
+            "gravityDir": 0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 2,
+            "gravityDir": 0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 3,
+            "gravityDir": 0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 4,
+            "gravityDir": 0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 5,
+            "gravityDir": 0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 6,
+            "gravityDir": 0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 7,
+            "gravityDir": 0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 8,
+            "gravityDir": 0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 9,
+            "gravityDir": 0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 10,
+            "gravityDir": 0.083333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 11,
+            "gravityDir": 0,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 12,
+            "gravityDir": -0.083333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 13,
+            "gravityDir": -0.166667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 14,
+            "gravityDir": -0.25,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 15,
+            "gravityDir": -0.333333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 16,
+            "gravityDir": -0.416667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 17,
+            "gravityDir": -0.5,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 18,
+            "gravityDir": -0.583333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 19,
+            "gravityDir": -0.666667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 20,
+            "gravityDir": -0.75,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 21,
+            "gravityDir": -0.833333,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 22,
+            "gravityDir": -0.916667,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 23,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 24,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 25,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 26,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 27,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 28,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 29,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 30,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 31,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 32,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 33,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 34,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 35,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 36,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 37,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 38,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 39,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 40,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 41,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 42,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 43,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 44,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 45,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 46,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 47,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 48,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 49,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 50,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 51,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 52,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 53,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 54,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 55,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 56,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 57,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 58,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 59,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 60,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 61,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 62,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 63,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 64,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 65,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 66,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 67,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 68,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 69,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 70,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 71,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 72,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 73,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 74,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 75,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 76,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 77,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 78,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 79,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 80,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 81,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 82,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 83,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 84,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 85,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 86,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 87,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 88,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 89,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 90,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 91,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 92,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 93,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 94,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 95,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 96,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 97,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 98,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 99,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 100,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 101,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 102,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 103,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 104,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 105,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 106,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 107,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 108,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 109,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 110,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 111,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 112,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 113,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 114,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 115,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 116,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 117,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 118,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 119,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          },
+          {
+            "frame": 120,
+            "gravityDir": -1,
+            "gravityTarget": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "H01",
+      "desc": "переворот вызывает updateGravityIndicator + нет sfx",
+      "input": {
+        "id": "H01",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [
+          {
+            "uid": 1,
+            "type": "gravity",
+            "x": 100,
+            "toBeat": 2,
+            "dir": -1,
+            "implemented": true,
+            "yTop": 0,
+            "yBottom": 600
+          }
+        ],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 0.916667,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 0.916667,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "H02",
+      "desc": "без зоны: indicator не вызывается, target=1",
+      "input": {
+        "id": "H02",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": false,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "H03",
+      "desc": "flipGravity(): мгновенный target=-1, dir=-1, sfx jump",
+      "input": {
+        "id": "H03",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": true,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          true
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "H04",
+      "desc": "flipGravity() из уже перевёрнутого: target=1, dir=1",
+      "input": {
+        "id": "H04",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [],
+        "player": {
+          "mode": "cube",
+          "gravityDir": -1,
+          "gravityTarget": -1,
+          "y": 100,
+          "vy": 0,
+          "grounded": false,
+          "dual": false
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": true,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": false,
+        "vy": 0,
+        "y": 100,
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "dual": false,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          false
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 100,
+            "vy": 0,
+            "gravityDir": 1,
+            "gravityTarget": 1,
+            "grounded": false,
+            "dual": false,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    },
+    {
+      "id": "H05",
+      "desc": "flipGravity() не трогает y/vy/grounded/dual",
+      "input": {
+        "id": "H05",
+        "x": 105,
+        "prevX": 95,
+        "elapsed": 0,
+        "startSpeedMul": 1,
+        "objects": [],
+        "player": {
+          "mode": "cube",
+          "gravityDir": 1,
+          "gravityTarget": 1,
+          "y": 200,
+          "vy": 111.5,
+          "grounded": true,
+          "dual": true
+        },
+        "frameDt": 0.008333333333333333,
+        "physicsDt": 0.008333333333333333,
+        "physicsSteps": 0,
+        "zoneFrames": 0,
+        "callFlip": true,
+        "hold": false
+      },
+      "expected": {
+        "mode": "cube",
+        "speedMul": 1,
+        "grounded": true,
+        "vy": 111.5,
+        "y": 200,
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "dual": true,
+        "fired": [],
+        "triggered": false,
+        "triggerCount": 0,
+        "triggersFired": [],
+        "gravityIndicatorFlipped": [
+          true
+        ],
+        "sfx": [
+          "jump"
+        ],
+        "status": [],
+        "physicsSteps": [
+          {
+            "step": 0,
+            "y": 200,
+            "vy": 111.5,
+            "gravityDir": -1,
+            "gravityTarget": -1,
+            "grounded": true,
+            "dual": true,
+            "mode": "cube"
+          }
+        ],
+        "zoneFrames": []
+      }
+    }
+  ]
+}

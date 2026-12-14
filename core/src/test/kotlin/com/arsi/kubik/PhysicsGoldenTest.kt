@@ -88,7 +88,7 @@ class PhysicsGoldenTest {
                 if ((if (s.grounded) 1 else 0) != expG) {
                     if (failures.size < 12) failures += "$modeName/$pattern кадр $i: grounded=${s.grounded} vs ${expG == 1}"
                 }
-                if (s.gravityDir != expGd) {
+                if (s.gravityDir != expGd.toDouble()) {
                     if (failures.size < 12) failures += "$modeName/$pattern кадр $i: gravityDir=${s.gravityDir} vs $expGd"
                 }
             }

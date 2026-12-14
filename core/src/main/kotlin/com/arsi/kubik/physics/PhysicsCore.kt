@@ -81,8 +81,13 @@ data class PlayerState(
     var vy: Double = 0.0,
     var grounded: Boolean = true,
     var mode: PlayerMode = PlayerMode.CUBE,
-    var gravityDir: Int = 1,
-    var gravityTarget: Int = 1,
+    /**
+     * Направление гравитации. **Double, а не Int** — как в JS: гравитационная зона
+     * переводит его плавно (`dir += dt/0.2*2`), и целым оно бывает только на концах
+     * перехода. В первой версии порта здесь стоял Int, и плавный переход был невозможен.
+     */
+    var gravityDir: Double = 1.0,
+    var gravityTarget: Double = 1.0,
     var speedMul: Double = 1.0,
     var mini: Boolean = false,
     var h: Double = PhysicsConfig.PLAYER_SIZE,
@@ -95,6 +100,15 @@ data class PlayerState(
     var holding: Boolean = false,
     var comboJumps: Int = 0,
     var spiderLock: Double = 0.0,
+    /**
+     * Режим «двойника» из портала `mode: 'dual'` (06-physics.js:614-616).
+     *
+     * ВАЖНО: в оригинале это **только визуальный флаг**. Второго игрока нет — вторая
+     * иконка рисуется зеркально по Y (`dualY = ceiling - y - h`, 07-render.js:1386-1402),
+     * и ни одна функция физики к `dual` не обращается. Сбрасывается только полным
+     * рестартом (`resetPlayer`, 03-fx.js:1011), не респавном с чекпоинта.
+     */
+    var dual: Boolean = false,
 )
 
 object PhysicsCore {

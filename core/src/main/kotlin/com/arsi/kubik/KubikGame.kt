@@ -40,6 +40,7 @@ import com.arsi.kubik.physics.PhysicsConfig
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
+import com.arsi.kubik.physics.GravityZones
 import com.arsi.kubik.physics.Orbs
 import com.arsi.kubik.physics.Portals
 import com.arsi.kubik.render.Brick
@@ -709,7 +710,7 @@ class KubikGame(
                     now = gameTime,
                     invulnUntil = invulnUntil,
                     buffs = buffs,
-                    gravityDir = player.gravityDir,
+                    gravityDir = player.gravityDir.toInt(),
                     jumpImpulse = PhysicsConfig.JUMP_IMPULSE,
                 )
                 // какой заряд потратился — тот и мигает: это и есть сигнал «сработало»
@@ -768,6 +769,20 @@ class KubikGame(
             speedMul = portalHit.speedMul
             if (portalHit.modeChanged) sfx.play("mode")
         }
+
+        // Гравитационные зоны: в оригинале updateGravityZones(dt) идёт сразу после
+        // checkPortals и ПЕРЕД физикой (06-physics.js:670-691). Портал в этом кадре
+        // отменяет зону целиком — `portalThisFrame` выставляют только порталы.
+        val zone = GravityZones.update(
+            player = player,
+            world = world,
+            portalThisFrame = portalHit.fired.isNotEmpty(),
+            dt = dt,
+            // в оригинале gy = window.innerHeight - groundHeight; в порте пол на y=0,
+            // потолок — CEILING, поэтому «высота экрана» = CEILING + GROUND_HEIGHT
+            playHeight = CEILING + PhysicsConfig.GROUND_HEIGHT,
+        )
+        player = zone.player
 
         // Пэды и кольца: в оригинале checkPads живёт внутри физики, checkRings — после
         // столкновений. Держим тот же порядок, иначе механики срабатывают не в тот кадр.

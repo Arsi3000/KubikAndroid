@@ -66,8 +66,8 @@ class ChipCoyoteGoldenTest {
             "swing" -> PlayerMode.SWING
             else -> PlayerMode.CUBE
         },
-        gravityDir = o.num("gravityDir")?.toInt() ?: 1,
-        gravityTarget = o.num("gravityTarget")?.toInt() ?: 1,
+        gravityDir = o.num("gravityDir")?.toDouble() ?: 1.0,
+        gravityTarget = o.num("gravityTarget")?.toDouble() ?: 1.0,
         mini = o.flag("mini") ?: false,
         h = o.num("h") ?: 44.0,
         holding = o.flag("holding") ?: false,

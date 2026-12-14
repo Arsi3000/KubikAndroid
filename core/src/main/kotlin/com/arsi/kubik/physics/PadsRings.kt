@@ -201,7 +201,7 @@ object PadsRings {
     /** Аналог `flipGravity()` из 03-fx/03-fx.js:979. */
     private fun flipGravity(p: PlayerState): PlayerState {
         val target = -p.gravityTarget
-        return p.copy(gravityTarget = target, gravityDir = target)
+        return p.copy(gravityTarget = target.toDouble(), gravityDir = target.toDouble())
     }
 
     data class PadResult(
