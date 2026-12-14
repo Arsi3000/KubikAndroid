@@ -25,6 +25,7 @@ import com.arsi.kubik.audio.MusicPlayer
 import com.arsi.kubik.audio.PlayClock
 import com.arsi.kubik.audio.SfxPlayer
 import com.arsi.kubik.ui.Fonts
+import com.arsi.kubik.game.BuffBar
 import com.arsi.kubik.game.BuffRules
 import com.arsi.kubik.game.GameState
 import com.arsi.kubik.game.Tutorial
@@ -34,6 +35,7 @@ import com.arsi.kubik.physics.PhysicsConfig
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
+import com.arsi.kubik.physics.Portals
 import com.arsi.kubik.render.Brick
 import com.arsi.kubik.render.Camera25D
 import com.arsi.kubik.render.DemoScene
@@ -128,6 +130,9 @@ class KubikGame(
     /** До какого игрового времени игрок неуязвим (ядро даёт 0,8 с). */
     private var invulnUntil = 0.0
 
+    /** Когда гаснет вспышка каждой карточки баффа (ставится при трате заряда). */
+    private val buffFlashes = HashMap<String, Double>()
+
     /** Обучение новичка: подсказка «Тап / Space — прыжок» после двух ранних смертей. */
     private val tutorial = Tutorial(pixelsPerBeat = PIXELS_PER_BEAT.toDouble())
 
@@ -191,6 +196,7 @@ class KubikGame(
 
         // Для съёмки экранов без пальца: -Dkubik.phase=pause|finish|dead ставит
         // нужное состояние сразу. На игру не влияет, если свойство не задано.
+        // -Dkubik.buffs=core:2,cell:1 — выдать заряды для съёмки полосы баффов
         when (System.getProperty("kubik.phase")) {
             "play" -> state.start(0.0)
             "pause" -> { state.start(0.0); state.pause(0.0) }
@@ -257,6 +263,11 @@ class KubikGame(
             "уровень seed=$levelSeed: объектов ${world.size}, блоков ${staticCount}, " +
                 "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}"
         )
+
+        // Отладочные свойства — В САМОМ КОНЦЕ create(), после respawn().
+        // respawn() по правилам оригинала создаёт новый инвентарь, поэтому выданные
+        // раньше заряды он стирал — полоса баффов на съёмке не появлялась.
+        applyDebugProps()
     }
 
     /** Объект генератора → входная структура геометрии. */
@@ -286,6 +297,23 @@ class KubikGame(
         if (added != staticBricks.size) {
             // уровень не влез: лучше знать об этом в логе, чем увидеть пропавшие блоки
             Gdx.app.error("Kubik", "уровень не влез в буфер: ${staticBricks.size} блоков, добавлено $added из $MAX_INSTANCES")
+        }
+    }
+
+    /**
+     * Свойства командной строки — только для съёмки кадров без пальца.
+     * На игру не влияют, если свойства не заданы.
+     */
+    private fun applyDebugProps() {
+        // -Dkubik.buffs=core:2,cell:1 — выдать заряды для проверки полосы баффов
+        System.getProperty("kubik.buffs")?.split(',')?.forEach { pair ->
+            val name = pair.substringBefore(':').trim()
+            val n = pair.substringAfter(':', "1").trim().toIntOrNull() ?: 1
+            repeat(n) { buffs = buffs.grant(name) }
+        }
+        // -Dkubik.tutorial=1 — показать подсказку новичка
+        if (System.getProperty("kubik.tutorial") == "1") {
+            repeat(2) { tutorial.onDeath(0.0) }
         }
     }
 
@@ -446,6 +474,9 @@ class KubikGame(
                     gravityDir = player.gravityDir,
                     jumpImpulse = PhysicsConfig.JUMP_IMPULSE,
                 )
+                // какой заряд потратился — тот и мигает: это и есть сигнал «сработало»
+                if (hit.buffs.core < buffs.core) BuffBar.onSpent(buffFlashes, "core", gameTime)
+                if (hit.buffs.cell < buffs.cell) BuffBar.onSpent(buffFlashes, "cell", gameTime)
                 buffs = hit.buffs
                 invulnUntil = hit.invulnUntil
                 when (hit.hit) {
@@ -478,6 +509,16 @@ class KubikGame(
                 player = player.copy(vy = JUMP_IMPULSE_STOMP)
             }
             Contact.None -> Unit
+        }
+
+        // Порталы: в оригинале checkPortals() идёт после шага физики и до столкновений.
+        // Позиция «до шага» = текущая минус пройденный путь, как `prevX` в 06-physics:596.
+        val prevX = player.x - PhysicsConfig.SPEED * speedMul * dt
+        val portalHit = Portals.check(player, prevX, world, speedMul, gameTime)
+        if (portalHit.fired.isNotEmpty()) {
+            player = portalHit.player
+            speedMul = portalHit.speedMul
+            if (portalHit.modeChanged) sfx.play("mode")
         }
 
         // Пэды и кольца: в оригинале checkPads живёт внутри физики, checkRings — после
@@ -524,7 +565,10 @@ class KubikGame(
     }
 
     private fun respawn() {
+        // Респавн — всегда кубом и на нормальной скорости: портал мог оставить
+        // игрока в режиме корабля, и новый забег начинался бы в воздухе.
         player = PlayerState(mode = PlayerMode.CUBE)
+        speedMul = 1.0
         gameTime = 0.0
         // часы и трек начинаются заново вместе: в оригинале die() зовёт music.stop(),
         // а startRun(0) переустанавливает currentEighth из бита
@@ -588,6 +632,7 @@ class KubikGame(
                 // новый забег: обучение с нуля, инвентарь пуст, неуязвимости нет
                 tutorial.resetOnNewRun()
                 buffs = ChipCoyote.Buffs()
+                buffFlashes.clear()
                 invulnUntil = 0.0
                 state.start(stateClock)
             }
@@ -636,11 +681,7 @@ class KubikGame(
                 pauseButton(w, h)
                 // Подсказка новичку: внизу, чтобы не мешать смотреть на уровень
                 tutorial.hint?.let { centered(midFont, it, w, h * 0.16f) }
-                // Строка баффов: видно, что ядро или ячейка в запасе
-                val stock = buffStock()
-                if (stock.isNotEmpty()) {
-                    centered(font, stock, w, h - 34f)
-                }
+                buffBar(w)
                 // отладочная строка: на телефоне она не нужна, включается свойством
                 if (showDebug) {
                     font.draw(batch, "fps $fps | draws $calls | inst ${renderer.lastInstanceCount}", 20f, h - 20f)
@@ -655,14 +696,52 @@ class KubikGame(
         batch.end()
     }
 
-    /** Что лежит в инвентаре — одной строкой для HUD. */
-    private fun buffStock(): String {
-        val parts = ArrayList<String>()
-        if (buffs.core > 0) parts += "ядро ×${buffs.core.toInt()}"
-        if (buffs.cell > 0) parts += "ячейка ×${buffs.cell.toInt()}"
-        if (buffs.chip > 0) parts += "чип ×${buffs.chip.toInt()}"
-        return parts.joinToString("   ")
+    /**
+     * Полоса баффов — карточки в правом нижнем углу.
+     *
+     * Правый нижний угол взят сознательно: слева внизу игрок смотрит на уровень
+     * (персонаж идёт вправо и впереди него пусто), а большой палец на телефоне
+     * держится как раз внизу справа — карточки не перекрываются рукой, только
+     * если они выше пальца, поэтому поднимаем их на 120 px от края.
+     */
+    private fun buffBar(w: Float) {
+        val cards = BuffBar.cards(buffs, buffFlashes, gameTime)
+        if (cards.isEmpty()) return
+        val size = 62f
+        val gap = 10f
+        var x = w - 16f - size
+        val y = 120f
+        for (c in cards) {
+            val tint = rgb(c.color)
+            // Вспышка: карточка светится — обводка шире и ярче. Без неё трата заряда
+            // проходила незаметно, а это важный момент (ядро спасло жизнь).
+            val border = if (c.flash) 4f else 2f
+            val alpha = if (c.flash) 0.95f else 0.55f
+            batch.setColor(tint.r, tint.g, tint.b, alpha)
+            batch.draw(white, x, y, size, size)
+            // тёмная подложка внутри, чтобы символ читался на любом цвете
+            batch.setColor(0.05f, 0.07f, 0.10f, 0.88f)
+            batch.draw(white, x + border, y + border, size - border * 2, size - border * 2)
+            batch.setColor(Color.WHITE)
+            // Символ реликвии — крупно, по центру карточки
+            centerIn(midFont, c.symbol, x, size, y + size * 0.60f, tint)
+            // Количество — в правом нижнем углу карточки
+            // Количество — в правом нижнем углу карточки. Отступ 10 px: при 8 цифра
+            // липла к рамке и на телефоне читалась как часть обводки.
+            val count = "×${c.count}"
+            val layout = GlyphLayout(font, count)
+            centerIn(font, count, x + size - layout.width - 14f, layout.width + 10f, y + 16f, Color(0.92f, 0.95f, 0.99f, 1f))
+            x -= size + gap
+        }
     }
+
+    /** Цвет из 0xRRGGBB в Color libGDX. */
+    private fun rgb(v: Int): Color = Color(
+        ((v shr 16) and 0xFF) / 255f,
+        ((v shr 8) and 0xFF) / 255f,
+        (v and 0xFF) / 255f,
+        1f,
+    )
 
     /** Экран меню: название, подсказка, кнопка. */
     private fun screenMenu(w: Float, h: Float) {
