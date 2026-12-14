@@ -63,16 +63,19 @@ object DemoScene {
      * Плиты стыкуются без щелей: разрозненные коробки в пустоте читались как мусор,
      * а не как «где-то далеко». Высота гуляет по сетке — получается силуэт застройки.
      */
-    fun background(toX: Double = TRACK_LENGTH.toDouble()): List<Brick> {
+    fun background(toX: Double = TRACK_LENGTH.toDouble(), palette: Palette = Palette.DEFAULT): List<Brick> {
         val out = ArrayList<Brick>()
         val z = 1100f
         var x = -800f
         var i = 0
         while (x < toX) {
             val h = BRICK * (5 + (i % 4) * 2)      // 220..396 px, от пола вверх
+            // Дальний план — небо локации, притемнённое: он должен читаться как «далеко»,
+            // а не спорить яркостью с трассой.
+            val far = palette.shade(palette.sky(0.75f), 0.62f + (i % 3) * 0.04f)
             out += Brick(
                 x = x, y = -BRICK, w = BRICK * 4f, h = h, z = z, depthZ = 120f,
-                r = 0.10f, g = 0.13f + (i % 3) * 0.012f, b = 0.26f, a = 1f,
+                r = far[0], g = far[1], b = far[2], a = 1f,
             )
             x += BRICK * 4f
             i++
@@ -93,14 +96,18 @@ object DemoScene {
      * под плитами пола сразу чёрный фон. Здесь — тёмная толща вниз на 600 px,
      * крупными блоками, чтобы не тратить инстансы впустую.
      */
-    fun groundMass(toX: Double = (TRACK_LENGTH + 200f).toDouble()): List<Brick> {
+    fun groundMass(
+        toX: Double = (TRACK_LENGTH + 200f).toDouble(),
+        palette: Palette = Palette.DEFAULT,
+    ): List<Brick> {
         val out = ArrayList<Brick>()
         val blockW = BRICK * 10f      // 440 px
+        val mass = palette.shade(palette.ground, 0.42f)
         var x = -800f
         while (x < toX) {
             out += Brick(
                 x = x, y = -BRICK - 600f, w = blockW, h = 600f, z = 0f, depthZ = 0f,
-                r = 0.07f, g = 0.09f, b = 0.14f, a = 1f,
+                r = mass[0], g = mass[1], b = mass[2], a = 1f,
             )
             x += blockW
         }

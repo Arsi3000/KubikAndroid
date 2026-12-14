@@ -78,14 +78,24 @@ object LevelScene {
     }
 
     /** Пол уровня плиткой: сплошная полоса от первого до последнего бита. */
-    fun floorBricks(fromX: Float, toX: Float, unit: Float = 44f, groundY: Float = 0f): List<Brick> {
+    fun floorBricks(
+        fromX: Float,
+        toX: Float,
+        unit: Float = 44f,
+        groundY: Float = 0f,
+        palette: Palette = Palette.DEFAULT,
+    ): List<Brick> {
         val out = ArrayList<Brick>(((toX - fromX) / unit).toInt() + 2)
+        val base = palette.shade(palette.ground, 1.0f)
         var x = fromX
         while (x < toX) {
             val band = ((x / unit).toInt() and 3)
             out += Brick(
                 x = x, y = groundY - unit, w = unit, h = unit, z = 0f, depthZ = 60f,
-                r = 0.16f, g = 0.10f + band * 0.012f + 0.22f, b = 0.34f + band * 0.02f, a = 1f,
+                // шахматный шаг по яркости: без него пол — одна плоская полоса
+                r = base[0] * (0.85f + band * 0.06f),
+                g = base[1] * (0.85f + band * 0.06f),
+                b = base[2] * (0.85f + band * 0.06f), a = 1f,
             )
             x += unit
         }

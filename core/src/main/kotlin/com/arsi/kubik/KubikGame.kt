@@ -47,6 +47,8 @@ import com.arsi.kubik.render.DemoScene
 import com.arsi.kubik.render.InstanceBuffer
 import com.arsi.kubik.render.InstancedBrickRenderer
 import com.arsi.kubik.render.LevelScene
+import com.arsi.kubik.render.Palette
+import com.arsi.kubik.render.Particles
 import java.util.zip.Deflater
 
 /**
@@ -113,6 +115,15 @@ class KubikGame(
     /** Объекты уровня в исходном состоянии — восстанавливаются на респавне */
     private lateinit var initialWorld: List<WorldObject>
 
+    /** Палитра текущего уровня: небо, земля, акцент. */
+    private var palette: Palette = Palette.DEFAULT
+
+    /** Частицы: смерть, монеты, реликвия. Живут в мире, шагают только в игре. */
+    private val particles = Particles(320)
+
+    /** Тряска камеры: текущая амплитуда в пикселях, гаснет `*0.9` за кадр. */
+    private var shakeAmp = 0f
+
     private var staticCount = 0
     private var staticBricks: List<Brick> = emptyList()
 
@@ -149,11 +160,37 @@ class KubikGame(
      */
     private var lastTapInfo: String = "касаний ещё не было"
 
+    /** Цвета частиц события: те же, что у игрока и предметов в рендере. */
+    /** `#ef4444` — цвет взрыва смерти в оригинале (`06-physics.js:562`). */
+    private val DEATH_COLOR = floatArrayOf(0xef / 255f, 0x44 / 255f, 0x44 / 255f)
+
+    /** `#facc15` — цвет монеты и батута (палитра `pc`, `06-physics.js:122`). */
+    private val COIN_COLOR = floatArrayOf(0xfa / 255f, 0xcc / 255f, 0x15 / 255f)
+
+    /** `#cbd5e1` — пыль при посадке (`06-physics.js:516`). */
+    private val DUST_COLOR = floatArrayOf(0xcb / 255f, 0xd5 / 255f, 0xe1 / 255f)
+
+    /** Затухание тряски за кадр — `shake *= 0.9` из оригинала. */
+    private val SHAKE_DECAY = 0.9f
+
+    /** Свой ГПСЧ для тряски: снимок должен быть воспроизводимым. */
+    private var shakeRnd: Int = 0x2545F491
+
+    private fun fxRnd(): Float {
+        shakeRnd = shakeRnd xor (shakeRnd shl 13)
+        shakeRnd = shakeRnd xor (shakeRnd shr 17)
+        shakeRnd = shakeRnd xor (shakeRnd shl 5)
+        return ((shakeRnd.toLong() and 0xFFFFFFFFL).toFloat() / 4294967296f)
+    }
+
     /** Кадр, на котором стенд сам «нажимает» экран (`-Dkubik.tap`), -1 — не нажимать. */
     private var tapFrame = -1
 
     /** Координаты стендового тапа (`-Dkubik.tapx`/`tapy`), -1 — центр экрана. */
     private var tapX = -1
+
+    /** Показать частицы на съёмке (`-Dkubik.fx=1`). */
+    private var fxDebug = false
     private var tapY = -1
 
     /** Когда гаснет вспышка каждой карточки баффа (ставится при трате заряда). */
@@ -318,7 +355,9 @@ class KubikGame(
             }
         }
 
-        Gdx.gl.glClearColor(0.05f, 0.06f, 0.09f, 1f)
+        // Цвет очистки — низ неба локации: за краем трассы не должно быть чёрной полосы
+        val sky = palette.sky(0f)
+        Gdx.gl.glClearColor(sky[0], sky[1], sky[2], 1f)
 
         // Отладочные свойства — В САМОМ КОНЦЕ create(), после respawn().
         // respawn() по правилам оригинала создаёт новый инвентарь, поэтому выданные
@@ -351,6 +390,9 @@ class KubikGame(
         // поэтому эта ссылка остаётся нетронутой и годится для респавна
         initialWorld = world
 
+        // Палитра локации: каждый уровень получает своё небо и землю — пустыня тёплая,
+        // лес зелёный, завод синий, школа фиолетовая. До этого все четыре были синие.
+        palette = level.locations.firstOrNull()?.let { Palette.of(it) } ?: Palette.DEFAULT
         buildStaticScene()
         respawn()
         state.loadLevel()
@@ -396,9 +438,9 @@ class KubikGame(
     private fun buildStaticScene() {
         val trackEnd = LevelScene.trackEnd(world, fallback = 12800f)
         staticBricks = buildList {
-            addAll(DemoScene.background(trackEnd.toDouble()))
-            addAll(DemoScene.groundMass(trackEnd.toDouble() + 600.0))
-            addAll(LevelScene.floorBricks(-800f, trackEnd + 400f, UNIT))
+            addAll(DemoScene.background(trackEnd.toDouble(), palette))
+            addAll(DemoScene.groundMass(trackEnd.toDouble() + 600.0, palette))
+            addAll(LevelScene.floorBricks(-800f, trackEnd + 400f, UNIT, palette = palette))
             addAll(LevelScene.bricks(world))
         }
         instances.clear()
@@ -429,6 +471,9 @@ class KubikGame(
         // Нужен, чтобы проверять кнопки без телефона: на стенде нажимать нечем.
         tapFrame = System.getProperty("kubik.tap")?.toIntOrNull() ?: -1
         tapX = System.getProperty("kubik.tapx")?.toIntOrNull() ?: -1
+        // -Dkubik.fx=1 — взорвать частицы на кадре 3: стенд не умеет умирать по заказу,
+        // а посмотреть, что частицы вообще рисуются, надо.
+        fxDebug = System.getProperty("kubik.fx") == "1"
         tapY = System.getProperty("kubik.tapy")?.toIntOrNull() ?: -1
     }
 
@@ -498,6 +543,14 @@ class KubikGame(
             pressEvents.addLast(PressEvent(false, tx, ty))
             Gdx.app.log("Kubik", "стенд: тап на кадре $tapFrame, фаза ${state.phase}")
         }
+        if (fxDebug && Gdx.graphics.frameId == 3L) {
+            particles.burst(
+                player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
+                count = 35, color = DEATH_COLOR,
+            )
+            shakeAmp = 20f
+            Gdx.app.log("Kubik", "стенд: частицы для съёмки, живых ${particles.alive}")
+        }
         pumpUiPresses()
 
         // физика шагает только в игре: в паузе и на финише мир стоит
@@ -508,15 +561,33 @@ class KubikGame(
 
         // Экранная координата = (мир - камера) + размер/2. Чтобы игрок стоял на 30% ширины
         // слева, камера должна быть НЕ левее игрока, а правее: cam = x + w/2 - 0.3w.
-        camera.x = (player.x + w * 0.20).toFloat()
+        // Тряска сдвигает камеру, а не мир: так она не влияет ни на физику, ни на попадание
+        // пальцем по кнопке паузы. Затухание линейное — резкое обнуление читается как рывок.
+        var shakeX = 0f
+        var shakeY = 0f
+        if (shakeAmp > 0f) {
+            // Оригинал (`06-physics.js:708-709`, `07-render.js:182-184`): затухание
+            // `shake *= 0.9` за кадр, обнуление ниже 0,2, смещение `(rand-0.5)*shake`
+            // по каждой оси. Это сдвиг рендера, а не камеры в физике.
+            shakeAmp *= SHAKE_DECAY
+            if (shakeAmp < 0.2f) shakeAmp = 0f
+            shakeX = (fxRnd() - 0.5f) * shakeAmp
+            shakeY = (fxRnd() - 0.5f) * shakeAmp
+        }
+
+        camera.x = (player.x + w * 0.20).toFloat() + shakeX
         // земля стоит на 34% высоты; подъём игрока подтягивает камеру вверх,
         // иначе высокий прыжок уезжает за верхний край экрана
-        camera.y = (h * 0.34f + player.y * 0.75).toFloat()
+        camera.y = (h * 0.34f + player.y * 0.75).toFloat() + shakeY
 
         // игрок обязан попасть в кадр даже на переполненном уровне
+        // Частицы и игрок дописываются после статичной сцены: статика уходит в видеопамять
+        // одним куском и не переливается каждый кадр, а хвост обновляется.
+        instances.truncate(staticCount)
+        val fxCount = particles.emitTo(instances)
         staticCount = instances.putEssential(
             DemoScene.player(player.x.toFloat(), player.y.toFloat()),
-            staticCount,
+            staticCount + fxCount,
         )
 
         renderer.draw(instances, camera, w, h, staticCount)
@@ -603,6 +674,8 @@ class KubikGame(
             holding = press
         }
 
+        particles.update(dt.toFloat())
+
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
         // Склон под игроком — как в оригинале: сразу после шага физики, до столкновений
@@ -639,6 +712,14 @@ class KubikGame(
                     BuffRules.Hit.DIED -> {
                         deaths++
                         sfx.play("death")
+                        // Взрыв на месте смерти: 35 частиц красным — число и цвет из оригинала
+                        // (`06-physics.js:562`). Без него смерть читалась только по затемнению.
+                        particles.burst(
+                            player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
+                            count = 35, color = DEATH_COLOR,
+                        )
+                        // Максимум тряски в оригинале ровно 20 (`06-physics.js:563`)
+                        shakeAmp = 20f
                         tutorial.onDeath(player.x)
                         // ячейка сохранила попытку — передаём это в счётчик
                         state.die(stateClock, savedByCell = hit.savedByCell)
@@ -688,12 +769,24 @@ class KubikGame(
         for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
             when (p.type) {
-                "coin" -> { coins++; sfx.play("coin") }
+                "coin" -> {
+                    coins++
+                    sfx.play("coin")
+                    // 14 частиц цветом монеты — как в оригинале (`06-physics.js:464`)
+                    particles.burst(
+                        player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
+                        count = 14, color = COIN_COLOR,
+                    )
+                }
                 // Реликвия даёт заряд по своему номеру. Порядок RELICS в оригинале:
                 // chip, key, core, cell, sign, clover — и индекс считается по модулю 6.
                 "relic" -> {
                     buffs = buffs.grant(relicKey(p))
                     sfx.play("relic")
+                    particles.burst(
+                        player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
+                        count = 14, color = COIN_COLOR,
+                    )
                 }
                 else -> Unit   // secret: засчитываем, но звук и монета — отдельная механика
             }
