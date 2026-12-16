@@ -1,6 +1,8 @@
 package com.arsi.kubik
 
 import com.badlogic.gdx.ApplicationAdapter
+import com.badlogic.gdx.Input
+import com.badlogic.gdx.InputAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
@@ -63,12 +65,20 @@ class KubikGame(
 
     private lateinit var level: LevelData
     private lateinit var world: List<WorldObject>
+    /** Объекты уровня в исходном состоянии — восстанавливаются на респавне */
+    private lateinit var initialWorld: List<WorldObject>
 
     private var staticCount = 0
     private var staticBricks: List<Brick> = emptyList()
 
     private var player = PlayerState(mode = PlayerMode.CUBE)
     private var holding = false
+    /**
+     * Очередь нажатий/отпусканий. Опрос `isTouched` раз в кадр терял быстрый тап:
+     * нажал и отпустил между двумя render() — прыжка не было вовсе.
+     * События приходят из InputAdapter и разбираются по одному в stepGame().
+     */
+    private val pressEvents = ArrayDeque<Boolean>()
     private var gameTime = 0.0
 
     private var deaths = 0
@@ -96,6 +106,27 @@ class KubikGame(
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
 
+        Gdx.input.inputProcessor = object : InputAdapter() {
+            override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
+                pressEvents.addLast(true); return true
+            }
+            override fun touchUp(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
+                pressEvents.addLast(false); return true
+            }
+            override fun keyDown(keycode: Int): Boolean {
+                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
+                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
+                ) { pressEvents.addLast(true); return true }
+                return false
+            }
+            override fun keyUp(keycode: Int): Boolean {
+                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.UP ||
+                    keycode == Input.Keys.W || keycode == Input.Keys.DPAD_UP
+                ) { pressEvents.addLast(false); return true }
+                return false
+            }
+        }
+
         level = generateLevelData(levelSeed, beats = levelBeats)
         world = level.objects.mapIndexed { i, o ->
             normalizeObject(
@@ -106,6 +137,10 @@ class KubikGame(
                 uid = (i + 1).toLong(),
             )
         }
+
+        // исходный список объектов: world после пэдов/колец — копия,
+        // поэтому эта ссылка остаётся нетронутой и годится для респавна
+        initialWorld = world
 
         buildStaticScene()
         respawn()
@@ -151,6 +186,10 @@ class KubikGame(
     override fun pause() {
         // здесь НЕ удаляем GL-объекты: контекст может быть уже мёртв
         needGlReinit = true
+        // свернулись с зажатым пальцем — после возврата он уже не нажат,
+        // а событие отпускания мы не получим: игра залипла бы в удержании
+        holding = false
+        pressEvents.clear()
     }
 
     override fun resume() {
@@ -229,13 +268,16 @@ class KubikGame(
     private fun stepGame(dt: Double) {
         gameTime += dt
 
-        val touched = Gdx.input.isTouched || (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L)
-        if (touched && !holding) {
-            player = PhysicsCore.action(player, press = true, time = gameTime, ceiling = CEILING)
-        } else if (!touched && holding) {
-            player = PhysicsCore.action(player, press = false, time = gameTime, ceiling = CEILING)
+        // Автопрыжок для съёмки кадров без пальца
+        if (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L) pressEvents.addLast(!holding)
+
+        // Разбираем ВСЕ нажатия, накопившиеся с прошлого кадра: пара down+up,
+        // пришедшая между кадрами, должна дать прыжок, а не пропасть.
+        while (pressEvents.isNotEmpty()) {
+            val press = pressEvents.removeFirst()
+            player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
+            holding = press
         }
-        holding = touched
 
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
@@ -292,6 +334,19 @@ class KubikGame(
         player = PlayerState(mode = PlayerMode.CUBE)
         gameTime = 0.0
         holding = false
+        pressEvents.clear()
+        // Всё, что относится к забегу, а не к уровню. Без этого после смерти
+        // монета не появлялась снова, сбитый враг оставался снятым,
+        // а «LEVEL PASSED» висел на экране до перезапуска приложения.
+        collected.clear()
+        removed.clear()
+        coins = 0
+        bestX = 0.0
+        passed = false
+        speedMul = 1.0
+        // Пэды и кольца живут в world: после забега их _used и кулдауны должны
+        // вернуться к исходным, иначе следующий забег легче предыдущего.
+        world = initialWorld
     }
 
     private fun drawHud(w: Float, h: Float) {
