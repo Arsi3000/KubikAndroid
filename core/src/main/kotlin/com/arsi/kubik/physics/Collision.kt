@@ -78,6 +78,17 @@ object Collision {
      *
      * @param beat доля бита — здесь не нужна, оставлена для единообразия с check()
      */
+    private var cachedRef: List<WorldObject>? = null
+    private var cachedSorted: List<WorldObject> = emptyList()
+
+    /** Сортировка по uid с кэшем на тождество списка: один и тот же world — один результат. */
+    private fun sortedCache(world: List<WorldObject>): List<WorldObject> {
+        if (cachedRef === world) return cachedSorted
+        cachedSorted = world.sortedBy { it.uid }
+        cachedRef = world
+        return cachedSorted
+    }
+
     fun slopeSupport(state: PlayerState, world: List<WorldObject>, dt: Double): PlayerState {
         var p = state
         val half = p.h                       // хитбокс полный, ширина равна высоте
@@ -133,8 +144,10 @@ object Collision {
         val ph = state.h
 
         // порядок обхода = порядок uid (в оригинале — порядок массива level)
+        // uid стабильны в пределах уровня, поэтому сортированный список кэшируем:
+        // сортировка 6000 объектов каждый кадр — это лишние 60 аллокаций в секунду.
         val ordered = if (world.size > 1 && world[0].uid > world[world.size - 1].uid) {
-            world.sortedBy { it.uid }
+            sortedCache(world)
         } else {
             world
         }
