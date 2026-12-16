@@ -16,6 +16,7 @@ import com.arsi.kubik.level.generateLevelData
 import com.arsi.kubik.level.normalizeObject
 import com.arsi.kubik.physics.Collision
 import com.arsi.kubik.physics.Contact
+import com.arsi.kubik.physics.PadsRings
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
@@ -75,6 +76,8 @@ class KubikGame(
     private val collected = HashSet<Long>()
     /** Снятые объекты (враг под прыжком) — их больше не проверяем */
     private val removed = HashSet<Long>()
+    /** Множитель скорости от dash-пада (в оригинале это speedState.mul) */
+    private var speedMul = 1.0
     private var bestX = 0.0
     private var passed = false
 
@@ -261,6 +264,17 @@ class KubikGame(
             }
             Contact.None -> Unit
         }
+
+        // Пэды и кольца: в оригинале checkPads живёт внутри физики, checkRings — после
+        // столкновений. Держим тот же порядок, иначе механики срабатывают не в тот кадр.
+        val pads = PadsRings.checkPads(player, world, viewportHeight = CEILING, speedMul = speedMul)
+        player = pads.player
+        world = pads.objects
+        speedMul = pads.speedMul
+
+        val rings = PadsRings.checkRings(player, world, now = gameTime)
+        player = rings.player
+        world = rings.world
 
         for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
