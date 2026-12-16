@@ -4,11 +4,18 @@ import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.graphics.PixmapIO
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
-import com.badlogic.gdx.graphics.PixmapIO
 import com.badlogic.gdx.utils.ScreenUtils
-import java.util.zip.Deflater
+import com.arsi.kubik.level.LevelData
+import com.arsi.kubik.level.LevelObject
+import com.arsi.kubik.level.RawObject
+import com.arsi.kubik.level.WorldObject
+import com.arsi.kubik.level.generateLevelData
+import com.arsi.kubik.level.normalizeObject
+import com.arsi.kubik.physics.Collision
+import com.arsi.kubik.physics.Contact
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
@@ -17,20 +24,30 @@ import com.arsi.kubik.render.Camera25D
 import com.arsi.kubik.render.DemoScene
 import com.arsi.kubik.render.InstanceBuffer
 import com.arsi.kubik.render.InstancedBrickRenderer
+import com.arsi.kubik.render.LevelScene
+import java.util.zip.Deflater
 
 /**
- * Этап 2: 2.5D сцена одним вызовом отрисовки.
+ * Этап 3: играбельный уровень.
  *
- * Сцена: земля, препятствия и дальний декор из блоков; игрок — такой же блок,
- * поэтому идёт в тот же вызов. Сверху — HUD (fps, вызовы отрисовки, режим).
+ * Цепочка целиком:
+ *   generateLevelData(seed) → объекты уровня (тип + бит)
+ *   normalizeObject(...)    → мировые прямоугольники (порт из оригинала)
+ *   Collision.check(...)    → смерть / посадка / потолок / враг
+ *   LevelScene.bricks(...)  → блоки для рендера
+ *   InstancedBrickRenderer  → вся сцена одним вызовом
+ *   PhysicsCore             → движение игрока (та же физика, что в золотом тесте)
  *
- * Тач: касание = нажатие (прыжок куба), отпускание = отпускание. Физика та же,
- * что в золотом тесте: KubikGame ничего не считает сам, только зовёт PhysicsCore.
+ * Тач: касание = нажатие. Смерть: начинаем уровень заново, счётчик смертей растёт.
  */
 class KubikGame(
-    /** Если задано — после N кадров сохранит PNG и выйдет (нужно для проверки рендера без телефона). */
+    /** Если задано — после N кадров сохранит PNG и выйдет (проверка рендера без телефона). */
     private val capturePath: String? = null,
     private val captureFrame: Int = 0,
+    /** Сид уровня: один и тот же сид = один и тот же уровень. */
+    private val levelSeed: Long = 7L,
+    /** Автоматические прыжки — нужны только для проверки рендера без пальца. */
+    private val autoJump: Boolean = false,
 ) : ApplicationAdapter() {
 
     private lateinit var batch: SpriteBatch
@@ -40,21 +57,28 @@ class KubikGame(
     private val instances = InstanceBuffer(MAX_INSTANCES)
     private val camera = Camera25D()
 
-    private val floor = DemoScene.floor()
-    private val ground = DemoScene.groundMass()
-    private val obstacles = DemoScene.obstacles()
-    private val background = DemoScene.background()
+    private lateinit var level: LevelData
+    private lateinit var world: List<WorldObject>
+
+    private var staticCount = 0
+    private var staticBricks: List<Brick> = emptyList()
 
     private var player = PlayerState(mode = PlayerMode.CUBE)
     private var holding = false
     private var gameTime = 0.0
 
+    private var deaths = 0
+    private var coins = 0
+    private val collected = HashSet<Long>()
+    private var bestX = 0.0
+    private var passed = false
+
     private var frames = 0
     private var fpsTimer = 0f
     private var fps = 0
 
-    /** Сколько инстансов занимает неподвижная часть сцены (пол, препятствия, дальний план) */
-    private var staticCount = 0
+    /** Признак: GL-контекст мог умереть, объекты надо пересоздать */
+    private var needGlReinit = false
 
     override fun create() {
         batch = SpriteBatch()
@@ -64,11 +88,74 @@ class KubikGame(
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
 
-        player = player.copy(x = 0.0, y = 0.0, grounded = true)
+        level = generateLevelData(levelSeed, beats = 64)
+        world = level.objects.mapIndexed { i, o ->
+            normalizeObject(
+                raw = toRaw(o),
+                unit = UNIT.toDouble(),
+                pixelsPerBeat = PIXELS_PER_BEAT.toDouble(),
+                worldHeight = CEILING,
+                uid = (i + 1).toLong(),
+            )
+        }
+
+        buildStaticScene()
+        respawn()
+
         Gdx.gl.glClearColor(0.05f, 0.06f, 0.09f, 1f)
+        Gdx.app.log(
+            "Kubik",
+            "уровень seed=$levelSeed: объектов ${world.size}, блоков ${staticCount}, " +
+                "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}"
+        )
+    }
+
+    /** Объект генератора → входная структура геометрии. */
+    private fun toRaw(o: LevelObject) = RawObject(
+        type = o.type,
+        beat = o.beat,
+        y = o.y?.toDouble(),
+        height = o.height?.toDouble(),
+        color = o.color,
+        mode = o.mode,
+        flip = o.flip ?: false,
+        artId = o.artId,
+        id = o.id,
+    )
+
+    private fun buildStaticScene() {
+        val trackEnd = LevelScene.trackEnd(world, fallback = 12800f)
+        staticBricks = buildList {
+            addAll(DemoScene.background(trackEnd.toDouble()))
+            addAll(DemoScene.groundMass(trackEnd.toDouble() + 600.0))
+            addAll(LevelScene.floorBricks(-800f, trackEnd + 400f, UNIT))
+            addAll(LevelScene.bricks(world))
+        }
+        instances.clear()
+        instances.addAll(staticBricks)
+        staticCount = instances.count
+    }
+
+    override fun pause() {
+        // здесь НЕ удаляем GL-объекты: контекст может быть уже мёртв
+        needGlReinit = true
+    }
+
+    override fun resume() {
+        // init() тут нельзя: новый контекст может быть ещё не создан.
+        // Пересоздание делаем в первом кадре после возврата.
+        needGlReinit = true
     }
 
     override fun render() {
+        if (needGlReinit) {
+            // Android уничтожает GL-контекст при сворачивании; VAO/VBO/шейдеры,
+            // созданные руками, libGDX не восстанавливает — поднимаем сами.
+            renderer.reinit()
+            needGlReinit = false
+            Gdx.app.log("Kubik", "GL пересоздан после возврата: готов=${renderer.isReady}")
+        }
+
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT or GL20.GL_DEPTH_BUFFER_BIT)
 
         val dt = Gdx.graphics.deltaTime.toDouble().coerceAtMost(1.0 / 30.0)
@@ -77,19 +164,11 @@ class KubikGame(
         val w = Gdx.graphics.width.toFloat()
         val h = Gdx.graphics.height.toFloat()
 
-        // камера держит игрока примерно в трети экрана слева
-        camera.x = (player.x - w * 0.30).toFloat()
+        // Экранная координата = (мир - камера) + размер/2. Чтобы игрок стоял на 30% ширины
+        // слева, камера должна быть НЕ левее игрока, а правее: cam = x + w/2 - 0.3w.
+        camera.x = (player.x + w * 0.20).toFloat()
         camera.y = h * 0.34f
 
-        if (staticCount == 0) {
-            instances.clear()
-            instances.addAll(background)
-            instances.addAll(ground)
-            instances.addAll(floor)
-            instances.addAll(obstacles)
-            staticCount = instances.count
-        }
-        // игрок — последним: он всегда на переднем плане по глубине
         instances.truncate(staticCount)
         instances.add(DemoScene.player(player.x.toFloat(), player.y.toFloat()))
 
@@ -108,21 +187,29 @@ class KubikGame(
         if (capturePath != null && Gdx.graphics.frameId >= captureFrame) {
             val pm = ScreenUtils.getFrameBufferPixmap(0, 0, Gdx.graphics.width, Gdx.graphics.height)
             try {
-                // буфер GL читается снизу вверх, а PNG пишется сверху вниз — иначе кадр выйдет перевёрнутым
+                // буфер GL читается снизу вверх, PNG пишется сверху вниз
                 PixmapIO.writePNG(Gdx.files.absolute(capturePath), pm, Deflater.DEFAULT_COMPRESSION, true)
             } finally {
                 pm.dispose()
             }
-            Gdx.app.log("Kubik", "кадр сохранён: $capturePath (инстансов ${renderer.lastInstanceCount})")
+            Gdx.app.log(
+                "Kubik",
+                "кадр сохранён: $capturePath (инстансов ${renderer.lastInstanceCount}, " +
+                    "x ${player.x.toInt()}, смертей $deaths, монет $coins) | " +
+                    "экран ${Gdx.graphics.width}x${Gdx.graphics.height} " +
+                    "буфер ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} " +
+                    "камера ${camera.x.toInt()},${camera.y.toInt()} " +
+                    "игрок на экране ${(player.x - camera.x).toInt()},${(player.y - camera.y).toInt()}"
+            )
             Gdx.app.exit()
         }
     }
 
-    /** Игровой шаг: время, тач → нажатие, физика. Ровно те же функции, что в золотом тесте. */
+    /** Игровой шаг: тач → импульс → физика → столкновения → сбор. */
     private fun stepGame(dt: Double) {
         gameTime += dt
 
-        val touched = Gdx.input.isTouched
+        val touched = Gdx.input.isTouched || (autoJump && (Gdx.graphics.frameId / 18) % 2 == 0L)
         if (touched && !holding) {
             player = PhysicsCore.action(player, press = true, time = gameTime, ceiling = CEILING)
         } else if (!touched && holding) {
@@ -130,30 +217,57 @@ class KubikGame(
         }
         holding = touched
 
+        val prevY = player.y
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
-        // упал за пол — начинаем сначала (на этапе 2 смертей ещё нет)
-        if (player.x > DemoScene.TRACK_LENGTH) {
-            player = PlayerState(mode = PlayerMode.CUBE)
-            gameTime = 0.0
+        when (val c = Collision.check(player, world, prevY, dt, beat = player.beat)) {
+            is Contact.Death -> {
+                deaths++
+                respawn()
+                return
+            }
+            is Contact.Landed -> {
+                player = player.copy(y = c.top, vy = 0.0, grounded = true)
+            }
+            is Contact.CeilingBlock -> {
+                player = player.copy(y = c.newY, vy = 0.0)
+            }
+            is Contact.Stomp -> {
+                player = player.copy(vy = JUMP_IMPULSE_STOMP)
+            }
+            Contact.None -> Unit
         }
+
+        for (p in Collision.pickups(player, world, collected)) {
+            collected += p.uid
+            coins++
+        }
+
+        if (player.x > bestX) bestX = player.x
+        if (player.x > LevelScene.trackEnd(world, 12800f)) {
+            passed = true
+            respawn()
+        }
+    }
+
+    private fun respawn() {
+        player = PlayerState(mode = PlayerMode.CUBE)
+        gameTime = 0.0
+        holding = false
     }
 
     private fun drawHud(w: Float, h: Float) {
-        val calls = renderer.drawCalls + 1   // +1: сам SpriteBatch ниже
+        val calls = renderer.drawCalls + 1   // +1: SpriteBatch с текстом
         batch.begin()
         font.draw(batch, "fps $fps | draws $calls | inst ${renderer.lastInstanceCount}", 20f, h - 20f)
         font.draw(batch, "x ${player.x.toInt()} | y ${player.y.toInt()} | vy ${player.vy.toInt()}", 20f, h - 44f)
+        font.draw(batch, "seed $levelSeed | deaths $deaths | coins $coins | best ${bestX.toInt()}", 20f, h - 68f)
         if (!renderer.isReady) {
-            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 68f)
-        } else if (Gdx.graphics.frameId < 3) {
-            font.draw(batch, "kubik android - stage 2", 20f, 28f)
+            font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 92f)
+        } else if (passed) {
+            font.draw(batch, "LEVEL PASSED", 20f, 28f)
         }
         batch.end()
-    }
-
-    override fun resize(width: Int, height: Int) {
-        // размер экрана в шейдер уходит каждый кадр, пересборка буфера не нужна
     }
 
     override fun dispose() {
@@ -163,7 +277,16 @@ class KubikGame(
     }
 
     companion object {
-        const val MAX_INSTANCES = 4000
+        const val MAX_INSTANCES = 6000
         const val CEILING = 1000.0
+        const val UNIT = 44f
+        const val PIXELS_PER_BEAT = 200f
+        const val JUMP_IMPULSE_STOMP = 468.0   // jumpImpulse * 0.6, как в оригинале
+
+        /** Типы, которые убивают: нужна только для лога и проверок. */
+        fun isDeadlyType(type: String): Boolean = type in setOf(
+            "spike", "spike_small", "spike_chain", "saw", "gear", "chain_saw",
+            "chain_block", "arrow_block", "spike_carpet", "enemy",
+        )
     }
 }
