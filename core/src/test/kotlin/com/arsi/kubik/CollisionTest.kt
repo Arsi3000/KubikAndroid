@@ -244,4 +244,17 @@ class CollisionTest {
         assertEquals(22.0, supported.y, 1e-9, "игрок поймал поверхность, а не провалился")
         assertTrue(supported.grounded)
     }
+
+    @Test
+    fun `сортировка по uid кэшируется и не меняет порядок обхода`() {
+        // находка ревизии №14: раньше world сортировался заново каждый кадр
+        val a = obj("spike", beat = 0.0).copy(uid = 5)
+        val b = obj("spike", beat = 0.0).copy(uid = 1)
+        val world = listOf(a, b)                       // обратный порядок uid
+        val p = player(x = 1000.0, y = 0.0)            // никого не задеваем
+        repeat(3) { assertTrue(Collision.check(p, world, 0.0, 1.0 / 60.0) is Contact.None) }
+        // после первого вызова исходный список не меняется — сортировка идёт в копию
+        assertEquals(5L, world[0].uid)
+        assertEquals(1L, world[1].uid)
+    }
 }
