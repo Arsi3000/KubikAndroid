@@ -1,0 +1,4951 @@
+{
+  "beats": 64,
+  "cases": [
+    {
+      "seed": 1,
+      "count": 33,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "spike",
+          "beat": 10.5
+        },
+        {
+          "type": "spike",
+          "beat": 13.75
+        },
+        {
+          "type": "orb",
+          "beat": 16.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 16,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 19.25
+        },
+        {
+          "type": "block",
+          "beat": 21.25,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 24
+        },
+        {
+          "type": "spike",
+          "beat": 25.5
+        },
+        {
+          "type": "portal",
+          "beat": 28.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 28.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 30.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 31.25,
+          "artId": 3
+        },
+        {
+          "type": "portal",
+          "beat": 34,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 32.5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 34
+        },
+        {
+          "type": "block",
+          "beat": 36,
+          "height": 3
+        },
+        {
+          "type": "portal",
+          "beat": 38.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 38.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 40.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 44.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 46.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 51.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 53.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 53.5,
+          "artId": 4
+        },
+        {
+          "type": "portal",
+          "beat": 55.75,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 55.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 57.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 60.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 62.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 66.5,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 6
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "count": 30,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 9.25
+        },
+        {
+          "type": "portal",
+          "beat": 15,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 15,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 17,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 19.25,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 19.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 21.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 24,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 24
+        },
+        {
+          "type": "orb",
+          "beat": 26.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 29.25
+        },
+        {
+          "type": "spike",
+          "beat": 30.75
+        },
+        {
+          "type": "block",
+          "beat": 32.75,
+          "height": 4
+        },
+        {
+          "type": "portal",
+          "beat": 33.25,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 33.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 35.25,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 37.25,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 37.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 38.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 44.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 45.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 49.75,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 49.75
+        },
+        {
+          "type": "spike",
+          "beat": 51.25
+        },
+        {
+          "type": "spike",
+          "beat": 56.25
+        },
+        {
+          "type": "orb",
+          "beat": 58.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 61.25
+        },
+        {
+          "type": "block",
+          "beat": 63.25,
+          "height": 3
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 2
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "count": 23,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "orb",
+          "beat": 6,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 9.25
+        },
+        {
+          "type": "portal",
+          "beat": 14.5,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 13,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 14.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 16.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 21,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 25,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 25
+        },
+        {
+          "type": "block",
+          "beat": 27,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 31.25
+        },
+        {
+          "type": "spike",
+          "beat": 32.75
+        },
+        {
+          "type": "orb",
+          "beat": 34.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 37.5
+        },
+        {
+          "type": "spike",
+          "beat": 42.75
+        },
+        {
+          "type": "spike",
+          "beat": 48.75
+        },
+        {
+          "type": "spike",
+          "beat": 50.25
+        },
+        {
+          "type": "coin",
+          "beat": 49.25,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 55.5
+        },
+        {
+          "type": "orb",
+          "beat": 58.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 3
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "count": 29,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "block",
+          "beat": 5,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 6.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 9.5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 9.75
+        },
+        {
+          "type": "spike",
+          "beat": 11.25
+        },
+        {
+          "type": "spike",
+          "beat": 15.75
+        },
+        {
+          "type": "spike",
+          "beat": 22
+        },
+        {
+          "type": "orb",
+          "beat": 24.75,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 27.5
+        },
+        {
+          "type": "coin",
+          "beat": 31.75,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 32.75
+        },
+        {
+          "type": "spike",
+          "beat": 34.25
+        },
+        {
+          "type": "block",
+          "beat": 36.25,
+          "height": 3
+        },
+        {
+          "type": "orb",
+          "beat": 35.25,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 37.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 37.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 39.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 44.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 44.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 46,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 51.25,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 51.25
+        },
+        {
+          "type": "spike",
+          "beat": 52.75
+        },
+        {
+          "type": "portal",
+          "beat": 58,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 58,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 60,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 60.25,
+          "artId": 6
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 6
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "count": 33,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "block",
+          "beat": 6.5,
+          "height": 3
+        },
+        {
+          "type": "orb",
+          "beat": 6,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "spike",
+          "beat": 10.5
+        },
+        {
+          "type": "block",
+          "beat": 12.5,
+          "height": 4
+        },
+        {
+          "type": "coin",
+          "beat": 11.5,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 14.5
+        },
+        {
+          "type": "portal",
+          "beat": 21.25,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 19.75,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 21.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23.25,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 23.5,
+          "artId": 7
+        },
+        {
+          "type": "portal",
+          "beat": 26,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 26,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 33,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 33
+        },
+        {
+          "type": "spike",
+          "beat": 34.5
+        },
+        {
+          "type": "spike",
+          "beat": 37.5
+        },
+        {
+          "type": "spike",
+          "beat": 43.5
+        },
+        {
+          "type": "orb",
+          "beat": 46.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 49.25
+        },
+        {
+          "type": "spike",
+          "beat": 50.75
+        },
+        {
+          "type": "portal",
+          "beat": 53.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 53.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 55.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 60.25,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 60.25
+        },
+        {
+          "type": "spike",
+          "beat": 61.75
+        },
+        {
+          "type": "orb",
+          "beat": 62.25,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "count": 30,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "orb",
+          "beat": 5.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 3,
+          "artId": 8
+        },
+        {
+          "type": "spike",
+          "beat": 8.5
+        },
+        {
+          "type": "portal",
+          "beat": 15.5,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 11.75,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 15.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 17.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 21.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 21.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 28,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 29.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 34.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 36.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 39.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 41,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 44.25,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 44.25
+        },
+        {
+          "type": "spike",
+          "beat": 45.75
+        },
+        {
+          "type": "spike",
+          "beat": 49.5
+        },
+        {
+          "type": "spike",
+          "beat": 51
+        },
+        {
+          "type": "spike",
+          "beat": 55.75
+        },
+        {
+          "type": "orb",
+          "beat": 58.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 61,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 61,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 63,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 63.25,
+          "artId": 8
+        },
+        {
+          "type": "portal",
+          "beat": 65.75,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 3
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "count": 35,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 7
+        },
+        {
+          "type": "block",
+          "beat": 9,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 12.25
+        },
+        {
+          "type": "spike",
+          "beat": 13.75
+        },
+        {
+          "type": "orb",
+          "beat": 14.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 16.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 16.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 18.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 19.25,
+          "artId": 2
+        },
+        {
+          "type": "portal",
+          "beat": 21.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 21.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 28,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 28
+        },
+        {
+          "type": "spike",
+          "beat": 29.5
+        },
+        {
+          "type": "spike",
+          "beat": 33.5
+        },
+        {
+          "type": "block",
+          "beat": 35.5,
+          "height": 3
+        },
+        {
+          "type": "portal",
+          "beat": 40,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 38.5,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 40,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 42,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 42.75,
+          "artId": 3
+        },
+        {
+          "type": "portal",
+          "beat": 45.25,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 44.75,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 45.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 46.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 50,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 51.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 54,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 55.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 59.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 61.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 66.5,
+          "mode": "cube"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "count": 38,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike",
+          "beat": 7.5
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "block",
+          "beat": 11,
+          "height": 3
+        },
+        {
+          "type": "orb",
+          "beat": 10.25,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 10.5,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 12.75
+        },
+        {
+          "type": "spike",
+          "beat": 14.25
+        },
+        {
+          "type": "orb",
+          "beat": 15,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 17.25,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 17.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 19.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 22.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 24.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 27,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 29,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 32,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 32
+        },
+        {
+          "type": "spike",
+          "beat": 33.5
+        },
+        {
+          "type": "block",
+          "beat": 35.5,
+          "height": 4
+        },
+        {
+          "type": "orb",
+          "beat": 35,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 34.5,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 38.25
+        },
+        {
+          "type": "spike",
+          "beat": 39.75
+        },
+        {
+          "type": "orb",
+          "beat": 40.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 42.5
+        },
+        {
+          "type": "orb",
+          "beat": 45.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 49
+        },
+        {
+          "type": "spike",
+          "beat": 50.5
+        },
+        {
+          "type": "orb",
+          "beat": 51,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 53
+        },
+        {
+          "type": "spike",
+          "beat": 54.5
+        },
+        {
+          "type": "orb",
+          "beat": 56,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 58.75
+        },
+        {
+          "type": "spike",
+          "beat": 60.25
+        },
+        {
+          "type": "portal",
+          "beat": 63.75,
+          "mode": "ship"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "count": 31,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "block",
+          "beat": 6.5,
+          "height": 4
+        },
+        {
+          "type": "spike",
+          "beat": 7.5
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "block",
+          "beat": 11,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 12.5
+        },
+        {
+          "type": "spike",
+          "beat": 14
+        },
+        {
+          "type": "spike",
+          "beat": 17.25
+        },
+        {
+          "type": "spike",
+          "beat": 18.75
+        },
+        {
+          "type": "coin",
+          "beat": 21,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 22.75
+        },
+        {
+          "type": "spike",
+          "beat": 24.25
+        },
+        {
+          "type": "block",
+          "beat": 26.25,
+          "height": 3
+        },
+        {
+          "type": "portal",
+          "beat": 27,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 27,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 29,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 33,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 33,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 34.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 36.75,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 40,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 41.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 45.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 47,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 51.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 53,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 57,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 57
+        },
+        {
+          "type": "spike",
+          "beat": 58.5
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 1
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "count": 36,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike",
+          "beat": 8.5
+        },
+        {
+          "type": "block",
+          "beat": 10.5,
+          "height": 2
+        },
+        {
+          "type": "coin",
+          "beat": 10.5,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 13.75
+        },
+        {
+          "type": "spike",
+          "beat": 15.25
+        },
+        {
+          "type": "coin",
+          "beat": 16,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 19.25
+        },
+        {
+          "type": "orb",
+          "beat": 22,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 22,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 24.75
+        },
+        {
+          "type": "block",
+          "beat": 26.75,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 26.75,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 29
+        },
+        {
+          "type": "spike",
+          "beat": 30.5
+        },
+        {
+          "type": "block",
+          "beat": 32.5,
+          "height": 3
+        },
+        {
+          "type": "portal",
+          "beat": 34.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 34.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 36.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 38,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 41,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 43,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 46.5,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 46,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 46.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 48,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 52,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 52
+        },
+        {
+          "type": "spike",
+          "beat": 53.5
+        },
+        {
+          "type": "orb",
+          "beat": 54.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 57.25
+        },
+        {
+          "type": "spike",
+          "beat": 58.75
+        },
+        {
+          "type": "block",
+          "beat": 60.75,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 60.5,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 6
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "count": 30,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike",
+          "beat": 8.5
+        },
+        {
+          "type": "spike",
+          "beat": 14.25
+        },
+        {
+          "type": "portal",
+          "beat": 20.75,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 16,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 20.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 22.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 25.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 30.75,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 29.5,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 30.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 32.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 36.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 38,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 40.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 42.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 46,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 45.25,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 46
+        },
+        {
+          "type": "portal",
+          "beat": 51.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 51.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 53.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 55.75,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 55.75
+        },
+        {
+          "type": "spike",
+          "beat": 57.25
+        },
+        {
+          "type": "spike",
+          "beat": 61
+        },
+        {
+          "type": "portal",
+          "beat": 65.5,
+          "mode": "ship"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 3
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "count": 33,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "coin",
+          "beat": 3,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 7.75
+        },
+        {
+          "type": "spike",
+          "beat": 9.25
+        },
+        {
+          "type": "orb",
+          "beat": 10.75,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 13.75
+        },
+        {
+          "type": "spike",
+          "beat": 15.25
+        },
+        {
+          "type": "spike",
+          "beat": 19.25
+        },
+        {
+          "type": "spike",
+          "beat": 24
+        },
+        {
+          "type": "block",
+          "beat": 26,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 26.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 28.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 28.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 30.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 34.25,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 31.75,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 34.25
+        },
+        {
+          "type": "portal",
+          "beat": 38.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 38.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 40.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 41.25,
+          "artId": 4
+        },
+        {
+          "type": "portal",
+          "beat": 44,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 44,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 45.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 48,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 48
+        },
+        {
+          "type": "orb",
+          "beat": 50.75,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 53.5
+        },
+        {
+          "type": "spike",
+          "beat": 55
+        },
+        {
+          "type": "spike",
+          "beat": 60.5
+        },
+        {
+          "type": "orb",
+          "beat": 63.75,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 67.25,
+          "mode": "ship"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 6
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "count": 38,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "block",
+          "beat": 5,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 5.75,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 8.75
+        },
+        {
+          "type": "spike",
+          "beat": 10.25
+        },
+        {
+          "type": "orb",
+          "beat": 12,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 15.25
+        },
+        {
+          "type": "spike",
+          "beat": 16.75
+        },
+        {
+          "type": "block",
+          "beat": 18.75,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 21
+        },
+        {
+          "type": "spike",
+          "beat": 22.5
+        },
+        {
+          "type": "orb",
+          "beat": 23.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 25.25,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 22.25,
+          "artId": 8
+        },
+        {
+          "type": "spike",
+          "beat": 25.25,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 30.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 30.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 32,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 34.75,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 34.75
+        },
+        {
+          "type": "portal",
+          "beat": 39,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 38,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 39,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 41,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 41.25,
+          "artId": 4
+        },
+        {
+          "type": "portal",
+          "beat": 43.25,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 43.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 44.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 47.75,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 46.5,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 47.75
+        },
+        {
+          "type": "spike",
+          "beat": 54.75
+        },
+        {
+          "type": "spike",
+          "beat": 56.25
+        },
+        {
+          "type": "spike",
+          "beat": 60.75
+        },
+        {
+          "type": "orb",
+          "beat": 64,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 1
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "count": 30,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "coin",
+          "beat": 5.25,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 8.25
+        },
+        {
+          "type": "spike",
+          "beat": 9.75
+        },
+        {
+          "type": "portal",
+          "beat": 12.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 12.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 14.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 14.5,
+          "artId": 6
+        },
+        {
+          "type": "portal",
+          "beat": 16.5,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 16.5
+        },
+        {
+          "type": "spike",
+          "beat": 18
+        },
+        {
+          "type": "portal",
+          "beat": 21.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 21.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 23.75,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 25.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 29,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 32,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 34,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 37.25,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 37.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 38.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 42.75,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 42.75
+        },
+        {
+          "type": "spike",
+          "beat": 49.5
+        },
+        {
+          "type": "spike",
+          "beat": 54.25
+        },
+        {
+          "type": "spike",
+          "beat": 58.5
+        },
+        {
+          "type": "spike",
+          "beat": 60
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 3
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "count": 37,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 7.75
+        },
+        {
+          "type": "spike",
+          "beat": 9.25
+        },
+        {
+          "type": "orb",
+          "beat": 10.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 13.75
+        },
+        {
+          "type": "orb",
+          "beat": 16.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 18.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 18.75,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 20.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 22,
+          "artId": 4
+        },
+        {
+          "type": "portal",
+          "beat": 25.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 25.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 29.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 31.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 33.75,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 35.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 37.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 40.25,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 39.75,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 40.25
+        },
+        {
+          "type": "spike",
+          "beat": 41.75
+        },
+        {
+          "type": "orb",
+          "beat": 43,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 46,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 44.5,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 46,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 48,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 50.25,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 50.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 52.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 53,
+          "artId": 6
+        },
+        {
+          "type": "portal",
+          "beat": 55,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 55,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 56.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 61.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 63,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "count": 30,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "spike",
+          "beat": 10.5
+        },
+        {
+          "type": "orb",
+          "beat": 11,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 10,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 13
+        },
+        {
+          "type": "spike",
+          "beat": 14.5
+        },
+        {
+          "type": "coin",
+          "beat": 17,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 18.75
+        },
+        {
+          "type": "spike",
+          "beat": 20.25
+        },
+        {
+          "type": "spike",
+          "beat": 24.75
+        },
+        {
+          "type": "orb",
+          "beat": 27,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 29.25
+        },
+        {
+          "type": "spike",
+          "beat": 30.75
+        },
+        {
+          "type": "spike",
+          "beat": 34.5
+        },
+        {
+          "type": "spike",
+          "beat": 36
+        },
+        {
+          "type": "orb",
+          "beat": 37.75,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 41
+        },
+        {
+          "type": "orb",
+          "beat": 43.25,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 45.25,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 45.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 47.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 49.5,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 46.75,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 49.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 51,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 55.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 57.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 59.25,
+          "artId": 7
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 2
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "count": 32,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "orb",
+          "beat": 6,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 9
+        },
+        {
+          "type": "spike",
+          "beat": 10.5
+        },
+        {
+          "type": "spike",
+          "beat": 14
+        },
+        {
+          "type": "portal",
+          "beat": 18.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 18.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 20.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 24.75,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 24,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 24.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 26.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 30,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 31.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 34,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 34
+        },
+        {
+          "type": "spike",
+          "beat": 35.5
+        },
+        {
+          "type": "orb",
+          "beat": 36.25,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 38.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 38.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 40.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 44.5,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 44.5
+        },
+        {
+          "type": "spike",
+          "beat": 46
+        },
+        {
+          "type": "orb",
+          "beat": 47.75,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 51
+        },
+        {
+          "type": "portal",
+          "beat": 57.5,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 55.5,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 57.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 59.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 60.75,
+          "artId": 5
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "count": 32,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "orb",
+          "beat": 5.5,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 8.25
+        },
+        {
+          "type": "block",
+          "beat": 10.25,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 14.25
+        },
+        {
+          "type": "spike",
+          "beat": 15.75
+        },
+        {
+          "type": "block",
+          "beat": 17.75,
+          "height": 4
+        },
+        {
+          "type": "spike",
+          "beat": 19.75
+        },
+        {
+          "type": "spike",
+          "beat": 21.25
+        },
+        {
+          "type": "block",
+          "beat": 23.25,
+          "height": 4
+        },
+        {
+          "type": "orb",
+          "beat": 22,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 24,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 24,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 26,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 27.25,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 30.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 32.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 35.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 37.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 42.25,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 42.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 43.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 46.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 48,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 50.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 52.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 55.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 57,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 61.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 63,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "count": 32,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 7.25
+        },
+        {
+          "type": "spike",
+          "beat": 8.75
+        },
+        {
+          "type": "spike",
+          "beat": 12.25
+        },
+        {
+          "type": "coin",
+          "beat": 12.5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 16.5
+        },
+        {
+          "type": "spike",
+          "beat": 18
+        },
+        {
+          "type": "orb",
+          "beat": 19.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 22.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 22.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 24.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 27.5,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 27.5
+        },
+        {
+          "type": "spike",
+          "beat": 29
+        },
+        {
+          "type": "block",
+          "beat": 31,
+          "height": 2
+        },
+        {
+          "type": "spike",
+          "beat": 34.25
+        },
+        {
+          "type": "portal",
+          "beat": 39.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 39.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 41.5,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 42.25,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 45,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 47,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 49,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 49,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 50.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 53,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 53
+        },
+        {
+          "type": "spike",
+          "beat": 54.5
+        },
+        {
+          "type": "block",
+          "beat": 56.5,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 59
+        },
+        {
+          "type": "block",
+          "beat": 61,
+          "height": 4
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 1
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "count": 31,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "orb",
+          "beat": 6.25,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 7.5,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 9.25
+        },
+        {
+          "type": "spike",
+          "beat": 10.75
+        },
+        {
+          "type": "block",
+          "beat": 12.75,
+          "height": 2
+        },
+        {
+          "type": "orb",
+          "beat": 12,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 14.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 14.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 16.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 18,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 21.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 23.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 24.75,
+          "artId": 5
+        },
+        {
+          "type": "portal",
+          "beat": 28.25,
+          "mode": "ball"
+        },
+        {
+          "type": "coin",
+          "beat": 22,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 28.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 29.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 33.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 35,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 40.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 41.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 46.75,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 42.75,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 46.75
+        },
+        {
+          "type": "block",
+          "beat": 48.75,
+          "height": 3
+        },
+        {
+          "type": "spike",
+          "beat": 52.25
+        },
+        {
+          "type": "portal",
+          "beat": 59.25,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 59.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 61.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 5
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "count": 28,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 8.25
+        },
+        {
+          "type": "spike",
+          "beat": 9.75
+        },
+        {
+          "type": "coin",
+          "beat": 10.5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 15
+        },
+        {
+          "type": "orb",
+          "beat": 17.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 17.5,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 20
+        },
+        {
+          "type": "block",
+          "beat": 22,
+          "height": 4
+        },
+        {
+          "type": "spike",
+          "beat": 25.75
+        },
+        {
+          "type": "spike",
+          "beat": 31.5
+        },
+        {
+          "type": "spike",
+          "beat": 36.75
+        },
+        {
+          "type": "spike",
+          "beat": 38.25
+        },
+        {
+          "type": "portal",
+          "beat": 43.25,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 43.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 45.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 45.25,
+          "artId": 2
+        },
+        {
+          "type": "coin",
+          "beat": 43.5,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 47.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 49.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 49.75,
+          "artId": 8
+        },
+        {
+          "type": "portal",
+          "beat": 52,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 52
+        },
+        {
+          "type": "spike",
+          "beat": 56
+        },
+        {
+          "type": "portal",
+          "beat": 61,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 61,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 63,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 3
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "count": 35,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "block",
+          "beat": 5,
+          "height": 2
+        },
+        {
+          "type": "spike",
+          "beat": 8.75
+        },
+        {
+          "type": "spike",
+          "beat": 10.25
+        },
+        {
+          "type": "orb",
+          "beat": 11.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 14.25,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 11.5,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 14.25,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 16.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 19.75,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 19.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 21.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 25.25,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 23.25,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 25.25
+        },
+        {
+          "type": "orb",
+          "beat": 27.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 29.75,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 29.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 31.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "coin",
+          "beat": 32,
+          "artId": 4
+        },
+        {
+          "type": "portal",
+          "beat": 34.5,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 34.5,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 36,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 40.5,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 37.5,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 40.5
+        },
+        {
+          "type": "spike",
+          "beat": 46.75
+        },
+        {
+          "type": "spike",
+          "beat": 52
+        },
+        {
+          "type": "spike",
+          "beat": 53.5
+        },
+        {
+          "type": "block",
+          "beat": 55.5,
+          "height": 3
+        },
+        {
+          "type": "portal",
+          "beat": 58,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 54.25,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 58,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 60,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 2
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "count": 34,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "orb",
+          "beat": 5.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 7.25
+        },
+        {
+          "type": "spike",
+          "beat": 8.75
+        },
+        {
+          "type": "orb",
+          "beat": 10,
+          "color": "red",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 12.75
+        },
+        {
+          "type": "spike",
+          "beat": 14.25
+        },
+        {
+          "type": "coin",
+          "beat": 14.75,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 17
+        },
+        {
+          "type": "orb",
+          "beat": 20.5,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 22,
+          "artId": 3
+        },
+        {
+          "type": "spike",
+          "beat": 24
+        },
+        {
+          "type": "spike",
+          "beat": 25.5
+        },
+        {
+          "type": "spike",
+          "beat": 29.5
+        },
+        {
+          "type": "spike",
+          "beat": 31
+        },
+        {
+          "type": "block",
+          "beat": 33,
+          "height": 2
+        },
+        {
+          "type": "spike",
+          "beat": 36
+        },
+        {
+          "type": "spike",
+          "beat": 37.5
+        },
+        {
+          "type": "portal",
+          "beat": 42.5,
+          "mode": "ship"
+        },
+        {
+          "type": "spike",
+          "beat": 42.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 44.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 45.5,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 48.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 50.75,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 51.25,
+          "artId": 5
+        },
+        {
+          "type": "coin",
+          "beat": 49.75,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 53.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 55.75,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 59.25,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 57.5,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 59.25
+        },
+        {
+          "type": "block",
+          "beat": 61.25,
+          "height": 2
+        },
+        {
+          "type": "coin",
+          "beat": 62.75,
+          "artId": 4
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 1
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "count": 25,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "orb",
+          "beat": 5.5,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 4.25,
+          "artId": 4
+        },
+        {
+          "type": "spike",
+          "beat": 8
+        },
+        {
+          "type": "spike",
+          "beat": 9.5
+        },
+        {
+          "type": "orb",
+          "beat": 11.25,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "spike",
+          "beat": 14.75
+        },
+        {
+          "type": "spike",
+          "beat": 20.75
+        },
+        {
+          "type": "coin",
+          "beat": 21.75,
+          "artId": 7
+        },
+        {
+          "type": "spike",
+          "beat": 27
+        },
+        {
+          "type": "spike",
+          "beat": 28.5
+        },
+        {
+          "type": "block",
+          "beat": 30.5,
+          "height": 2
+        },
+        {
+          "type": "spike",
+          "beat": 33.75
+        },
+        {
+          "type": "spike",
+          "beat": 39.25
+        },
+        {
+          "type": "spike",
+          "beat": 40.75
+        },
+        {
+          "type": "spike",
+          "beat": 44.25
+        },
+        {
+          "type": "spike",
+          "beat": 50.25
+        },
+        {
+          "type": "spike",
+          "beat": 51.75
+        },
+        {
+          "type": "block",
+          "beat": 53.75,
+          "height": 4
+        },
+        {
+          "type": "spike",
+          "beat": 56.5
+        },
+        {
+          "type": "spike",
+          "beat": 61.75
+        },
+        {
+          "type": "spike",
+          "beat": 63.25
+        },
+        {
+          "type": "portal",
+          "beat": 68.5,
+          "mode": "ship"
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 2
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "count": 35,
+      "bpm": 128,
+      "locations": [
+        {
+          "name": "ПУСТЫНЯ",
+          "skyTop": "#3a2a1a",
+          "skyBottom": "#6b4f2a",
+          "groundColor": "#8a6a3a",
+          "accent": "#e8c9a0"
+        },
+        {
+          "name": "ЛЕС",
+          "skyTop": "#0f1a12",
+          "skyBottom": "#1e3320",
+          "groundColor": "#2d4024",
+          "accent": "#7fa650"
+        },
+        {
+          "name": "ЗАВОД",
+          "skyTop": "#0d1b2a",
+          "skyBottom": "#16304a",
+          "groundColor": "#263d33",
+          "accent": "#5fa8d3"
+        },
+        {
+          "name": "ШКОЛА",
+          "skyTop": "#1a1526",
+          "skyBottom": "#2c2340",
+          "groundColor": "#3a3046",
+          "accent": "#b58cff"
+        }
+      ],
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 3
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        },
+        {
+          "type": "spike",
+          "beat": 8.75
+        },
+        {
+          "type": "orb",
+          "beat": 11,
+          "color": "yellow",
+          "y": 160
+        },
+        {
+          "type": "portal",
+          "beat": 13,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 11,
+          "artId": 2
+        },
+        {
+          "type": "spike",
+          "beat": 13,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 15,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 19.25,
+          "y": 300,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 21.25,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "portal",
+          "beat": 25.75,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 25.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 27.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 31.75,
+          "mode": "cube"
+        },
+        {
+          "type": "spike",
+          "beat": 31.75
+        },
+        {
+          "type": "spike",
+          "beat": 33.25
+        },
+        {
+          "type": "orb",
+          "beat": 34.25,
+          "color": "blue",
+          "y": 160
+        },
+        {
+          "type": "coin",
+          "beat": 34,
+          "artId": 5
+        },
+        {
+          "type": "spike",
+          "beat": 37
+        },
+        {
+          "type": "spike",
+          "beat": 38.5
+        },
+        {
+          "type": "spike",
+          "beat": 43.25
+        },
+        {
+          "type": "spike",
+          "beat": 44.75
+        },
+        {
+          "type": "portal",
+          "beat": 49.5,
+          "mode": "ship"
+        },
+        {
+          "type": "coin",
+          "beat": 47.75,
+          "artId": 1
+        },
+        {
+          "type": "spike",
+          "beat": 49.5,
+          "y": 0,
+          "flip": false
+        },
+        {
+          "type": "spike",
+          "beat": 51.5,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "coin",
+          "beat": 51.75,
+          "artId": 3
+        },
+        {
+          "type": "portal",
+          "beat": 53.75,
+          "mode": "ball"
+        },
+        {
+          "type": "spike",
+          "beat": 53.75,
+          "y": 0,
+          "flip": true
+        },
+        {
+          "type": "spike",
+          "beat": 55.25,
+          "y": 300,
+          "flip": false
+        },
+        {
+          "type": "portal",
+          "beat": 58.25,
+          "mode": "cube"
+        },
+        {
+          "type": "coin",
+          "beat": 54.75,
+          "artId": 6
+        },
+        {
+          "type": "spike",
+          "beat": 58.25
+        },
+        {
+          "type": "spike",
+          "beat": 59.75
+        },
+        {
+          "type": "relic",
+          "beat": 62.5,
+          "id": 1
+        }
+      ]
+    }
+  ]
+}
