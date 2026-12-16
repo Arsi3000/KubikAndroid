@@ -1,0 +1,7248 @@
+[
+  {
+    "name": "pad/yellow/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/yellow/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1716.0000000000002,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1716.0000000000002,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 1716.0000000000002,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 1716.0000000000002,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 1716.0000000000002,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 1716.0000000000002,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/red/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 663,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": true,
+      "h": 26.4,
+      "w": 26.4,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 663,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": true,
+        "h": 26.4,
+        "w": 26.4,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 663,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": true,
+      "h": 26.4,
+      "w": 26.4,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 663,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": true,
+        "h": 26.4,
+        "w": 26.4,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 663,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": true,
+      "h": 26.4,
+      "w": 26.4,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 663,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": true,
+        "h": 26.4,
+        "w": 26.4,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "blue",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/dash/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1560,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1560,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1.15
+    }
+  },
+  {
+    "name": "pad/dash/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 1560,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 1560,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1.15
+    }
+  },
+  {
+    "name": "pad/dash/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 1560,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 1560,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1.15
+    }
+  },
+  {
+    "name": "pad/dash/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/dash/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/dash/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/dash/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": -624,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": -624,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": -624,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": -624,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": -624,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": -624,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "black",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 756,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 756,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 756,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 756,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 756,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": -1,
+      "gravityTarget": -1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 756,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "spider",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/center",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/top-edge",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 7.800000000000001,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/corner",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -43,
+      "y": 7.800000000000001,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -43,
+        "y": 7.800000000000001,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/above",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 8.8,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 8.8,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/right",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 44,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 44,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/used",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/unknown/not-implemented",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": false,
+          "color": "unknown",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/blue/gravity-up",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 200,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 200,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 200,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "blue",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/black/gravity-up",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 200,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 200,
+      "vy": 624,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 200,
+        "vy": 624,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "black",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/spider/gravity-up",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 200,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": -1,
+        "gravityTarget": -1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "spider",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/purple/mini-before",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": true,
+        "h": 26.4,
+        "w": 26.4,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 663,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": true,
+      "h": 26.4,
+      "w": 26.4,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 663,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": true,
+        "h": 26.4,
+        "w": 26.4,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "purple",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/dash/speed-1.5",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1.5
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1560,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1560,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1.7249999999999999
+    }
+  },
+  {
+    "name": "pad/dash/speed-1.8",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1.8
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1560,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1560,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "dash",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1.849
+    }
+  },
+  {
+    "name": "pad/multiple/two-in-one-frame",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        },
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 2
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        },
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 200,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 2
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/multiple/used-then-live",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        },
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 2
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1716.0000000000002,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1716.0000000000002,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        },
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "red",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 2
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "pad/repeat/second-touch",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/teleport/center",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/teleport/reverse",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": 382.4,
+        "y": 300,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 382.4,
+      "y": 117.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 382.4,
+        "y": 117.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/no-toId",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 0,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 0,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/no-id",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 0,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 0,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/no-exit",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 99,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 99,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/cooldown/active",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.5,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.5,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/cooldown/expired-exact",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.5,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1.5,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.8,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.8,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/not-implemented",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": false,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": false,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/dead",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": false
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": false
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/no-ctx",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/corner",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": 0.4014285349872786,
+        "y": 118.00142853498727,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0.4014285349872786,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0.4014285349872786,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/out-of-radius",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": 22,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 22,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 22,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/first-wins",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 3,
+          "toId": 4,
+          "x": 5,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 3,
+          "toId": 4,
+          "x": 5,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/keep-vy",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": -321.5,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": -321.5,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": -321.5,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/teleport-down",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 400,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 400,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 50,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 67.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 67.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 400,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 50,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/self-toId",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 1,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 100,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": true,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 1,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "ring/duplicate-id-exit",
+    "func": "checkRings",
+    "input": {
+      "player": {
+        "x": -17.6,
+        "y": 100,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 3,
+          "x": 600,
+          "y": 500,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": -17.6,
+      "y": 317.6,
+      "vy": 0,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": -17.6,
+        "y": 317.6,
+        "vy": 0,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 100,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 1.3,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 3,
+          "x": 600,
+          "y": 500,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "speedMul": 1
+    }
+  },
+  {
+    "name": "combo/pad-then-ring",
+    "func": "checkPads",
+    "input": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 0,
+        "grounded": true,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": false,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 0,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "time": 1,
+      "cameraX": 0,
+      "cameraY": 0,
+      "speedMul": 1
+    },
+    "expected": {
+      "x": 0,
+      "y": 0,
+      "vy": 1170,
+      "mode": "cube",
+      "grounded": false,
+      "gravityDir": 1,
+      "gravityTarget": 1,
+      "mini": false,
+      "h": 44,
+      "w": 44,
+      "speedMul": 1
+    },
+    "after": {
+      "player": {
+        "x": 0,
+        "y": 0,
+        "vy": 1170,
+        "grounded": false,
+        "mode": "cube",
+        "gravityDir": 1,
+        "gravityTarget": 1,
+        "mini": false,
+        "h": 44,
+        "w": 44,
+        "speedMul": 1,
+        "alive": true
+      },
+      "objects": [
+        {
+          "type": "pad",
+          "implemented": true,
+          "color": "yellow",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 8.8,
+          "_used": true,
+          "uid": 1
+        },
+        {
+          "type": "ring",
+          "id": 1,
+          "toId": 2,
+          "x": 0,
+          "y": 0,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 2
+        },
+        {
+          "type": "ring",
+          "id": 2,
+          "toId": 1,
+          "x": 400,
+          "y": 300,
+          "w": 79.2,
+          "h": 79.2,
+          "radius": 39.6,
+          "_cooldownUntil": 0,
+          "implemented": true,
+          "uid": 3
+        }
+      ],
+      "speedMul": 1
+    }
+  }
+]
