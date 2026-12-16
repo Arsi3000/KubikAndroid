@@ -50,6 +50,9 @@ class KubikGame(
     private val autoJump: Boolean = false,
 ) : ApplicationAdapter() {
 
+    /** Сколько бит в уровне. Вынесено в настройку, чтобы проверять переполнение буфера. */
+    private val levelBeats: Int = System.getProperty("kubik.beats")?.toIntOrNull() ?: 64
+
     private lateinit var batch: SpriteBatch
     private lateinit var font: BitmapFont
 
@@ -70,6 +73,8 @@ class KubikGame(
     private var deaths = 0
     private var coins = 0
     private val collected = HashSet<Long>()
+    /** Снятые объекты (враг под прыжком) — их больше не проверяем */
+    private val removed = HashSet<Long>()
     private var bestX = 0.0
     private var passed = false
 
@@ -88,7 +93,7 @@ class KubikGame(
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
 
-        level = generateLevelData(levelSeed, beats = 64)
+        level = generateLevelData(levelSeed, beats = levelBeats)
         world = level.objects.mapIndexed { i, o ->
             normalizeObject(
                 raw = toRaw(o),
@@ -132,8 +137,12 @@ class KubikGame(
             addAll(LevelScene.bricks(world))
         }
         instances.clear()
-        instances.addAll(staticBricks)
+        val added = instances.addAll(staticBricks)
         staticCount = instances.count
+        if (added != staticBricks.size) {
+            // уровень не влез: лучше знать об этом в логе, чем увидеть пропавшие блоки
+            Gdx.app.error("Kubik", "уровень не влез в буфер: ${staticBricks.size} блоков, добавлено $added из $MAX_INSTANCES")
+        }
     }
 
     override fun pause() {
@@ -167,12 +176,17 @@ class KubikGame(
         // Экранная координата = (мир - камера) + размер/2. Чтобы игрок стоял на 30% ширины
         // слева, камера должна быть НЕ левее игрока, а правее: cam = x + w/2 - 0.3w.
         camera.x = (player.x + w * 0.20).toFloat()
-        camera.y = h * 0.34f
+        // земля стоит на 34% высоты; подъём игрока подтягивает камеру вверх,
+        // иначе высокий прыжок уезжает за верхний край экрана
+        camera.y = (h * 0.34f + player.y * 0.75).toFloat()
 
-        instances.truncate(staticCount)
-        instances.add(DemoScene.player(player.x.toFloat(), player.y.toFloat()))
+        // игрок обязан попасть в кадр даже на переполненном уровне
+        staticCount = instances.putEssential(
+            DemoScene.player(player.x.toFloat(), player.y.toFloat()),
+            staticCount,
+        )
 
-        renderer.draw(instances, camera, w, h)
+        renderer.draw(instances, camera, w, h, staticCount)
 
         frames++
         fpsTimer += Gdx.graphics.deltaTime
@@ -199,7 +213,10 @@ class KubikGame(
                     "экран ${Gdx.graphics.width}x${Gdx.graphics.height} " +
                     "буфер ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} " +
                     "камера ${camera.x.toInt()},${camera.y.toInt()} " +
-                    "игрок на экране ${(player.x - camera.x).toInt()},${(player.y - camera.y).toInt()}"
+                    "игрок на экране ${(player.x - camera.x + w / 2).toInt()},${(player.y - camera.y + h / 2).toInt()} " +
+                    "staticCount=$staticCount count=${instances.count} " +
+                    "хвост=[${instances.data[(instances.count - 1) * 10]}, ${instances.data[(instances.count - 1) * 10 + 1]}, " +
+                    "w=${instances.data[(instances.count - 1) * 10 + 3]}, r=${instances.data[(instances.count - 1) * 10 + 6]}]"
             )
             Gdx.app.exit()
         }
@@ -217,10 +234,16 @@ class KubikGame(
         }
         holding = touched
 
-        val prevY = player.y
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
-        when (val c = Collision.check(player, world, prevY, dt, beat = player.beat)) {
+        // Склон под игроком — как в оригинале: сразу после шага физики, до столкновений
+        player = Collision.slopeSupport(player, world, dt)
+
+        // В оригинале prevBottom = py - vy*dt считается уже ПОСЛЕ шага, по новым py и vy.
+        // Считать «до шага» почти то же самое, но на больших скоростях даёт другой результат.
+        val prevY = player.y - player.vy * dt
+
+        when (val c = Collision.check(player, world, prevY, dt, beat = player.beat, ignored = removed)) {
             is Contact.Death -> {
                 deaths++
                 respawn()
@@ -233,12 +256,13 @@ class KubikGame(
                 player = player.copy(y = c.newY, vy = 0.0)
             }
             is Contact.Stomp -> {
+                removed += c.obj.uid          // враг снят: больше не мешает и не убивает
                 player = player.copy(vy = JUMP_IMPULSE_STOMP)
             }
             Contact.None -> Unit
         }
 
-        for (p in Collision.pickups(player, world, collected)) {
+        for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
             coins++
         }
