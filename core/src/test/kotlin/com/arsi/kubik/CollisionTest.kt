@@ -49,18 +49,15 @@ class CollisionTest {
     }
 
     @Test
-    fun `спайк-цепочка качается и коллизия следует за ней`() {
+    fun `хитбокс качающегося шипа не качается пока шип не качается`() {
+        // Отклонение от оригинала сознательное. В оригинале спайк-цепочка качается,
+        // и коллизия следует за картинкой. У нас картинка статична, поэтому качание
+        // хитбокса означало бы смерть от пустого места. Пока анимации нет — нет и сдвига.
         val chain = obj("spike_chain", beat = 0.0) { copy(swingAmp = 24.0, swingSpeed = 2.0) }
-        // формула оригинала: sin(beat * speed * 2π); при speed = 2 максимум на beat = 0.125
-        assertEquals(24.0, Collision.swingX(chain, 0.125) - chain.x, 1e-9)
-        // при beat = 0 и 0.25 сдвига нет — синус равен нулю
-        assertEquals(chain.x, Collision.swingX(chain, 0.0), 1e-9)
-        assertEquals(chain.x, Collision.swingX(chain, 0.25), 1e-9)
-        // при beat = 0.375 синус = -1 → сдвиг влево
-        assertEquals(-24.0, Collision.swingX(chain, 0.375) - chain.x, 1e-9)
-        // у обычного шипа сдвига нет никогда
-        val spike = obj("spike", beat = 0.0)
-        assertEquals(spike.x, Collision.swingX(spike, 0.125), 1e-9)
+        for (beat in listOf(0.0, 0.125, 0.375, 0.75)) {
+            assertEquals(chain.x, Collision.swingX(chain, beat), 1e-9,
+                "хитбокс обязан совпадать с нарисованным положением при beat=$beat")
+        }
     }
 
     // ---------- блоки и платформы ----------
@@ -175,6 +172,15 @@ class CollisionTest {
     }
 
     @Test
+    fun `снятый враг больше не задевает`() {
+        val enemy = obj("enemy", beat = 0.0) { copy(y = 0.0, height = 1.0) }
+        val p = player(x = 0.0, y = 0.0, vy = 100.0)
+        assertTrue(check(p, enemy) is Contact.Death, "пока враг жив — убивает")
+        assertTrue(Collision.check(p, listOf(enemy), 0.0, 1.0 / 60.0, ignored = setOf(enemy.uid)) is Contact.None,
+            "снятый враг не участвует в столкновениях")
+    }
+
+    @Test
     fun `враг сбивается прыжком сверху`() {
         val enemy = obj("enemy", beat = 0.0) { copy(y = 0.0, height = 1.0) }
         // правило оригинала: падение (vy < 0) и верх игрока ниже середины врага
@@ -205,5 +211,37 @@ class CollisionTest {
         for (t in listOf("coin", "relic", "orb", "pad", "portal", "deco_block", "trigger")) {
             assertTrue(!KubikGame.isDeadlyType(t), "$t не смертельный")
         }
+    }
+
+    // ---------- склоны ----------
+
+    @Test
+    fun `склон подставляет опору и гасит падение`() {
+        // Склон вверх: x = 0, ширина 44, основание y = 0, высота 44 → от 0 до 44.
+        val slope = obj("slope", beat = 0.0) { copy(dir = "up") }
+        // середина склона: t = 0.5 → поверхность на высоте h/2 = 22
+        val p = player(x = 22.0, y = 20.0, vy = -600.0)
+        val supported = Collision.slopeSupport(p, listOf(slope), dt = 1.0 / 60.0)
+        assertEquals(22.0, supported.y, 1e-9)
+        assertEquals(0.0, supported.vy, 1e-9, "падение гасится, а не продолжается")
+        assertTrue(supported.grounded)
+    }
+
+    @Test
+    fun `без склона игрок не меняется`() {
+        val spike = obj("spike", beat = 0.0)
+        val p = player(x = 0.0, y = 20.0, vy = -600.0)
+        assertEquals(p, Collision.slopeSupport(p, listOf(spike), 1.0 / 60.0))
+    }
+
+    @Test
+    fun `быстрый полёт не проскакивает склон насквозь`() {
+        // sweep: за кадр игрок перелетает поверхность склона сверху вниз
+        val slope = obj("slope", beat = 0.0) { copy(dir = "down") }
+        // t = 0.5, dir = down → поверхность на (1-t)*h = 22; за кадр игрок пролетает её целиком
+        val p = player(x = 22.0, y = -10.0, vy = -3000.0)
+        val supported = Collision.slopeSupport(p, listOf(slope), dt = 1.0 / 60.0)
+        assertEquals(22.0, supported.y, 1e-9, "игрок поймал поверхность, а не провалился")
+        assertTrue(supported.grounded)
     }
 }
