@@ -1,0 +1,12 @@
+# Dependabot: обновления зависимостей Gradle и экшенов в workflow.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: "gradle" }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+    commit-message: { prefix: "ci" }
