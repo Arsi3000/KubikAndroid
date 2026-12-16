@@ -1,17 +1,51 @@
-# Проверка, что Actions в репозитории включены и раннер работает.
-# Заменяется на сборку APK на этапе 0.
 name: ci
+
 on:
   push: { branches: [main] }
+  pull_request:
   workflow_dispatch:
 
 jobs:
-  env:
+  apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Окружение
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Тесты ядра (JVM, без телефона)
+        run: gradle :core:test --no-daemon --console=plain
+
+      - name: Сборка debug APK
+        run: gradle :android:assembleDebug --no-daemon --console=plain
+
+      - name: Проверка APK
         run: |
-          echo "Actions работают"
-          java -version
-          uname -a
+          APK=android/build/outputs/apk/debug/android-debug.apk
+          ls -la "$APK"
+          echo "размер: $(stat -c%s "$APK") Б"
+          # Нативные библиотеки обязаны быть внутри, иначе приложение падает на старте
+          for abi in arm64-v8a armeabi-v7a; do
+            unzip -l "$APK" | grep -q "lib/$abi/libgdx.so" \
+              || { echo "ОШИБКА: в APK нет lib/$abi/libgdx.so"; exit 1; }
+            echo "ok: lib/$abi/libgdx.so"
+          done
+
+      - name: APK в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubik-debug-apk
+          path: android/build/outputs/apk/debug/android-debug.apk
+          retention-days: 30
