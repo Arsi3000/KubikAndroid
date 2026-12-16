@@ -2,7 +2,6 @@ package com.arsi.kubik.physics
 
 import com.arsi.kubik.level.WorldObject
 import kotlin.math.min
-import kotlin.math.sin
 
 /**
  * Столкновения игрока с объектами уровня — порт `checkCollisions` из оригинала
@@ -69,17 +68,50 @@ object Collision {
     }
 
     /**
-     * Сдвиг качающегося объекта по X (спайк-цепочка качается, и коллизия следует
-     * за картинкой — так в оригинале: БАГ 4).
+     * Склон под игроком (порт `applySlopes`, 06-physics.js:68–86).
      *
-     * @param beat текущая доля бита (в оригинале music.getBeatFloat())
+     * В оригинале вызывается внутри physicsStep сразу после интегрирования и ДО проверки
+     * столкновений. Возвращает состояние, в котором игрок стоит на поверхности склона.
+     *
+     * Sweep по движению (`prevY = py - vy*dt`) нужен, чтобы быстрый полёт не проскакивал
+     * склон насквозь: за один кадр игрок успевает перескочить поверхность целиком.
+     *
+     * @param beat доля бита — здесь не нужна, оставлена для единообразия с check()
      */
-    fun swingX(obj: WorldObject, beat: Double): Double {
-        if (obj.type != "spike_chain") return obj.x
-        val speed = obj.swingSpeed ?: 2.0
-        val amp = obj.swingAmp ?: 24.0
-        return obj.x + sin(beat * speed * Math.PI * 2.0) * amp
+    fun slopeSupport(state: PlayerState, world: List<WorldObject>, dt: Double): PlayerState {
+        var p = state
+        val half = p.h                       // хитбокс полный, ширина равна высоте
+        for (obj in world) {
+            if (obj.type != "slope" || !obj.implemented) continue
+            if (p.x + half < obj.x || p.x > obj.x + obj.w) continue
+            val t = ((p.x - obj.x) / obj.w).coerceIn(0.0, 1.0)
+            val slopeHeight = obj.y + if (obj.dir == "up") t * obj.h else (1 - t) * obj.h
+            val prevY = p.y - p.vy * dt
+            val crossed = prevY >= slopeHeight && p.y <= slopeHeight
+            if (crossed || (p.y < slopeHeight && p.y > slopeHeight - obj.h - 4)) {
+                p = p.copy(
+                    y = slopeHeight,
+                    vy = if (p.vy < 0) 0.0 else p.vy,
+                    grounded = true,
+                )
+                // dustAt(...) — частиц у нас пока нет; когда появятся, звать здесь
+            }
+        }
+        return p
     }
+
+    /**
+     * Сдвиг качающегося объекта по X.
+     *
+     * В оригинале спайк-цепочка качается, и коллизия следует за картинкой. У нас картинка
+     * статична (вся сцена — неподвижный буфер), поэтому качание хитбокса давало бы смерть
+     * от пустого места. Пока шип не рисуется качающимся, хитбокс тоже не качается:
+     * игра должна быть честной, даже если это расходится с оригиналом на ±24 px.
+     *
+     * Вернуть формулу, когда появится анимация:
+     *   obj.x + sin(beat * (obj.swingSpeed ?: 2.0) * 2π) * (obj.swingAmp ?: 24.0)
+     */
+    fun swingX(obj: WorldObject, beat: Double): Double = obj.x
 
     /**
      * Один проход по объектам, как в оригинале: первое совпадение решает судьбу кадра.
@@ -93,6 +125,7 @@ object Collision {
         prevY: Double,
         dt: Double,
         beat: Double = 0.0,
+        ignored: Set<Long> = emptySet(),
     ): Contact {
         val px = state.x
         val py = state.y
@@ -108,6 +141,7 @@ object Collision {
 
         for (obj in ordered) {
             if (!obj.implemented) continue
+            if (obj.uid in ignored) continue      // уже снят (например, враг под прыжком)
             if (obj.type == "orb" || obj.type == "pad") continue      // активируются отдельно
             if (obj.type == "coin" || obj.type == "relic" || obj.type == "secret") continue
             if (obj.type == "trigger" || obj.type == "gravity" || obj.type == "portal") continue
@@ -170,7 +204,7 @@ object Collision {
                     else Contact.Death("block", obj)
                 }
 
-                "slope" -> Unit   // склоны обрабатываются отдельно (applySlopes)
+                "slope" -> Unit   // склон не убивает и не блокирует: он подставляет опору, см. slopeSupport
                 else -> Unit
             }
         }
@@ -181,7 +215,12 @@ object Collision {
      * Сбор монет и реликвий: в оригинале это отдельная ветка, но геометрия та же —
      * полное пересечение прямоугольников.
      */
-    fun pickups(state: PlayerState, world: List<WorldObject>, already: Set<Long>): List<WorldObject> {
+    fun pickups(
+        state: PlayerState,
+        world: List<WorldObject>,
+        already: Set<Long>,
+        ignored: Set<Long> = emptySet(),
+    ): List<WorldObject> {
         val px = state.x
         val py = state.y
         val pw = state.h
@@ -189,7 +228,7 @@ object Collision {
         val out = ArrayList<WorldObject>()
         for (obj in world) {
             if (obj.type != "coin" && obj.type != "relic" && obj.type != "secret") continue
-            if (already.contains(obj.uid)) continue
+            if (already.contains(obj.uid) || obj.uid in ignored) continue
             if ((px + pw) > obj.x && px < obj.x + obj.w && py < obj.y + obj.h && (py + ph) > obj.y) {
                 out += obj
             }
