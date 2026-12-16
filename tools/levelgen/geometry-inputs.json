@@ -1,0 +1,537 @@
+{
+ "meta": {
+  "description": "normalizeObject (03-fx/03-fx.js) — эталон снят node:vm из исходника",
+  "config": {
+   "BPM": 128,
+   "pixelsPerBeat": 200,
+   "groundHeight": 100,
+   "worldBlocksHigh": 14,
+   "blockUnit": 44
+  },
+  "blockLetters": "const BLOCK_LETTERS = { D: 1, J: 2, S: 3, H: 4, F: 5 };",
+  "worldPxDecl": "const worldPx = () => CONFIG.worldBlocksHigh * CONFIG.blockUnit;",
+  "viewportHeight": 900,
+  "unit": 44,
+  "pixelsPerBeat": 200,
+  "worldHeight": 616,
+  "groundHeight": 100,
+  "caseCount": 90,
+  "fields": [
+   "_cooldownUntil",
+   "_fired",
+   "_maxX",
+   "_minX",
+   "_used",
+   "action",
+   "alive",
+   "artId",
+   "bars",
+   "beat",
+   "color",
+   "deadly",
+   "deco",
+   "dir",
+   "dx",
+   "dy",
+   "ease",
+   "flip",
+   "fromBeat",
+   "groupId",
+   "h",
+   "hp",
+   "id",
+   "implemented",
+   "kind",
+   "layer",
+   "letter",
+   "mode",
+   "oneway",
+   "opacity",
+   "radius",
+   "rot",
+   "rotSpeed",
+   "rotation",
+   "rows",
+   "solid",
+   "speed",
+   "swingAmp",
+   "swingSpeed",
+   "target",
+   "toBeat",
+   "toId",
+   "type",
+   "value",
+   "w",
+   "x",
+   "y",
+   "yBottom",
+   "yTop",
+   "z"
+  ]
+ },
+ "inputs": [
+  {
+   "beat": 1,
+   "type": "spike"
+  },
+  {
+   "beat": 2,
+   "flip": true,
+   "type": "spike"
+  },
+  {
+   "beat": 3,
+   "flip": false,
+   "type": "spike_chain"
+  },
+  {
+   "beat": 4,
+   "flip": true,
+   "type": "spike_chain"
+  },
+  {
+   "beat": 5,
+   "type": "saw",
+   "v": 2
+  },
+  {
+   "beat": 6,
+   "r": 2,
+   "rotSpeed": 5,
+   "type": "saw"
+  },
+  {
+   "beat": 7,
+   "r": 0.5,
+   "type": "saw"
+  },
+  {
+   "beat": 8,
+   "type": "saw"
+  },
+  {
+   "beat": 9,
+   "r": 0,
+   "type": "saw"
+  },
+  {
+   "beat": 10,
+   "type": "floor"
+  },
+  {
+   "beat": 11,
+   "fromBeat": 11,
+   "height": 3,
+   "toBeat": 15,
+   "type": "floor"
+  },
+  {
+   "beat": 12,
+   "fromBeat": 20,
+   "height": 2,
+   "toBeat": 20.1,
+   "type": "floor"
+  },
+  {
+   "beat": 13,
+   "height": 0,
+   "type": "floor"
+  },
+  {
+   "beat": 14,
+   "type": "ceiling"
+  },
+  {
+   "beat": 15,
+   "fromBeat": 15,
+   "height": 3,
+   "toBeat": 17.5,
+   "type": "ceiling"
+  },
+  {
+   "beat": 16,
+   "height": 1,
+   "type": "ceiling",
+   "v": 9,
+   "y": 123
+  },
+  {
+   "beat": 17,
+   "type": "platform"
+  },
+  {
+   "beat": 18,
+   "type": "platform",
+   "w": 3
+  },
+  {
+   "beat": 19,
+   "type": "platform_half"
+  },
+  {
+   "beat": 20,
+   "type": "platform_half",
+   "w": 2
+  },
+  {
+   "beat": 21,
+   "type": "platform_oneway"
+  },
+  {
+   "beat": 22,
+   "type": "platform_oneway",
+   "w": 0
+  },
+  {
+   "beat": 23,
+   "id": 3,
+   "toId": 7,
+   "type": "ring"
+  },
+  {
+   "beat": 24,
+   "type": "ring"
+  },
+  {
+   "beat": 25,
+   "id": 0,
+   "type": "ring"
+  },
+  {
+   "beat": 26,
+   "height": 3,
+   "type": "block"
+  },
+  {
+   "beat": 27,
+   "letter": "D",
+   "type": "block"
+  },
+  {
+   "beat": 28,
+   "letter": "J",
+   "type": "block"
+  },
+  {
+   "beat": 29,
+   "letter": "S",
+   "type": "block"
+  },
+  {
+   "beat": 30,
+   "letter": "H",
+   "type": "block"
+  },
+  {
+   "beat": 31,
+   "letter": "F",
+   "type": "block"
+  },
+  {
+   "beat": 32,
+   "height": 4,
+   "letter": "X",
+   "type": "block"
+  },
+  {
+   "beat": 33,
+   "mode": "ship",
+   "speed": 2,
+   "type": "portal"
+  },
+  {
+   "beat": 34,
+   "type": "portal"
+  },
+  {
+   "beat": 35,
+   "speed": 0,
+   "type": "portal"
+  },
+  {
+   "beat": 36,
+   "color": "red",
+   "type": "portal"
+  },
+  {
+   "beat": 37,
+   "height": 2,
+   "type": "slope"
+  },
+  {
+   "beat": 38,
+   "dir": "down",
+   "height": 3,
+   "type": "slope"
+  },
+  {
+   "beat": 39,
+   "dir": "side",
+   "type": "slope"
+  },
+  {
+   "beat": 40,
+   "type": "spike_small"
+  },
+  {
+   "beat": 41,
+   "color": "blue",
+   "type": "orb"
+  },
+  {
+   "beat": 42,
+   "type": "orb"
+  },
+  {
+   "beat": 43,
+   "type": "orb",
+   "y": 120
+  },
+  {
+   "beat": 44,
+   "type": "orb",
+   "v": 6,
+   "y": 120
+  },
+  {
+   "beat": 45,
+   "type": "orb",
+   "v": 0,
+   "y": 120
+  },
+  {
+   "beat": 46,
+   "color": "yellow",
+   "type": "pad"
+  },
+  {
+   "beat": 47,
+   "color": "red",
+   "type": "pad"
+  },
+  {
+   "beat": 48,
+   "color": "purple",
+   "type": "pad"
+  },
+  {
+   "beat": 49,
+   "color": "blue",
+   "type": "pad"
+  },
+  {
+   "beat": 50,
+   "color": "dash",
+   "type": "pad"
+  },
+  {
+   "beat": 51,
+   "color": "black",
+   "type": "pad"
+  },
+  {
+   "beat": 52,
+   "color": "spider",
+   "type": "pad"
+  },
+  {
+   "beat": 53,
+   "type": "pad"
+  },
+  {
+   "beat": 54,
+   "color": "green",
+   "h": 3,
+   "type": "deco_block",
+   "w": 2
+  },
+  {
+   "artId": 5,
+   "beat": 55,
+   "id": 9,
+   "type": "coin"
+  },
+  {
+   "beat": 56,
+   "type": "coin"
+  },
+  {
+   "beat": 57,
+   "id": 4,
+   "type": "relic"
+  },
+  {
+   "beat": 58,
+   "type": "relic"
+  },
+  {
+   "action": "open",
+   "beat": 59,
+   "dx": 1,
+   "dy": -2,
+   "target": 7,
+   "type": "trigger",
+   "value": "gate"
+  },
+  {
+   "beat": 60,
+   "type": "trigger"
+  },
+  {
+   "beat": 61,
+   "type": "gravity"
+  },
+  {
+   "beat": 62,
+   "dir": -1,
+   "ease": 0,
+   "toBeat": 70,
+   "type": "gravity",
+   "yBottom": 250,
+   "yTop": 50
+  },
+  {
+   "beat": 63,
+   "ease": -1,
+   "type": "gravity"
+  },
+  {
+   "beat": 64,
+   "type": "secret"
+  },
+  {
+   "beat": 65,
+   "opacity": 0.5,
+   "toBeat": 70,
+   "type": "blindZone"
+  },
+  {
+   "beat": 66,
+   "opacity": 2,
+   "type": "blindZone"
+  },
+  {
+   "beat": 67,
+   "r": 3,
+   "rotSpeed": 0.5,
+   "type": "gear"
+  },
+  {
+   "beat": 68,
+   "type": "gear"
+  },
+  {
+   "beat": 69,
+   "r": 1.5,
+   "swingAmp": 60,
+   "swingSpeed": 3,
+   "type": "chain_saw"
+  },
+  {
+   "beat": 70,
+   "type": "chain_saw"
+  },
+  {
+   "beat": 71,
+   "h": 3,
+   "type": "chain_block",
+   "w": 2
+  },
+  {
+   "beat": 72,
+   "hp": 5,
+   "type": "enemy"
+  },
+  {
+   "beat": 73,
+   "type": "enemy"
+  },
+  {
+   "beat": 74,
+   "fromBeat": 74,
+   "toBeat": 76.5,
+   "type": "spike_carpet"
+  },
+  {
+   "beat": 75,
+   "type": "spike_carpet"
+  },
+  {
+   "beat": 76,
+   "type": "arrow_block"
+  },
+  {
+   "beat": 77,
+   "dir": "down",
+   "type": "arrow_block"
+  },
+  {
+   "beat": 78,
+   "dir": "left",
+   "type": "arrow_block"
+  },
+  {
+   "beat": 79,
+   "dir": "side",
+   "type": "arrow_block"
+  },
+  {
+   "beat": 80,
+   "type": "prefab_stairs"
+  },
+  {
+   "beat": 81,
+   "type": "prefab_terrace"
+  },
+  {
+   "beat": 82,
+   "type": "prefab_well"
+  },
+  {
+   "beat": 83,
+   "type": "boss"
+  },
+  {
+   "bars": 4,
+   "beat": 84,
+   "hp": 30,
+   "type": "boss"
+  },
+  {
+   "beat": 85,
+   "type": "weather"
+  },
+  {
+   "beat": 86,
+   "kind": "snow",
+   "type": "weather"
+  },
+  {
+   "beat": 87,
+   "color": "pink",
+   "groupId": 3,
+   "hitPadX": 10,
+   "id": 11,
+   "layer": 2,
+   "rotation": 0.25,
+   "type": "mystery",
+   "z": 5
+  },
+  {
+   "beat": 88,
+   "type": "mystery2",
+   "z": 1.5
+  },
+  {
+   "beat": 89,
+   "layer": 0,
+   "type": "mystery3"
+  },
+  {
+   "beat": 90,
+   "groupId": 0,
+   "rotation": -0.75,
+   "type": "mystery4"
+  }
+ ]
+}
