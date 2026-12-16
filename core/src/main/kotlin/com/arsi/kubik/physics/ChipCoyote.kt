@@ -39,17 +39,23 @@ object ChipCoyote {
     /** RELICS из 02-dom-state.js. Порядок важен: chip — первый. */
     private val RELIC_KEYS = listOf("chip", "key", "core", "cell", "sign", "clover")
 
-    /** Аналог `newBuffs()` — все шесть зарядов, как в оригинале. */
+    /**
+     * Аналог `newBuffs()` — все шесть зарядов, как в оригинале.
+     *
+     * Double, а не Int: в JS заряд может быть дробным (`chip: 0.5` — так его
+     * выставляет сценарий эталона), и `hasBuff` проверяет `> 0`, а `useBuff`
+     * вычитает ровно 1. С Int дробный заряд округлился бы до нуля и блок не сломался.
+     */
     data class Buffs(
-        val chip: Int = 0,
-        val key: Int = 0,
-        val core: Int = 0,
-        val cell: Int = 0,
-        val sign: Int = 0,
-        val clover: Int = 0,
+        val chip: Double = 0.0,
+        val key: Double = 0.0,
+        val core: Double = 0.0,
+        val cell: Double = 0.0,
+        val sign: Double = 0.0,
+        val clover: Double = 0.0,
     ) {
         /** Порт `hasBuff(k)`; в JS проверка `(obj && obj[k]) > 0`. */
-        fun has(key: String): Boolean = when (key) {
+        fun has(name: String): Boolean = when (name) {
             "chip" -> chip > 0
             "key" -> key > 0
             "core" -> core > 0
@@ -60,20 +66,20 @@ object ChipCoyote {
         }
 
         /** Порт `useBuff(k)`: decrement ТОЛЬКО если заряд есть. */
-        fun use(key: String): Pair<Boolean, Buffs> = when {
-            !has(key) -> false to this
-            key == "chip" -> true to copy(chip = chip - 1)
-            key == "key" -> true to copy(key = this.key - 1)
-            key == "core" -> true to copy(core = core - 1)
-            key == "cell" -> true to copy(cell = cell - 1)
-            key == "sign" -> true to copy(sign = sign - 1)
-            key == "clover" -> true to copy(clover = clover - 1)
+        fun use(name: String): Pair<Boolean, Buffs> = when {
+            !has(name) -> false to this
+            name == "chip" -> true to copy(chip = chip - 1.0)
+            name == "key" -> true to copy(key = key - 1.0)
+            name == "core" -> true to copy(core = core - 1.0)
+            name == "cell" -> true to copy(cell = cell - 1.0)
+            name == "sign" -> true to copy(sign = sign - 1.0)
+            name == "clover" -> true to copy(clover = clover - 1.0)
             else -> false to this
         }
 
-        fun grant(key: String): Buffs = when (key) {
+        fun grant(name: String): Buffs = when (name) {
             "chip" -> copy(chip = chip + 1)
-            "key" -> copy(key = this.key + 1)
+            "key" -> copy(key = key + 1)
             "core" -> copy(core = core + 1)
             "cell" -> copy(cell = cell + 1)
             "sign" -> copy(sign = sign + 1)
@@ -282,7 +288,7 @@ object ChipCoyote {
                     is String -> v.toDoubleOrNull()
                     else -> null
                 }
-                val rIdx = if (id == null) combo - 1 else id - 1
+                val rIdx: Double = if (id == null) combo.toDouble() - 1 else id - 1
                 val buffKey = relicKey(rIdx)
                 if (obj.type == "relic") {
                     b = b.grant(buffKey)
@@ -376,7 +382,8 @@ object ChipCoyote {
 
     /** Порт `relicInfo(r)`: остаток по модулю 6 с поправкой отрицательных. */
     private fun relicKey(r: Double): String {
-        val n = ((r % RELIC_KEYS.size) + RELIC_KEYS.size) % RELIC_KEYS.size
+        val size = RELIC_KEYS.size.toDouble()
+        val n = (((r % size) + size) % size).toInt()
         return RELIC_KEYS[n]
     }
 }
