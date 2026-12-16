@@ -13,4 +13,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "KubikAndroid"
-include(":core", ":android")
+include(":core", ":android", ":desktop")
