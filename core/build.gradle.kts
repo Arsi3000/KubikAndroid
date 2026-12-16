@@ -20,6 +20,8 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    // Разбор эталонных траекторий из JSON (сняты с оригинальной JS-физики)
+    testImplementation("com.google.code.gson:gson:2.10.1")
 }
 
 tasks.test {
