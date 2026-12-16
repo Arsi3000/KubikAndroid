@@ -46,6 +46,9 @@ class InstancedBrickRenderer(private val maxInstances: Int) {
     var lastInstanceCount: Int = 0
         private set
 
+    /** Сколько статичных инстансов уже залито в видео память — чтобы не гнать их каждый кадр */
+    private var uploadedStatic = -1
+
     private var ready = false
     private var error: String? = null
 
@@ -127,14 +130,16 @@ class InstancedBrickRenderer(private val maxInstances: Int) {
      *
      * @param resW resH размер экрана в px (без перевода в мировые единицы — сцена в px)
      */
-    fun draw(buffer: InstanceBuffer, camera: Camera25D, resW: Float, resH: Float) {
+    /**
+     * @param staticCount сколько первых инстансов неподвижны. Они заливаются в видео память
+     *        один раз (при смене сцены), а дальше каждый кадр уходит только хвост —
+     *        на практике один блок игрока, 40 байт вместо сотен килобайт.
+     */
+    fun draw(buffer: InstanceBuffer, camera: Camera25D, resW: Float, resH: Float, staticCount: Int = buffer.count) {
         drawCalls = 0
         lastInstanceCount = 0
         if (!ready || buffer.count == 0) return
         val gl = Gdx.gl30
-
-        floatBuffer.clear()
-        floatBuffer.put(buffer.data, 0, buffer.count * InstanceBuffer.STRIDE).position(0)
 
         gl.glEnable(GL20.GL_DEPTH_TEST)
         gl.glDepthFunc(GL20.GL_LEQUAL)
@@ -148,10 +153,27 @@ class InstancedBrickRenderer(private val maxInstances: Int) {
 
         gl.glBindVertexArray(vao)
         gl.glBindBuffer(GL20.GL_ARRAY_BUFFER, instVbo)
-        gl.glBufferSubData(
-            GL20.GL_ARRAY_BUFFER, 0,
-            buffer.count * InstanceBuffer.STRIDE * 4, floatBuffer
-        )
+
+        val fixed = staticCount.coerceIn(0, buffer.count)
+        if (uploadedStatic != fixed) {
+            // сцена сменилась (или это первый кадр после reinit): заливаем статику целиком
+            if (fixed > 0) {
+                floatBuffer.clear()
+                floatBuffer.put(buffer.data, 0, fixed * InstanceBuffer.STRIDE).flip()
+                gl.glBufferSubData(GL20.GL_ARRAY_BUFFER, 0, fixed * InstanceBuffer.STRIDE * 4, floatBuffer)
+            }
+            uploadedStatic = fixed
+        }
+        // хвост (игрок и всё, что движется) — каждый кадр, это единицы блоков.
+        // flip() обязателен: put() двигает position, но не limit, а LWJGL отправляет
+        // ровно remaining() байт — без flip ушёл бы весь буфер и GL ответил бы INVALID_VALUE.
+        val dynamic = buffer.count - fixed
+        if (dynamic > 0) {
+            val off = fixed * InstanceBuffer.STRIDE
+            floatBuffer.clear()
+            floatBuffer.put(buffer.data, off, dynamic * InstanceBuffer.STRIDE).flip()
+            gl.glBufferSubData(GL20.GL_ARRAY_BUFFER, off * 4, dynamic * InstanceBuffer.STRIDE * 4, floatBuffer)
+        }
         gl.glDrawArraysInstanced(GL20.GL_TRIANGLES, 0, CubeMesh.VERTEX_COUNT, buffer.count)
         gl.glBindVertexArray(0)
 
@@ -176,6 +198,7 @@ class InstancedBrickRenderer(private val maxInstances: Int) {
         runCatching { dispose() }
         ready = false
         error = null
+        uploadedStatic = -1
         init()
     }
 
@@ -276,7 +299,7 @@ object BrickShaders {
             vec3 p = a_pos + a_local * a_size;
             float s = u_persp / (u_persp + max(p.z, 0.0));
             vec2 sp = (p.xy - u_cam) * s;
-            gl_Position = vec4(sp.x * 2.0 / u_res.x, sp.y * 2.0 / u_res.y, clamp(p.z / 4000.0, 0.0, 1.0), 1.0);
+            gl_Position = vec4(sp.x * 2.0 / u_res.x, sp.y * 2.0 / u_res.y, clamp((p.z + 20.0) / 8000.0, 0.0, 1.0), 1.0);
             v_color = vec4(a_color.rgb * a_shade, a_color.a);
         }
     """.trimIndent()
