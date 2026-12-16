@@ -1,0 +1,17 @@
+# Проверка, что Actions в репозитории включены и раннер работает.
+# Заменяется на сборку APK на этапе 0.
+name: ci
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+
+jobs:
+  env:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Окружение
+        run: |
+          echo "Actions работают"
+          java -version
+          uname -a
