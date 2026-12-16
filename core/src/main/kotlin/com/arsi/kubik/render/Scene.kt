@@ -99,6 +99,24 @@ class InstanceBuffer(val maxInstances: Int) {
         return added
     }
 
+    /**
+     * Поставить в конец буфера блок, который обязан быть на экране (игрока).
+     *
+     * Если места нет, вытесняется последний декоративный блок: игрок важнее камня.
+     * Возвращает новое число статичных инстансов — оно может уменьшиться на один,
+     * и рендереру надо перезалить статику (иначе на этом месте останется старый блок).
+     *
+     * @return staticCount после операции
+     */
+    fun putEssential(brick: Brick, staticCount: Int): Int {
+        truncate(staticCount)
+        if (add(brick)) return staticCount
+        if (staticCount <= 0) return 0
+        truncate(staticCount - 1)
+        add(brick)
+        return staticCount - 1
+    }
+
     companion object {
         const val STRIDE = 10
         const val OFF_POS = 0
