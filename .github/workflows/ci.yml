@@ -40,6 +40,11 @@ jobs:
       - name: Тесты ядра (JVM, без телефона)
         run: gradle :core:test --no-daemon --console=plain
 
+      # Десктоп — не для игроков, а для проверки рендера: тот же класс, что и в APK.
+      # Собираем только компиляцию: GL на раннере без экрана не запустить.
+      - name: Компиляция десктопной сборки (проверка рендера)
+        run: gradle :desktop:classes --no-daemon --console=plain
+
       - name: Сборка debug APK
         run: gradle :android:assembleDebug --no-daemon --console=plain
 
