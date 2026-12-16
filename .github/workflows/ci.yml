@@ -9,7 +9,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: JDK 17
         uses: actions/setup-java@v4
@@ -17,8 +17,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # android-actions/setup-android@v3 падает: sdkmanager в cmdline-tools 16
+      # не принимает лицензии неинтерактивно (exit 1). Поэтому ставим пакеты сами —
+      # SDK на раннере уже предустановлен.
       - name: Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "SDK=$SDK"
+          SDKM=$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          [ -n "$SDKM" ] || { echo "sdkmanager не найден"; exit 1; }
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -36,7 +48,6 @@ jobs:
           APK=android/build/outputs/apk/debug/android-debug.apk
           ls -la "$APK"
           echo "размер: $(stat -c%s "$APK") Б"
-          # Нативные библиотеки обязаны быть внутри, иначе приложение падает на старте
           for abi in arm64-v8a armeabi-v7a; do
             unzip -l "$APK" | grep -q "lib/$abi/libgdx.so" \
               || { echo "ОШИБКА: в APK нет lib/$abi/libgdx.so"; exit 1; }
