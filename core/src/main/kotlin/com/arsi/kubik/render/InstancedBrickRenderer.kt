@@ -158,7 +158,25 @@ class InstancedBrickRenderer(private val maxInstances: Int) {
         drawCalls++
         lastInstanceCount = buffer.count
 
+        // вернуть состояние, которого ждут остальные (SpriteBatch): глубина выключена,
+        // запись в неё включена, смешивание — как было по умолчанию у libGDX
         gl.glDisable(GL20.GL_DEPTH_TEST)
+        gl.glDepthMask(true)
+    }
+
+    /**
+     * Пересоздать все GL-объекты. Нужно после сворачивания приложения: Android
+     * уничтожает GL-контекст, а VAO/VBO/шейдеры, созданные руками, libGDX не восстанавливает
+     * (он восстанавливает только свои managed-ресурсы: Mesh, Texture, SpriteBatch).
+     *
+     * Старые объекты сначала пытаемся удалить — но контекст может быть уже мёртв,
+     * поэтому ошибки глушим: цель не прибраться, а подняться заново.
+     */
+    fun reinit() {
+        runCatching { dispose() }
+        ready = false
+        error = null
+        init()
     }
 
     fun dispose() {
