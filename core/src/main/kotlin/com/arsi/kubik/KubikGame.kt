@@ -18,6 +18,7 @@ import com.arsi.kubik.level.generateLevelData
 import com.arsi.kubik.level.normalizeObject
 import com.arsi.kubik.physics.Collision
 import com.arsi.kubik.physics.Contact
+import com.arsi.kubik.audio.SfxPlayer
 import com.arsi.kubik.physics.PadsRings
 import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
@@ -60,6 +61,8 @@ class KubikGame(
     private lateinit var font: BitmapFont
 
     private lateinit var renderer: InstancedBrickRenderer
+    /** Звук: эффекты синтезируются один раз и играются как обычные Sound */
+    private lateinit var sfx: SfxPlayer
     private val instances = InstanceBuffer(MAX_INSTANCES)
     private val camera = Camera25D()
 
@@ -105,6 +108,8 @@ class KubikGame(
 
         renderer = InstancedBrickRenderer(MAX_INSTANCES)
         renderer.init()
+
+        sfx = SfxPlayer()
 
         Gdx.input.inputProcessor = object : InputAdapter() {
             override fun touchDown(screenX: Int, screenY: Int, pointer: Int, button: Int): Boolean {
@@ -276,6 +281,7 @@ class KubikGame(
         while (pressEvents.isNotEmpty()) {
             val press = pressEvents.removeFirst()
             player = PhysicsCore.action(player, press = press, time = gameTime, ceiling = CEILING)
+            if (press) sfx.play("jump")
             holding = press
         }
 
@@ -291,6 +297,7 @@ class KubikGame(
         when (val c = Collision.check(player, world, prevY, dt, beat = player.beat, ignored = removed)) {
             is Contact.Death -> {
                 deaths++
+                sfx.play("death")
                 respawn()
                 return
             }
@@ -310,17 +317,20 @@ class KubikGame(
         // Пэды и кольца: в оригинале checkPads живёт внутри физики, checkRings — после
         // столкновений. Держим тот же порядок, иначе механики срабатывают не в тот кадр.
         val pads = PadsRings.checkPads(player, world, viewportHeight = CEILING, speedMul = speedMul)
+        if (pads.changed.isNotEmpty()) sfx.play("jump")   // в оригинале пэд тоже зовёт music.sfx('jump')
         player = pads.player
         world = pads.objects
         speedMul = pads.speedMul
 
         val rings = PadsRings.checkRings(player, world, now = gameTime)
+        if (rings.changed.isNotEmpty()) sfx.play("relic")  // в оригинале телепорт зовёт music.sfx('relic')
         player = rings.player
         world = rings.world
 
         for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
             coins++
+            sfx.play("coin")
         }
 
         if (player.x > bestX) bestX = player.x
