@@ -41,6 +41,7 @@ import com.arsi.kubik.physics.PhysicsCore
 import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
 import com.arsi.kubik.physics.GravityZones
+import com.arsi.kubik.physics.Triggers
 import com.arsi.kubik.physics.Orbs
 import com.arsi.kubik.physics.Portals
 import com.arsi.kubik.render.Brick
@@ -233,6 +234,18 @@ class KubikGame(
     private val removed = HashSet<Long>()
     /** Множитель скорости от dash-пада (в оригинале это speedState.mul) */
     private var speedMul = 1.0
+
+    /**
+     * Состояние `visible` объектов, которое в оригинале лежит прямо в объекте
+     * уровня (`t.visible`). В `WorldObject` такого поля нет, поэтому держим
+     * карту uid → видимость; переживает кадры и сбрасывается на новом забеге.
+     */
+    private var visibleState: Map<Long, Boolean> = emptyMap()
+
+    /** Объекты, скрытые триггером (`visible === false`), не участвуют в столкновениях. */
+    private fun collidingWorld(): List<WorldObject> =
+        if (visibleState.isEmpty()) world
+        else world.filter { visibleState[it.uid] != false }
     private var bestX = 0.0
     private var passed = false
 
@@ -735,13 +748,13 @@ class KubikGame(
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
         // Склон под игроком — как в оригинале: сразу после шага физики, до столкновений
-        player = Collision.slopeSupport(player, world, dt)
+        player = Collision.slopeSupport(player, collidingWorld(), dt)
 
         // В оригинале prevBottom = py - vy*dt считается уже ПОСЛЕ шага, по новым py и vy.
         // Считать «до шага» почти то же самое, но на больших скоростях даёт другой результат.
         val prevY = player.y - player.vy * dt
 
-        when (val c = Collision.check(player, world, prevY, dt, beat = player.beat, ignored = removed)) {
+        when (val c = Collision.check(player, collidingWorld(), prevY, dt, beat = player.beat, ignored = removed)) {
             is Contact.Death -> {
                 // Баффы разбирает отдельное правило (BuffRules): ядро поглощает смерть,
                 // ячейка сохраняет попытку, неуязвимость вообще отменяет удар.
@@ -809,6 +822,37 @@ class KubikGame(
             if (portalHit.modeChanged) sfx.play("mode")
         }
 
+        // Триггеры: в оригинале `checkTriggers(prevX)` вызывается ИЗ `checkPortals`
+        // (06-physics.js:623), то есть между порталами и гравитационными зонами.
+        // Порталы и зоны уже отработали сами, поэтому здесь skipPortals/skipGravity:
+        // иначе они применились бы дважды за кадр.
+        val trgEvents = Triggers.Events()
+        val trg = Triggers.check(
+            player = player,
+            prevX = prevX,
+            world = world,
+            speedMul = speedMul,
+            screenShake = shakeAmp.toDouble(),
+            cameraX = camera.x.toDouble(),
+            cameraY = camera.y.toDouble(),
+            events = trgEvents,
+            initialVisible = visibleState,
+            dt = dt,
+            skipPortals = true,
+            skipGravity = true,
+        )
+        player = trg.player
+        world = trg.world
+        speedMul = trg.speedMul
+        // visible: объект без `visible` toggle делает НЕВИДИМЫМ (undefined → false),
+        // поэтому в карту попадает именно значение из Result, а не догадка.
+        visibleState = trg.visible
+        if (trg.newlyFired.isNotEmpty()) {
+            // Статус-строка оригинала (`showStatus`); звуков у триггеров нет,
+            // поэтому sfx из событий здесь не проигрываем.
+            trgEvents.sfx.forEach { sfx.play(it) }
+        }
+
         // Гравитационные зоны: в оригинале updateGravityZones(dt) идёт сразу после
         // checkPortals и ПЕРЕД физикой (06-physics.js:670-691). Портал в этом кадре
         // отменяет зону целиком — `portalThisFrame` выставляют только порталы.
@@ -841,7 +885,7 @@ class KubikGame(
         // Было раздвоение путей: правила relicCombo/индекса реликвии/sign→slow жили
         // в `ChipCoyote.checkCollisions`, а игра собирала предметы через
         // `Collision.pickups` и теряла их. Тесты были зелёные, механика — нет.
-        for (p in Collision.pickups(player, world, collected, removed)) {
+        for (p in Collision.pickups(player, collidingWorld(), collected, removed)) {
             collected += p.uid
             when (p.type) {
                 "coin", "relic" -> {
