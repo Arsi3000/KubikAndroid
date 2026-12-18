@@ -1,0 +1,4641 @@
+{
+  "format": "kubik-ghost-rhythm-reference/1",
+  "purpose": "Полный эталон призраков забега и ритм-множителя Kubik, снятый прогоном оригинального JS через node:vm",
+  "generation": {
+    "method": "executed original 02-dom-state.js via node:vm; expectations are NOT handwritten",
+    "generator": "tools/ghost/gen-ghost-rhythm-reference.js",
+    "runtime": "tools/ghost/ghost-runtime.js",
+    "node": "v24.23.0",
+    "generatedAtUTC": "2026-12-18T14:41:20.417Z",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        }
+      ],
+      "config": {
+        "BPM": 128,
+        "pixelsPerBeat": 200,
+        "speed": 426.6666666666667,
+        "GHOST_STEP": 0.25
+      },
+      "extracted": [
+        "DIFFICULTY_SCALE",
+        "GHOST_STEP",
+        "difficultyInfo",
+        "rhythmMultiplier",
+        "updateRhythmHUD",
+        "resetRhythm",
+        "scoreRhythm",
+        "flashRhythm",
+        "levelHash",
+        "loadGhost",
+        "saveGhost",
+        "recordGhost",
+        "ghostPoseAt"
+      ]
+    }
+  },
+  "counts": {
+    "total": 61,
+    "rhythm": 33,
+    "ghost": 28
+  },
+  "fields": {
+    "input": "opts (beat/beatSeq/beatStep/isRunning/isPlaying/alive/level/storage/...), steps[{call,...}]",
+    "expected": "results (результат каждого шага, полученный исполнением оригинального кода)"
+  },
+  "steps": [
+    {
+      "id": "R01",
+      "group": "rhythm",
+      "desc": "точный бит 0.00 → PERFECT, combo 1, score 2",
+      "input": {
+        "opts": {
+          "beat": 0,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "PERFECT",
+            "color": "#fbbf24",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "group": "rhythm",
+      "desc": "0.05 внутри окна PERFECT → PERFECT",
+      "input": {
+        "opts": {
+          "beat": 0.05,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "PERFECT",
+            "color": "#fbbf24",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "group": "rhythm",
+      "desc": "0.06 — граница PERFECT включительно",
+      "input": {
+        "opts": {
+          "beat": 0.06,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "PERFECT",
+            "color": "#fbbf24",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "group": "rhythm",
+      "desc": "0.060001 — уже GOOD",
+      "input": {
+        "opts": {
+          "beat": 0.060001,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "group": "rhythm",
+      "desc": "0.10 — GOOD, score +1",
+      "input": {
+        "opts": {
+          "beat": 0.1,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "group": "rhythm",
+      "desc": "0.12 — граница GOOD включительно",
+      "input": {
+        "opts": {
+          "beat": 0.12,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R07",
+      "group": "rhythm",
+      "desc": "0.120001 — MISS, combo 0",
+      "input": {
+        "opts": {
+          "beat": 0.120001,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "group": "rhythm",
+      "desc": "0.25 — MISS",
+      "input": {
+        "opts": {
+          "beat": 0.25,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "group": "rhythm",
+      "desc": "0.49 — MISS",
+      "input": {
+        "opts": {
+          "beat": 0.49,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R10",
+      "group": "rhythm",
+      "desc": "0.5 ровно между битами (whole=1) — MISS",
+      "input": {
+        "opts": {
+          "beat": 0.5,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 1
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R11",
+      "group": "rhythm",
+      "desc": "0.94 → err 0.06 к биту 1 — PERFECT",
+      "input": {
+        "opts": {
+          "beat": 0.94,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 1
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R12",
+      "group": "rhythm",
+      "desc": "0.95 → err 0.05 — PERFECT",
+      "input": {
+        "opts": {
+          "beat": 0.95,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 1
+          },
+          {
+            "text": "PERFECT",
+            "color": "#fbbf24",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R13",
+      "group": "rhythm",
+      "desc": "0.87 → err 0.13 — MISS",
+      "input": {
+        "opts": {
+          "beat": 0.87,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 1
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R14",
+      "group": "rhythm",
+      "desc": "0.88 → err 0.12 — GOOD у бита 1",
+      "input": {
+        "opts": {
+          "beat": 0.88,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 1
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R15",
+      "group": "rhythm",
+      "desc": "2.06 → err 0.06, whole=2 — PERFECT",
+      "input": {
+        "opts": {
+          "beat": 2.06,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 1,
+            "lastScoredBeat": 2
+          },
+          {
+            "text": "GOOD",
+            "color": "#60a5fa",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R16",
+      "group": "rhythm",
+      "desc": "2.13 → err 0.13, whole=2 — MISS",
+      "input": {
+        "opts": {
+          "beat": 2.13,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 2
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R17",
+      "group": "rhythm",
+      "desc": "отрицательный бит -0.06 → err 0.06, whole=0 — PERFECT",
+      "input": {
+        "opts": {
+          "beat": -0.06,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "PERFECT",
+            "color": "#fbbf24",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R18",
+      "group": "rhythm",
+      "desc": "отрицательный бит -0.5 → err 0.5, whole=0 — MISS",
+      "input": {
+        "opts": {
+          "beat": -0.5,
+          "ctxTime": 10
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": 0
+          },
+          {
+            "text": "MISS",
+            "color": "#ef4444",
+            "until": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R19",
+      "group": "rhythm",
+      "desc": "серия PERFECT×12: combo 12, множитель x5, score 24",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readHud"
+          },
+          {
+            "call": "readMult"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "combo": 12,
+            "score": 24,
+            "lastScoredBeat": 11
+          },
+          {
+            "combo": {
+              "text": "12"
+            },
+            "mult": {
+              "text": "x5",
+              "color": "#fbbf24"
+            },
+            "multFn": 5
+          },
+          {
+            "fn": 5,
+            "hud": {
+              "text": "x5",
+              "color": "#fbbf24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R20",
+      "group": "rhythm",
+      "desc": "пороги множителя: 3→x1, 4→x2, 7→x2, 8→x3, 11→x3, 12→x5, 100→x5",
+      "input": {
+        "opts": {},
+        "steps": [
+          {
+            "call": "setRhythm",
+            "combo": 3
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 4
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 7
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 8
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 11
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 12
+          },
+          {
+            "call": "readMult"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 100
+          },
+          {
+            "call": "readMult"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "fn": 1,
+            "hud": {
+              "text": "x1",
+              "color": "#94a3b8"
+            }
+          },
+          null,
+          {
+            "fn": 2,
+            "hud": {
+              "text": "x2",
+              "color": "#60a5fa"
+            }
+          },
+          null,
+          {
+            "fn": 2,
+            "hud": {
+              "text": "x2",
+              "color": "#60a5fa"
+            }
+          },
+          null,
+          {
+            "fn": 3,
+            "hud": {
+              "text": "x3",
+              "color": "#f472b6"
+            }
+          },
+          null,
+          {
+            "fn": 3,
+            "hud": {
+              "text": "x3",
+              "color": "#f472b6"
+            }
+          },
+          null,
+          {
+            "fn": 5,
+            "hud": {
+              "text": "x5",
+              "color": "#fbbf24"
+            }
+          },
+          null,
+          {
+            "fn": 5,
+            "hud": {
+              "text": "x5",
+              "color": "#fbbf24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R21",
+      "group": "rhythm",
+      "desc": "MISS после серии обнуляет combo, но сохраняет score",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            0,
+            1,
+            2,
+            5.5
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readHud"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          {
+            "combo": 3,
+            "score": 6,
+            "lastScoredBeat": 2
+          },
+          null,
+          {
+            "combo": 0,
+            "score": 6,
+            "lastScoredBeat": 6
+          },
+          {
+            "combo": {
+              "text": "0"
+            },
+            "mult": {
+              "text": "x1",
+              "color": "#94a3b8"
+            },
+            "multFn": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "R22",
+      "group": "rhythm",
+      "desc": "двойной тап в один и тот же бит: второй проигнорирован (debounce)",
+      "input": {
+        "opts": {
+          "beat": 3
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 3
+          },
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "R23",
+      "group": "rhythm",
+      "desc": "тапы 3.01 и 3.99 дают whole=3 → второй проигнорирован",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            3.01,
+            3.99
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 3
+          },
+          null,
+          {
+            "combo": 2,
+            "score": 4,
+            "lastScoredBeat": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R24",
+      "group": "rhythm",
+      "desc": "тапы 3.99 и 4.01 — разные биты, оба считаются",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            3.99,
+            4.01
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 4
+          },
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "R25",
+      "group": "rhythm",
+      "desc": "resetRhythm обнуляет combo/score/lastScoredBeat и обновляет HUD",
+      "input": {
+        "opts": {
+          "beat": 7
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 9,
+            "score": 18,
+            "last": 7
+          },
+          {
+            "call": "resetRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readHud"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 1,
+            "score": 2,
+            "lastScoredBeat": 7
+          },
+          null,
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": -1
+          },
+          {
+            "combo": {
+              "text": "0"
+            },
+            "mult": {
+              "text": "x1",
+              "color": "#94a3b8"
+            },
+            "multFn": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "R26",
+      "group": "rhythm",
+      "desc": "scoreRhythm при isRunning=false ничего не меняет",
+      "input": {
+        "opts": {
+          "beat": 0,
+          "isRunning": false
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": -1
+          },
+          {
+            "text": "",
+            "color": "",
+            "until": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "R27",
+      "group": "rhythm",
+      "desc": "scoreRhythm при music.isPlaying=false ничего не меняет",
+      "input": {
+        "opts": {
+          "beat": 0,
+          "isPlaying": false
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": 0,
+            "score": 0,
+            "lastScoredBeat": -1
+          },
+          {
+            "text": "",
+            "color": "",
+            "until": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "R28",
+      "group": "rhythm",
+      "desc": "переключение isRunning/isPlaying во время серии через set-методы",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "setRunning",
+            "value": false
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "setRunning",
+            "value": true
+          },
+          {
+            "call": "setPlaying",
+            "value": false
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "setPlaying",
+            "value": true
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "combo": 2,
+            "score": 4,
+            "lastScoredBeat": 1
+          },
+          null,
+          null,
+          null,
+          {
+            "combo": 2,
+            "score": 4,
+            "lastScoredBeat": 1
+          },
+          null,
+          null,
+          {
+            "combo": 3,
+            "score": 6,
+            "lastScoredBeat": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "R29",
+      "group": "rhythm",
+      "desc": "flashRhythm: текст/цвет и время = currentTime + 0.4",
+      "input": {
+        "opts": {
+          "ctxTime": 12.5
+        },
+        "steps": [
+          {
+            "call": "flashRhythm",
+            "text": "TEST",
+            "color": "#123456"
+          },
+          {
+            "call": "readFlash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "text": "TEST",
+            "color": "#123456",
+            "until": 12.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "R30",
+      "group": "rhythm",
+      "desc": "HUD-цвета множителя: x1 серый, x2 голубой, x3 розовый, x5 золотой",
+      "input": {
+        "opts": {},
+        "steps": [
+          {
+            "call": "setRhythm",
+            "combo": 0
+          },
+          {
+            "call": "readHud"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 4
+          },
+          {
+            "call": "readHud"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 8
+          },
+          {
+            "call": "readHud"
+          },
+          {
+            "call": "setRhythm",
+            "combo": 12
+          },
+          {
+            "call": "readHud"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "combo": {
+              "text": "0"
+            },
+            "mult": {
+              "text": "x1",
+              "color": "#94a3b8"
+            },
+            "multFn": 1
+          },
+          null,
+          {
+            "combo": {
+              "text": "4"
+            },
+            "mult": {
+              "text": "x2",
+              "color": "#60a5fa"
+            },
+            "multFn": 2
+          },
+          null,
+          {
+            "combo": {
+              "text": "8"
+            },
+            "mult": {
+              "text": "x3",
+              "color": "#f472b6"
+            },
+            "multFn": 3
+          },
+          null,
+          {
+            "combo": {
+              "text": "12"
+            },
+            "mult": {
+              "text": "x5",
+              "color": "#fbbf24"
+            },
+            "multFn": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "R31",
+      "group": "rhythm",
+      "desc": "difficultyInfo: известные ключи и fallback на первый",
+      "input": {
+        "opts": {},
+        "steps": [
+          {
+            "call": "difficultyInfo",
+            "key": "easy"
+          },
+          {
+            "call": "difficultyInfo",
+            "key": "insane"
+          },
+          {
+            "call": "difficultyInfo",
+            "key": "extreme_demon"
+          },
+          {
+            "call": "difficultyInfo",
+            "key": "no-such-key"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "key": "easy",
+            "name": "Easy",
+            "stars": 1
+          },
+          {
+            "key": "insane",
+            "name": "Insane",
+            "stars": 5
+          },
+          {
+            "key": "extreme_demon",
+            "name": "Extreme Demon",
+            "stars": 10
+          },
+          {
+            "key": "easy",
+            "name": "Easy",
+            "stars": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "R32",
+      "group": "rhythm",
+      "desc": "смешанная серия PERFECT,PERFECT,GOOD,PERFECT,MISS,PERFECT,PERFECT → combo 1, score 9",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            0,
+            1,
+            2.1,
+            3.05,
+            4.5,
+            5,
+            6
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "readHud"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "combo": 0,
+            "score": 7,
+            "lastScoredBeat": 5
+          },
+          null,
+          null,
+          {
+            "combo": 1,
+            "score": 9,
+            "lastScoredBeat": 6
+          },
+          {
+            "combo": {
+              "text": "1"
+            },
+            "mult": {
+              "text": "x1",
+              "color": "#94a3b8"
+            },
+            "multFn": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "R33",
+      "group": "rhythm",
+      "desc": "после MISS серия начинается заново: PERFECT даёт combo 1",
+      "input": {
+        "opts": {
+          "beatSeq": [
+            0,
+            1.4,
+            2
+          ]
+        },
+        "steps": [
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          },
+          {
+            "call": "scoreRhythm"
+          },
+          {
+            "call": "readState"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          {
+            "combo": 0,
+            "score": 2,
+            "lastScoredBeat": 1
+          },
+          null,
+          {
+            "combo": 1,
+            "score": 4,
+            "lastScoredBeat": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "G01",
+      "group": "ghost",
+      "desc": "запись 60 кадров с шагом 0.25 бита: формат/округление/размер",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatStep": 0.25,
+          "framesRequested": 60,
+          "pattern": "cycle7"
+        },
+        "steps": [
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "recording": [
+              0,
+              100,
+              0,
+              0,
+              0.25,
+              103,
+              1,
+              0,
+              0.5,
+              106,
+              2,
+              0,
+              0.75,
+              109,
+              0,
+              0,
+              1,
+              112,
+              1,
+              0,
+              1.25,
+              115,
+              2,
+              0,
+              1.5,
+              118,
+              0,
+              0,
+              1.75,
+              100,
+              1,
+              0,
+              2,
+              103,
+              2,
+              0,
+              2.25,
+              106,
+              0,
+              0,
+              2.5,
+              109,
+              1,
+              0,
+              2.75,
+              112,
+              2,
+              0,
+              3,
+              115,
+              0,
+              0,
+              3.25,
+              118,
+              1,
+              0,
+              3.5,
+              100,
+              2,
+              0,
+              3.75,
+              103,
+              0,
+              0,
+              4,
+              106,
+              1,
+              0,
+              4.25,
+              109,
+              2,
+              0,
+              4.5,
+              112,
+              0,
+              0,
+              4.75,
+              115,
+              1,
+              0,
+              5,
+              118,
+              2,
+              0,
+              5.25,
+              100,
+              0,
+              0,
+              5.5,
+              103,
+              1,
+              0,
+              5.75,
+              106,
+              2,
+              0,
+              6,
+              109,
+              0,
+              0,
+              6.25,
+              112,
+              1,
+              0,
+              6.5,
+              115,
+              2,
+              0,
+              6.75,
+              118,
+              0,
+              0,
+              7,
+              100,
+              1,
+              0,
+              7.25,
+              103,
+              2,
+              0,
+              7.5,
+              106,
+              0,
+              0,
+              7.75,
+              109,
+              1,
+              0,
+              8,
+              112,
+              2,
+              0,
+              8.25,
+              115,
+              0,
+              0,
+              8.5,
+              118,
+              1,
+              0,
+              8.75,
+              100,
+              2,
+              0,
+              9,
+              103,
+              0,
+              0,
+              9.25,
+              106,
+              1,
+              0,
+              9.5,
+              109,
+              2,
+              0,
+              9.75,
+              112,
+              0,
+              0,
+              10,
+              115,
+              1,
+              0,
+              10.25,
+              118,
+              2,
+              0,
+              10.5,
+              100,
+              0,
+              0,
+              10.75,
+              103,
+              1,
+              0,
+              11,
+              106,
+              2,
+              0,
+              11.25,
+              109,
+              0,
+              0,
+              11.5,
+              112,
+              1,
+              0,
+              11.75,
+              115,
+              2,
+              0,
+              12,
+              118,
+              0,
+              0,
+              12.25,
+              100,
+              1,
+              0,
+              12.5,
+              103,
+              2,
+              0,
+              12.75,
+              106,
+              0,
+              0,
+              13,
+              109,
+              1,
+              0,
+              13.25,
+              112,
+              2,
+              0,
+              13.5,
+              115,
+              0,
+              0,
+              13.75,
+              118,
+              1,
+              0,
+              14,
+              100,
+              2,
+              0,
+              14.25,
+              103,
+              0,
+              0,
+              14.5,
+              106,
+              1,
+              0,
+              14.75,
+              109,
+              2,
+              0
+            ],
+            "nextBeat": 15,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "gd_ghost_150b9ki": "{\"v\":1,\"bpm\":128,\"frames\":[[0,100,0,0],[0.25,103,1,0],[0.5,106,2,0],[0.75,109,0,0],[1,112,1,0],[1.25,115,2,0],[1.5,118,0,0],[1.75,100,1,0],[2,103,2,0],[2.25,106,0,0],[2.5,109,1,0],[2.75,112,2,0],[3,115,0,0],[3.25,118,1,0],[3.5,100,2,0],[3.75,103,0,0],[4,106,1,0],[4.25,109,2,0],[4.5,112,0,0],[4.75,115,1,0],[5,118,2,0],[5.25,100,0,0],[5.5,103,1,0],[5.75,106,2,0],[6,109,0,0],[6.25,112,1,0],[6.5,115,2,0],[6.75,118,0,0],[7,100,1,0],[7.25,103,2,0],[7.5,106,0,0],[7.75,109,1,0],[8,112,2,0],[8.25,115,0,0],[8.5,118,1,0],[8.75,100,2,0],[9,103,0,0],[9.25,106,1,0],[9.5,109,2,0],[9.75,112,0,0],[10,115,1,0],[10.25,118,2,0],[10.5,100,0,0],[10.75,103,1,0],[11,106,2,0],[11.25,109,0,0],[11.5,112,1,0],[11.75,115,2,0],[12,118,0,0],[12.25,100,1,0],[12.5,103,2,0],[12.75,106,0,0],[13,109,1,0],[13.25,112,2,0],[13.5,115,0,0],[13.75,118,1,0],[14,100,2,0],[14.25,103,0,0],[14.5,106,1,0],[14.75,109,2,0]]}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "group": "ghost",
+      "desc": "запись не чаще шага 0.25 бита: при 4 вызовах на бит берётся 1 кадр",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 5
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "recording": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 5.25,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G03",
+      "group": "ghost",
+      "desc": "recordGhost при isRunning=false не пишет",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 1,
+          "isRunning": false
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G04",
+      "group": "ghost",
+      "desc": "recordGhost при player.alive=false не пишет",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 1,
+          "alive": false
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G05",
+      "group": "ghost",
+      "desc": "кодирование mode: cube=0, ship=1, всё остальное=2",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        "steps": [
+          {
+            "call": "setPlayer",
+            "y": 10,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setPlayer",
+            "y": 20,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setPlayer",
+            "y": 30,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setPlayer",
+            "y": 40,
+            "mode": "ufo"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setPlayer",
+            "y": 50,
+            "mode": "wave"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "recording": [
+              0,
+              10,
+              0,
+              0,
+              0.25,
+              20,
+              1,
+              0,
+              0.5,
+              30,
+              2,
+              0,
+              0.75,
+              40,
+              2,
+              0,
+              1,
+              50,
+              2,
+              0
+            ],
+            "nextBeat": 1.25,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G06",
+      "group": "ghost",
+      "desc": "округление: b → 3 знака, y → 1 знак при сохранении",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatStep": 0.125
+        },
+        "steps": [
+          {
+            "call": "setPlayer",
+            "y": 12.34567,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setPlayer",
+            "y": 98.76543,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "gd_ghost_150b9ki": "{\"v\":1,\"bpm\":128,\"frames\":[[0,12.3,0,0]]}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G07",
+      "group": "ghost",
+      "desc": "ghostNextBeat после записи на бите 1.03 → 1.25; кадр на 1.20 пропущен",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            1.03,
+            1.2,
+            1.3
+          ]
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [
+              1.03,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1.25,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "recording": [
+              1.03,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1.25,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "recording": [
+              1.03,
+              0,
+              0,
+              0,
+              1.3,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1.5,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G08",
+      "group": "ghost",
+      "desc": "saveGhost с пустым буфером ничего не пишет",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 0
+        },
+        "steps": [
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {},
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G09",
+      "group": "ghost",
+      "desc": " ghostPoseAt: interpolation y между кадрами 0 и 1 (t=0.5)",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "ghostDataFrames": [
+            [
+              0,
+              100,
+              0,
+              0
+            ],
+            [
+              0.25,
+              200,
+              1,
+              0
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": 0.125
+          },
+          {
+            "call": "poseAt",
+            "b": 0
+          },
+          {
+            "call": "poseAt",
+            "b": 0.25
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "y": 150,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 100,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 200,
+            "mode": 0,
+            "dead": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G10",
+      "group": "ghost",
+      "desc": "вне интервала [первый, последний] → null",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "ghostDataFrames": [
+            [
+              1,
+              50,
+              0,
+              0
+            ],
+            [
+              2,
+              60,
+              0,
+              0
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": -0.01
+          },
+          {
+            "call": "poseAt",
+            "b": 0.99
+          },
+          {
+            "call": "poseAt",
+            "b": 2
+          },
+          {
+            "call": "poseAt",
+            "b": 2.01
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          {
+            "y": 60,
+            "mode": 0,
+            "dead": 0
+          },
+          null
+        ]
+      }
+    },
+    {
+      "id": "G11",
+      "group": "ghost",
+      "desc": "mode и dead берутся от левого кадра; y интерполируется",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "ghostDataFrames": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              100,
+              2,
+              1
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": 0.5
+          },
+          {
+            "call": "poseAt",
+            "b": 0.9999
+          },
+          {
+            "call": "poseAt",
+            "b": 1
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "y": 50,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 99.99,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 100,
+            "mode": 0,
+            "dead": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G12",
+      "group": "ghost",
+      "desc": "один кадр в записи: b ровно на кадре и вне его",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "ghostDataFrames": [
+            [
+              3,
+              77,
+              1,
+              0
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": 3
+          },
+          {
+            "call": "poseAt",
+            "b": 2.99
+          },
+          {
+            "call": "poseAt",
+            "b": 3.01
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "y": 77,
+            "mode": 1,
+            "dead": 0
+          },
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "G13",
+      "group": "ghost",
+      "desc": "неравномерный шаг кадров: интерполяция по beat, а не по индексу",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "ghostDataFrames": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0.1,
+              10,
+              0,
+              0
+            ],
+            [
+              1.1,
+              110,
+              0,
+              0
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": 0.05
+          },
+          {
+            "call": "poseAt",
+            "b": 0.6
+          },
+          {
+            "call": "poseAt",
+            "b": 1.1
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "y": 5,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 60,
+            "mode": 0,
+            "dead": 0
+          },
+          {
+            "y": 110,
+            "mode": 0,
+            "dead": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G14",
+      "group": "ghost",
+      "desc": "ghostPoseAt без загруженной записи → null",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "poseAt",
+            "b": 0
+          },
+          {
+            "call": "poseAt",
+            "b": 100
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "G15",
+      "group": "ghost",
+      "desc": "loadGhost принимает v=1 и не пустые frames из localStorage",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "storage": "{\"v\":1,\"bpm\":128,\"frames\":[[0,10,0,0],[0.25,20,1,0]]}"
+        },
+        "steps": [
+          {
+            "call": "loadGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "poseAt",
+            "b": 0.125
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": {
+              "v": 1,
+              "bpm": 128,
+              "frames": [
+                [
+                  0,
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0.25,
+                  20,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "index": 0
+          },
+          {
+            "y": 15,
+            "mode": 0,
+            "dead": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G16",
+      "group": "ghost",
+      "desc": "loadGhost отвергает v=2",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "storage": "{\"v\":2,\"bpm\":128,\"frames\":[[0,10,0,0]]}"
+        },
+        "steps": [
+          {
+            "call": "loadGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G17",
+      "group": "ghost",
+      "desc": "loadGhost отвергает пустой frames",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "storage": "{\"v\":1,\"bpm\":128,\"frames\":[]}"
+        },
+        "steps": [
+          {
+            "call": "loadGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G18",
+      "group": "ghost",
+      "desc": "loadGhost глотает битый JSON и не падает",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "storage": "{это не JSON"
+        },
+        "steps": [
+          {
+            "call": "loadGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G19",
+      "group": "ghost",
+      "desc": "saveGhost НЕ перезаписывает лучший забег, если последний бит меньше",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            0,
+            0.25
+          ]
+        },
+        "steps": [
+          {
+            "call": "setGhostData",
+            "value": {
+              "v": 1,
+              "bpm": 128,
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          {}
+        ]
+      }
+    },
+    {
+      "id": "G20",
+      "group": "ghost",
+      "desc": "saveGhost перезаписывает, если последний бит больше сохранённого",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            6,
+            6.25
+          ]
+        },
+        "steps": [
+          {
+            "call": "setGhostData",
+            "value": {
+              "v": 1,
+              "bpm": 128,
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "gd_ghost_150b9ki": "{\"v\":1,\"bpm\":128,\"frames\":[[6,0,0,0],[6.25,0,0,0]]}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G21",
+      "group": "ghost",
+      "desc": "saveGhost перезаписывает при равном последнем бите",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            5
+          ]
+        },
+        "steps": [
+          {
+            "call": "setGhostData",
+            "value": {
+              "v": 1,
+              "bpm": 128,
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          {
+            "gd_ghost_150b9ki": "{\"v\":1,\"bpm\":128,\"frames\":[[5,0,0,0]]}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G22",
+      "group": "ghost",
+      "desc": "ключ хранения привязан к levelHash: разные уровни → разные ключи",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 0
+        },
+        "steps": [
+          {
+            "call": "levelHash"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorage"
+          },
+          {
+            "call": "swapLevel"
+          },
+          {
+            "call": "levelHash"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          "150b9ki",
+          null,
+          null,
+          {
+            "gd_ghost_150b9ki": "{\"v\":1,\"bpm\":128,\"frames\":[[0,0,0,0]]}"
+          },
+          null,
+          "1d4yh7n"
+        ]
+      }
+    },
+    {
+      "id": "G23",
+      "group": "ghost",
+      "desc": "saveGhost глотает ошибку localStorage.setItem",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 0,
+          "setItemThrows": true
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "readStorage"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          {
+            "recording": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 0.25,
+            "data": null,
+            "index": 0
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "id": "G24",
+      "group": "ghost",
+      "desc": "loadGhost глотает ошибку localStorage.getItem",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beat": 0,
+          "getItemThrows": true
+        },
+        "steps": [
+          {
+            "call": "loadGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G25",
+      "group": "ghost",
+      "desc": "сброс recording/nextBeat и перезагрузка: имитация startRun",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            0,
+            0.25,
+            0.5
+          ]
+        },
+        "steps": [
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "setGhostRecording",
+            "value": []
+          },
+          {
+            "call": "setGhostNextBeat",
+            "value": 0
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          {
+            "recording": [
+              0,
+              0,
+              0,
+              0,
+              0.25,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 0.5,
+            "data": null,
+            "index": 0
+          },
+          null,
+          null,
+          {
+            "recording": [],
+            "nextBeat": 0,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "recording": [
+              0.5,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 0.75,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G26",
+      "group": "ghost",
+      "desc": "resumeFromPause: ghostNextBeat пересчитан из текущего бита (1.1 → 1.0)",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatSeq": [
+            1.1,
+            1.15,
+            1.3
+          ]
+        },
+        "steps": [
+          {
+            "call": "setGhostNextBeat",
+            "value": 0
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "setGhostNextBeat",
+            "value": 1
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          },
+          {
+            "call": "recordGhost"
+          },
+          {
+            "call": "readGhost"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          {
+            "recording": [
+              1.1,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "recording": [
+              1.1,
+              0,
+              0,
+              0,
+              1.15,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1.25,
+            "data": null,
+            "index": 0
+          },
+          null,
+          {
+            "recording": [
+              1.1,
+              0,
+              0,
+              0,
+              1.15,
+              0,
+              0,
+              0,
+              1.3,
+              0,
+              0,
+              0
+            ],
+            "nextBeat": 1.5,
+            "data": null,
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G27",
+      "group": "ghost",
+      "desc": "лимит 200000 символов: длинная серия не ломает saveGhost",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatStep": 0.25,
+          "framesRequested": 60
+        },
+        "steps": [
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 112,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 115,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 118,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 100,
+            "mode": "ball"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 103,
+            "mode": "cube"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 106,
+            "mode": "ship"
+          },
+          {
+            "call": "recordGhost",
+            "dt": 0.016,
+            "y": 109,
+            "mode": "ball"
+          },
+          {
+            "call": "saveGhost"
+          },
+          {
+            "call": "readStorageInfo"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "gd_ghost_150b9ki": {
+              "bytes": 888,
+              "head": "{\"v\":1,\"bpm\":128,\"frames\":[[0,100,0,0],[0.25,103,1,0],[0.5,106,2,0],[0.75,109,0,"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "G28",
+      "group": "ghost",
+      "desc": "полный цикл: 60 кадров → сохранение → загрузка → позы на 0/15/30/59",
+      "input": {
+        "opts": {
+          "level": [
+            {
+              "type": "cube",
+              "beat": 0
+            },
+            {
+              "type": "cube",
+              "beat": 4
+            },
+            {
+              "type": "ship",
+              "beat": 8
+            },
+            {
+              "type": "ball",
+              "beat": 12
+            },
+            {
+              "type": "cube",
+              "beat": 16
+            }
+          ],
+          "beatStep": 0.25,
+          "framesRequested": 60,
+          "pattern": "cycle7",
+          "storageMode": "post"
+        },
+        "steps": [
+          {
+            "call": "fullCycle"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "levelHash": "150b9ki",
+            "saved": {
+              "v": 1,
+              "bpm": 128,
+              "frames": 60,
+              "first": [
+                0,
+                100,
+                0,
+                0
+              ],
+              "last": [
+                14.75,
+                109,
+                2,
+                0
+              ]
+            },
+            "key": "gd_ghost_150b9ki",
+            "bytes": 888,
+            "beforeStart": null,
+            "afterEnd": null,
+            "poses": {
+              "0": {
+                "beat": 0,
+                "pose": {
+                  "y": 100,
+                  "mode": 0,
+                  "dead": 0
+                }
+              },
+              "15": {
+                "beat": 3.75,
+                "pose": {
+                  "y": 103,
+                  "mode": 0,
+                  "dead": 0
+                }
+              },
+              "30": {
+                "beat": 7.5,
+                "pose": {
+                  "y": 106,
+                  "mode": 0,
+                  "dead": 0
+                }
+              },
+              "59": {
+                "beat": 14.75,
+                "pose": {
+                  "y": 109,
+                  "mode": 1,
+                  "dead": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

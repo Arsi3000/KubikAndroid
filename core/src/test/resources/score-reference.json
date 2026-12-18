@@ -1,0 +1,3927 @@
+{
+  "format": "kubik-score-reference/1",
+  "generated": "2026-12-18T13:22:59.781Z",
+  "runtime": {
+    "node": "v24.23.0",
+    "vm": true,
+    "noNpm": true
+  },
+  "source": {
+    "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+    "files": [
+      {
+        "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+        "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+        "bytes": 23266
+      },
+      {
+        "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+        "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+        "bytes": 56929
+      },
+      {
+        "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/06-physics/06-physics.js",
+        "sha256": "f94b8ad9fa8313526c9123704133f5464397a0195857dc6da94207e516736af6",
+        "bytes": 46157
+      },
+      {
+        "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/12-levels/12-levels.js",
+        "sha256": "e039957c6dbc3a197dc550bfb7fd3bd07f8b40dcf5cb9c4fff71d2e8beb5d25e",
+        "bytes": 18923
+      }
+    ]
+  },
+  "constants": {
+    "DIFFICULTY_SCALE": [
+      {
+        "key": "easy",
+        "name": "Easy",
+        "stars": 1
+      },
+      {
+        "key": "normal",
+        "name": "Normal",
+        "stars": 2
+      },
+      {
+        "key": "hard",
+        "name": "Hard",
+        "stars": 3
+      },
+      {
+        "key": "harder",
+        "name": "Harder",
+        "stars": 4
+      },
+      {
+        "key": "insane",
+        "name": "Insane",
+        "stars": 5
+      },
+      {
+        "key": "easy_demon",
+        "name": "Easy Demon",
+        "stars": 10
+      },
+      {
+        "key": "medium_demon",
+        "name": "Medium Demon",
+        "stars": 10
+      },
+      {
+        "key": "hard_demon",
+        "name": "Hard Demon",
+        "stars": 10
+      },
+      {
+        "key": "insane_demon",
+        "name": "Insane Demon",
+        "stars": 10
+      },
+      {
+        "key": "extreme_demon",
+        "name": "Extreme Demon",
+        "stars": 10
+      }
+    ],
+    "ARTIFACTS": [
+      {
+        "id": 1,
+        "name": "AWP",
+        "icon": "A",
+        "color": "#00ff00"
+      },
+      {
+        "id": 2,
+        "name": "AK-47",
+        "icon": "K",
+        "color": "#ff6600"
+      },
+      {
+        "id": 3,
+        "name": "Шлем 3 ур.",
+        "icon": "H",
+        "color": "#00ffff"
+      },
+      {
+        "id": 4,
+        "name": "Аптечка",
+        "icon": "+",
+        "color": "#ff0000"
+      },
+      {
+        "id": 5,
+        "name": "Бронежилет",
+        "icon": "B",
+        "color": "#0066ff"
+      },
+      {
+        "id": 6,
+        "name": "Дымовая",
+        "icon": "D",
+        "color": "#aaaaaa"
+      },
+      {
+        "id": 7,
+        "name": "Сковорода",
+        "icon": "P",
+        "color": "#ffcc00"
+      },
+      {
+        "id": 8,
+        "name": "Парашют",
+        "icon": "↑",
+        "color": "#ff00ff"
+      }
+    ],
+    "RELICS": [
+      {
+        "key": "chip",
+        "name": "ЧИП",
+        "ico": "i-chip",
+        "color": "#22d3ee"
+      },
+      {
+        "key": "key",
+        "name": "КЛЮЧ",
+        "ico": "i-key",
+        "color": "#a78bfa"
+      },
+      {
+        "key": "core",
+        "name": "ЯДРО",
+        "ico": "i-star",
+        "color": "#f472b6"
+      },
+      {
+        "key": "cell",
+        "name": "ЯЧЕЙКА",
+        "ico": "i-bolt",
+        "color": "#4ade80"
+      },
+      {
+        "key": "sign",
+        "name": "СИГНАТУРА",
+        "ico": "i-flag",
+        "color": "#fbbf24"
+      },
+      {
+        "key": "clover",
+        "name": "КЛЕВЕР",
+        "ico": "i-star",
+        "color": "#34d399"
+      }
+    ]
+  },
+  "scenarioCount": 40,
+  "scenarios": [
+    {
+      "id": "S01",
+      "desc": "одна монета",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S02",
+      "desc": "две монеты подряд",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#ff6600",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S03",
+      "desc": "три монеты подряд",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 3,
+          "relicCombo": 3,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "3",
+          "coinsHud": "3",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 2
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#ff6600",
+            "count": 12
+          },
+          {
+            "x": 1213.2,
+            "y": 606.8,
+            "color": "#f472b6",
+            "count": 20
+          },
+          {
+            "x": 1213.2,
+            "y": 606.8,
+            "color": "#00ffff",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S04",
+      "desc": "повторный сбор той же монеты — дубль не считается",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S05",
+      "desc": "реликвия id=1 после монеты",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 1613.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S06",
+      "desc": "две реликвии с id",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 1613.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 2013.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S07",
+      "desc": "реликвия без id — индекс по комбо",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S08",
+      "desc": "секрет увеличивает комбо и счётчик секретов",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 0,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "",
+          "secretsHud": "1/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S09",
+      "desc": "повторный сбор секрета игнорируется",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 0,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "",
+          "secretsHud": "1/1"
+        },
+        {
+          "label": "secret",
+          "coins": 0,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "",
+          "secretsHud": "1/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S10",
+      "desc": "смерть сбрасывает ритм-комбо, но не монеты",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "death",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 386.8,
+            "y": 611.2,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S11",
+      "desc": "resetPlayer сбрасывает монеты, комбо и секреты",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 2,
+          "relicCombo": 3,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "3",
+          "coinsHud": "2",
+          "secretsHud": "1/1"
+        },
+        {
+          "label": "reset",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "0",
+          "coinsHud": "0",
+          "secretsHud": "0/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "relic",
+            "arg": 2
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 1613.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 18
+          },
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S12",
+      "desc": "смерть не увеличивает очки",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "death",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 386.8,
+            "y": 611.2,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S13",
+      "desc": "PERFECT в такт: +2 очка, комбо 1",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S14",
+      "desc": "GOOD: +1 очко, комбо 1",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5.1",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 1,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S15",
+      "desc": "MISS: комбо 0, очки не меняются",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5.3",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S16",
+      "desc": "дебаунс: повтор в том же бите не считается",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4.05",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S17",
+      "desc": "два PERFECT подряд: очки 4, комбо 2",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S18",
+      "desc": "смешанная серия PERFECT/GOOD/MISS/PERFECT",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5.1",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 3,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6.3",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 3,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@7",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 5,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 7,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S19",
+      "desc": "комбо 4 → множитель x2",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 3,
+          "rhythmScore": 6,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@7",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 4,
+          "rhythmScore": 8,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 7,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S20",
+      "desc": "комбо 8 → множитель x3",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 3,
+          "rhythmScore": 6,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@7",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 4,
+          "rhythmScore": 8,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 7,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@8",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 5,
+          "rhythmScore": 10,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 8,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@9",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 6,
+          "rhythmScore": 12,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 9,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@10",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 7,
+          "rhythmScore": 14,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 10,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@11",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 8,
+          "rhythmScore": 16,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 11,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S21",
+      "desc": "комбо 12 → множитель x5",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 3,
+          "rhythmScore": 6,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@7",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 4,
+          "rhythmScore": 8,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 7,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@8",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 5,
+          "rhythmScore": 10,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 8,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@9",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 6,
+          "rhythmScore": 12,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 9,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@10",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 7,
+          "rhythmScore": 14,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 10,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@11",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 8,
+          "rhythmScore": 16,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 11,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@12",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 9,
+          "rhythmScore": 18,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 12,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@13",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 10,
+          "rhythmScore": 20,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 13,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@14",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 11,
+          "rhythmScore": 22,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 14,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@15",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 12,
+          "rhythmScore": 24,
+          "rhythmMult": 5,
+          "attempts": 0,
+          "lastScoredBeat": 15,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S22",
+      "desc": "resetRhythm сбрасывает комбо и очки, но не монеты",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "resetApi",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S23",
+      "desc": "смерть обнуляет ритм и множитель",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 3,
+          "rhythmScore": 6,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@7",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 4,
+          "rhythmScore": 8,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 7,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@8",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 5,
+          "rhythmScore": 10,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 8,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@9",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 6,
+          "rhythmScore": 12,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 9,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@10",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 7,
+          "rhythmScore": 14,
+          "rhythmMult": 2,
+          "attempts": 0,
+          "lastScoredBeat": 10,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@11",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 8,
+          "rhythmScore": 16,
+          "rhythmMult": 3,
+          "attempts": 0,
+          "lastScoredBeat": 11,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "death",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [],
+        "explode": [
+          {
+            "x": 0,
+            "y": 598,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S24",
+      "desc": "ритм после смерти начинается с нуля",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "death",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [],
+        "explode": [
+          {
+            "x": 0,
+            "y": 598,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S25",
+      "desc": "смерть при неrunning не меняет счёт",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "deathInactive",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [],
+        "explode": [
+          {
+            "x": 0,
+            "y": 598,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S26",
+      "desc": "артефакт монеты по artId",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "artifact",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": "",
+          "artifact": {
+            "id": 3,
+            "name": "Шлем 3 ур.",
+            "icon": "H",
+            "color": "#00ffff"
+          }
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S27",
+      "desc": "артефакт монеты по id без artId",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "artifact",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": "",
+          "artifact": {
+            "id": 5,
+            "name": "Бронежилет",
+            "icon": "B",
+            "color": "#0066ff"
+          }
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S28",
+      "desc": "артефакт с artId вне диапазона — по модулю",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "artifact",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": "",
+          "artifact": {
+            "id": 3,
+            "name": "Шлем 3 ур.",
+            "icon": "H",
+            "color": "#00ffff"
+          }
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S29",
+      "desc": "difficultyInfo: известный и неизвестный ключ",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "difficulty",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": "",
+          "difficulty": {
+            "key": "insane",
+            "name": "Insane",
+            "stars": 5
+          }
+        },
+        {
+          "label": "difficulty",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": "",
+          "difficulty": {
+            "key": "easy",
+            "name": "Easy",
+            "stars": 1
+          }
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S30",
+      "desc": "звёзды финиша: 1 попытка → 5 звёзд",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "finish",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "stars": "★★★★★",
+        "finishAttempts": 1
+      },
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S31",
+      "desc": "звёзды финиша: 2 попытки → 4 звезды",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "finish",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 2,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "stars": "★★★★☆",
+        "finishAttempts": 2
+      },
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S32",
+      "desc": "звёзды финиша: 6 попыток → минимум 1 звезда",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "finish",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 6,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "stars": "★☆☆☆☆",
+        "finishAttempts": 6
+      },
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S33",
+      "desc": "прогресс уровня: best — максимум, done — ИЛИ",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "record",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "record",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "result": {
+          "done": true,
+          "best": 100,
+          "attempts": 3
+        },
+        "progress": {
+          "done": true,
+          "best": 100,
+          "attempts": 3
+        }
+      },
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S34",
+      "desc": "полная серия: монеты+реликвии+ритм+смерть+сброс",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 3,
+          "relicCombo": 3,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "3",
+          "coinsHud": "3",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 3,
+          "relicCombo": 4,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "4",
+          "coinsHud": "3",
+          "secretsHud": "1/1"
+        },
+        {
+          "label": "rhythm@6",
+          "coins": 3,
+          "relicCombo": 4,
+          "rhythmCombo": 3,
+          "rhythmScore": 6,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 6,
+          "relicHud": "4",
+          "coinsHud": "3",
+          "secretsHud": "1/1"
+        },
+        {
+          "label": "death",
+          "coins": 3,
+          "relicCombo": 4,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "4",
+          "coinsHud": "3",
+          "secretsHud": "1/1"
+        },
+        {
+          "label": "reset",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "0",
+          "coinsHud": "0",
+          "secretsHud": "0/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 2
+          },
+          {
+            "name": "relic",
+            "arg": 3
+          },
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#ff6600",
+            "count": 12
+          },
+          {
+            "x": 1613.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 20
+          },
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          },
+          {
+            "x": 2386.8,
+            "y": 611.2,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S35",
+      "desc": "комбо растёт на монетах и секретах, но не на ритме",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@4",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 1,
+          "rhythmScore": 2,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 4,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "rhythm@5",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 2,
+          "relicCombo": 3,
+          "rhythmCombo": 2,
+          "rhythmScore": 4,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": 5,
+          "relicHud": "3",
+          "coinsHud": "2",
+          "secretsHud": "1/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 2
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#ff6600",
+            "count": 12
+          },
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S36",
+      "desc": "смерть не обнуляет relicCombo до рестарта",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "death",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 1,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#a78bfa",
+            "count": 18
+          },
+          {
+            "x": 813.2,
+            "y": 606.8,
+            "color": "#ff6600",
+            "count": 12
+          },
+          {
+            "x": 786.8,
+            "y": 611.2,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S37",
+      "desc": "уровень с баффом cell: смерть не увеличивает attempts",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "cellDeath",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "attemptsBefore": 0,
+        "cellLeft": 0
+      },
+      "events": {
+        "sfx": [
+          {
+            "name": "death"
+          }
+        ],
+        "pulse": [],
+        "explode": [
+          {
+            "x": 0,
+            "y": 598,
+            "color": "#ef4444",
+            "count": 35
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S38",
+      "desc": "уровень с баффом core: смерть поглощается",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coreDeath",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "coreLeft": 0,
+        "aliveAfter": true
+      },
+      "events": {
+        "sfx": [
+          {
+            "name": "mode"
+          }
+        ],
+        "pulse": [],
+        "explode": [
+          {
+            "x": 0,
+            "y": 598,
+            "color": "#f472b6",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    },
+    {
+      "id": "S39",
+      "desc": "прогон analyzeDifficulty на реальном LEVEL_DATA",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "analyzeReal",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        }
+      ],
+      "extras": {
+        "real": []
+      },
+      "events": {
+        "sfx": [],
+        "pulse": [],
+        "explode": [],
+        "status": []
+      }
+    },
+    {
+      "id": "S40",
+      "desc": "счётчики HUD после серии событий",
+      "trace": [
+        {
+          "label": "start",
+          "coins": 0,
+          "relicCombo": 0,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "",
+          "coinsHud": "",
+          "secretsHud": ""
+        },
+        {
+          "label": "coin",
+          "coins": 1,
+          "relicCombo": 1,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "1",
+          "coinsHud": "1",
+          "secretsHud": ""
+        },
+        {
+          "label": "relic",
+          "coins": 2,
+          "relicCombo": 2,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "2",
+          "coinsHud": "2",
+          "secretsHud": ""
+        },
+        {
+          "label": "secret",
+          "coins": 2,
+          "relicCombo": 3,
+          "rhythmCombo": 0,
+          "rhythmScore": 0,
+          "rhythmMult": 1,
+          "attempts": 0,
+          "lastScoredBeat": -1,
+          "relicHud": "3",
+          "coinsHud": "2",
+          "secretsHud": "1/1"
+        }
+      ],
+      "extras": {},
+      "events": {
+        "sfx": [
+          {
+            "name": "relic",
+            "arg": 0
+          },
+          {
+            "name": "artifact"
+          },
+          {
+            "name": "relic",
+            "arg": 1
+          },
+          {
+            "name": "relic",
+            "arg": 2
+          }
+        ],
+        "pulse": [
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          },
+          {
+            "name": "lead",
+            "beats": 4
+          }
+        ],
+        "explode": [
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 16
+          },
+          {
+            "x": 413.2,
+            "y": 606.8,
+            "color": "#00ff00",
+            "count": 12
+          },
+          {
+            "x": 1613.2,
+            "y": 606.8,
+            "color": "#22d3ee",
+            "count": 18
+          },
+          {
+            "x": 2413.2,
+            "y": 606.8,
+            "color": "#fbbf24",
+            "count": 18
+          }
+        ],
+        "status": []
+      }
+    }
+  ],
+  "difficultyCount": 14,
+  "difficulties": [
+    {
+      "id": "D01",
+      "desc": "пустой уровень — секций нет",
+      "bpm": 128,
+      "objects": [],
+      "speed": 426.6666666666667,
+      "sections": [],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D02",
+      "desc": "один шип — ok",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D03",
+      "desc": "шипы с зазором 0.5 — ok",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D04",
+      "desc": "шипы с зазором 0.25 — impossible",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D05",
+      "desc": "три шипа с зазором 0.25 — impossible",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        },
+        {
+          "type": "spike",
+          "beat": 4.5
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D06",
+      "desc": "small+spike плотно — impossible",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike_small",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D07",
+      "desc": "spike_small на расстоянии 0.5 — ok",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike_small",
+          "beat": 4
+        },
+        {
+          "type": "spike_small",
+          "beat": 4.5
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D08",
+      "desc": "блоки плотно — не анализируются",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "block",
+          "beat": 4
+        },
+        {
+          "type": "block",
+          "beat": 4.25
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D09",
+      "desc": "реализованный шип + выключенный — учитывается только первый",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25,
+          "implemented": false
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D10",
+      "desc": "шипы в разных тактах — две секции ok",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 8
+        },
+        {
+          "type": "spike",
+          "beat": 12
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        },
+        {
+          "section": [
+            7.68,
+            10.24
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        },
+        {
+          "section": [
+            10.24,
+            12.8
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D11",
+      "desc": "плотная пара + одиночный шип — mixed",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        },
+        {
+          "type": "spike",
+          "beat": 8
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        },
+        {
+          "section": [
+            7.68,
+            10.24
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D12",
+      "desc": "BPM 200 — границы секций сдвигаются",
+      "bpm": 200,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        }
+      ],
+      "speed": 666.6666666666666,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D13",
+      "desc": "BPM 80 — границы секций сдвигаются",
+      "bpm": 80,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 4
+        },
+        {
+          "type": "spike",
+          "beat": 4.25
+        }
+      ],
+      "speed": 266.6666666666667,
+      "sections": [
+        {
+          "section": [
+            2.56,
+            5.12
+          ],
+          "verdict": "impossible",
+          "reason": "шипы без зазора — приземление невозможно",
+          "suggestedBeat": 4.5,
+          "survived": 0
+        }
+      ],
+      "tuningReportEqual": true
+    },
+    {
+      "id": "D14",
+      "desc": "шип на бите 0.1 — первая секция",
+      "bpm": 128,
+      "objects": [
+        {
+          "type": "spike",
+          "beat": 0.1
+        }
+      ],
+      "speed": 426.6666666666667,
+      "sections": [
+        {
+          "section": [
+            0,
+            2.56
+          ],
+          "verdict": "ok",
+          "reason": "",
+          "suggestedBeat": null,
+          "survived": 10
+        }
+      ],
+      "tuningReportEqual": true
+    }
+  ]
+}

@@ -169,6 +169,31 @@ class KubikGame(
     /** `#facc15` — цвет монеты и батута (палитра `pc`, `06-physics.js:122`). */
     private val COIN_COLOR = floatArrayOf(0xfa / 255f, 0xcc / 255f, 0x15 / 255f)
 
+    /**
+     * `relicCombo` из `02-dom-state.js:153` — счётчик собранного подряд.
+     *
+     * Счётчик растёт и от монет, и от реликвий (и от секретов) — это странность
+     * оригинала, но именно от него зависит и номер реликвии, и размер взрыва.
+     * Сбрасывается только полным рестартом (`resetPlayer`), не респавном.
+     */
+    private var relicCombo: Int = 0
+
+    /** `player.slowUntil` / `player.slowCharged` из оригинала: `sign` замедляет на 2 с. */
+    private var slowUntil: Double = 0.0
+    private var slowCharged: Boolean = false
+
+    /** `ARTIFACTS` из `02-dom-state.js:240-249`: цвета артефактов для монет. */
+    private val ARTIFACT_COLORS: List<FloatArray> = listOf(
+        floatArrayOf(0.0f, 1.0f, 0.0f),      // 1 AWP        #00ff00
+        floatArrayOf(1.0f, 0.4f, 0.0f),      // 2 AK-47      #ff6600
+        floatArrayOf(0.0f, 1.0f, 1.0f),      // 3 Шлем       #00ffff
+        floatArrayOf(1.0f, 0.0f, 0.0f),      // 4 Аптечка    #ff0000
+        floatArrayOf(0.0f, 0.4f, 1.0f),      // 5 Бронежилет #0066ff
+        floatArrayOf(0.667f, 0.667f, 0.667f),// 6 Дымовая    #aaaaaa
+        floatArrayOf(1.0f, 0.8f, 0.0f),      // 7 Сковорода  #ffcc00
+        floatArrayOf(1.0f, 0.0f, 1.0f),      // 8 Парашют    #ff00ff
+    )
+
     /** `#cbd5e1` — пыль при посадке (`06-physics.js:516`). */
     private val DUST_COLOR = floatArrayOf(0xcb / 255f, 0xd5 / 255f, 0xe1 / 255f)
 
@@ -693,6 +718,20 @@ class KubikGame(
 
         particles.update(dt.toFloat())
 
+        // Замедление от реликвии `sign` — преамбула `updatePlayerPhysics`
+        // (06-physics.js:133-135): пока slowUntil не истёк, гравитация умножается
+        // на 0.4, а заряд тратится один раз, с вспышкой в полосе баффов.
+        val slowActive = slowUntil != 0.0 && gameTime < slowUntil
+        if (slowActive && slowCharged) {
+            // `useBuff('sign')` из 02-dom-state.js:265-271: тратим один заряд и мигаем карточкой
+            if (buffs.has("sign")) {
+                buffs = buffs.copy(sign = buffs.sign - 1)
+                BuffBar.onSpent(buffFlashes, "sign", gameTime)
+            }
+            slowCharged = false
+        }
+        player = player.copy(slowActive = slowActive)
+
         player = PhysicsCore.step(player, hold = holding, dt = dt, ceiling = CEILING)
 
         // Склон под игроком — как в оригинале: сразу после шага физики, до столкновений
@@ -797,27 +836,40 @@ class KubikGame(
         player = rings.player
         world = rings.world
 
+        // Сбор предметов — дословный порт ветки `coin || relic` из `06-physics.js:442-470`.
+        //
+        // Было раздвоение путей: правила relicCombo/индекса реликвии/sign→slow жили
+        // в `ChipCoyote.checkCollisions`, а игра собирала предметы через
+        // `Collision.pickups` и теряла их. Тесты были зелёные, механика — нет.
         for (p in Collision.pickups(player, world, collected, removed)) {
             collected += p.uid
             when (p.type) {
-                "coin" -> {
+                "coin", "relic" -> {
                     coins++
-                    sfx.play("coin")
-                    // 14 частиц цветом монеты — как в оригинале (`06-physics.js:464`)
-                    particles.burst(
-                        player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
-                        count = 14, color = COIN_COLOR,
-                    )
-                }
-                // Реликвия даёт заряд по своему номеру. Порядок RELICS в оригинале:
-                // chip, key, core, cell, sign, clover — и индекс считается по модулю 6.
-                "relic" -> {
-                    buffs = buffs.grant(relicKey(p))
+                    // реликвийный счётчик растёт от любой находки, включая монету
+                    relicCombo++
+                    // `music.pulseLayer('lead', 4)` — слой музыки, пока не подключён
+                    val idx = relicIndex(p.id, relicCombo)
+                    val info = BuffBar.RELICS[idx]
+                    if (p.type == "relic") {
+                        buffs = buffs.grant(info.key)
+                        // СТРАННОСТЬ ОРИГИНАЛА: `sign` ещё и замедляет игру на 2 с
+                        if (info.key == "sign") {
+                            slowUntil = gameTime + 2.0
+                            slowCharged = true
+                        }
+                    }
+                    val cx = player.x.toFloat() + UNIT / 2f
+                    val cy = player.y.toFloat() + player.h.toFloat() / 2f
                     sfx.play("relic")
-                    particles.burst(
-                        player.x.toFloat() + UNIT / 2f, player.y.toFloat() + player.h.toFloat() / 2f,
-                        count = 14, color = COIN_COLOR,
-                    )
+                    // `explode(..., info.color, 14 + relicCombo * 2)` — размер зависит от комбо
+                    particles.burst(cx, cy, count = 14 + relicCombo * 2, color = rgbF(info.color))
+                    shakeAmp = maxOf(shakeAmp, (3.0 + minOf(6.0, relicCombo.toDouble())).toFloat())
+                    if (p.type == "coin") {
+                        // D2: монета красится цветом артефакта и играет своё арпеджио
+                        sfx.play("artifact")
+                        particles.burst(cx, cy, count = 12, color = artifactColor(p))
+                    }
                 }
                 else -> Unit   // secret: засчитываем, но звук и монета — отдельная механика
             }
@@ -867,6 +919,11 @@ class KubikGame(
         collected.clear()
         removed.clear()
         coins = 0
+        // relicCombo и замедление от sign — часть забега, а не уровня:
+        // в оригинале их обнуляет resetPlayer() при рестарте и respawn.
+        relicCombo = 0
+        slowUntil = 0.0
+        slowCharged = false
         bestX = 0.0
         passed = false
         finishPending = false
@@ -883,11 +940,46 @@ class KubikGame(
      * `RELICS[((rIdx % 6) + 6) % 6]`. Модуль нужен и для отрицательных, и для
      * больших номеров — эталон проверяет `id = 9` → core.
      */
-    private fun relicKey(obj: WorldObject): String {
-        val id = (obj.id as? Number)?.toDouble() ?: 1.0
-        val idx = ((id - 1.0).toInt() % RELIC_COUNT + RELIC_COUNT) % RELIC_COUNT
-        return RELIC_ORDER[idx]
+    /**
+     * `rIdx = (obj.id == null ? relicCombo - 1 : obj.id - 1)`, затем по модулю 6
+     * (`06-physics.js:449`, `02-dom-state.js:257`).
+     *
+     * Ключевое: во всех четырёх уровнях реликвия создаётся БЕЗ `id`, поэтому номер
+     * берётся из счётчика находок. Раньше здесь подставлялась единица — и каждая
+     * реликвия давала `chip`, а key/core/cell/sign/clover не выпадали никогда.
+     */
+    private fun relicIndex(id: Any?, combo: Int): Int {
+        val n = when (val v = id) {
+            null -> combo.toDouble() - 1.0
+            is Number -> v.toDouble() - 1.0
+            is String -> (v.toDoubleOrNull() ?: 1.0) - 1.0
+            else -> combo.toDouble() - 1.0
+        }
+        val size = BuffBar.RELICS.size
+        return ((n.toInt() % size) + size) % size
     }
+
+    /** `objectArtifact(obj)` + `artifactInfo(id)` из `03-fx.js:250-256`. */
+    private fun artifactColor(obj: WorldObject): FloatArray {
+        val artId = when (val v = obj.artId) {
+            is Number -> v.toInt()
+            else -> null
+        }
+        val id = when (val v = obj.id) {
+            is Number -> v.toInt()
+            else -> 1
+        }
+        val n = if (artId != null && artId != 0) artId else ((id - 1) % ARTIFACT_COLORS.size) + 1
+        val i = (((n - 1) % ARTIFACT_COLORS.size) + ARTIFACT_COLORS.size) % ARTIFACT_COLORS.size
+        return ARTIFACT_COLORS[i]
+    }
+
+    /** 0xRRGGBB из палитры реликвий в float-массив для частиц. */
+    private fun rgbF(c: Int): FloatArray = floatArrayOf(
+        ((c shr 16) and 0xFF) / 255f,
+        ((c shr 8) and 0xFF) / 255f,
+        (c and 0xFF) / 255f,
+    )
 
     /**
      * Попало ли нажатие в кнопку паузы. Координаты libGDX: `screenY` считается

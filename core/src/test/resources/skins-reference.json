@@ -1,0 +1,4547 @@
+{
+  "meta": {
+    "description": "Эталон скинов и цветов игрока Kubik, снятый прогоном настоящего кода через node:vm",
+    "node": "v24.23.0",
+    "method": "skins-original.js → vm.runInContext(буквальный текст исходников)",
+    "note": "выбор скина живёт в 05-input.js, а не в 14-menu.js; пункт меню — в 00-shell/body.html",
+    "source": {
+      "srcDir": "/home/agent/.openclaw/workspace/GD/gd-core/src",
+      "files": [
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/05-input/05-input.js",
+          "sha256": "f0a691115a9db4a98b8fe1bc724c85a032ad249f3fc695d59e6d10eb64086f2a",
+          "bytes": 15789
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/07-render/07-render.js",
+          "sha256": "77004fb7c557791fd4ceb882166868a5095c2b94d34844d6b2dc65efaa5df025",
+          "bytes": 82136
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/03-fx/03-fx.js",
+          "sha256": "d27901e261c1ae8fc25483bf569d9bb0d97253c38c9a350962589f12024754a5",
+          "bytes": 56929
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/02-dom-state/02-dom-state.js",
+          "sha256": "d105ae054df535076f0a19c86444baaa1db03890ac46fbedfe9dc11a5ab473e2",
+          "bytes": 23266
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/07a-atlas/07d-heroes.js",
+          "sha256": "ebcebfa3c55a397df285cc938da22c5f2838179a79b9ecf732cc1a3cd38b3220",
+          "bytes": 58602
+        },
+        {
+          "path": "/home/agent/.openclaw/workspace/GD/gd-core/src/07a-atlas/07a-atlas.js",
+          "sha256": "afe96104c427e0bf4fbf93d3ee81410807a1e21f8f2b258740fea85be4dfccbf",
+          "bytes": 33005
+        }
+      ],
+      "config": {
+        "BPM": 128,
+        "pixelsPerBeat": 200,
+        "playerSize": 44
+      },
+      "extracted": {
+        "05-input.js": [
+          "SKINS",
+          "playerSkin",
+          "localStorage 'gd_skin'",
+          "skinSel change"
+        ],
+        "07-render.js": [
+          "MODE_COLORS",
+          "playerColor",
+          "drawCubeCyber",
+          "drawShipCyber",
+          "drawCubeDragon",
+          "drawShipDragon",
+          "drawCubeRacer",
+          "drawShipRacer",
+          "SKIN_DRAW"
+        ],
+        "03-fx.js": [
+          "LOCATION_PRESETS",
+          "DEFAULT_LOCATION",
+          "getLocationForBeat",
+          "getLocationForX"
+        ],
+        "02-dom-state.js": [
+          "CONFIG.BPM",
+          "CONFIG.pixelsPerBeat",
+          "CONFIG.playerSize"
+        ]
+      }
+    }
+  },
+  "constants": {
+    "skins": [
+      "cyber",
+      "dragon",
+      "racer"
+    ],
+    "storageKey": "gd_skin",
+    "defaultSkin": "cyber",
+    "heroSkinsKey": "gd_hero_skins",
+    "heroCartoonKey": "gd_hero_cartoon",
+    "locationPresets": "ПУСТЫНЯ",
+    "playerSize": 44,
+    "pixelsPerBeat": 200,
+    "BPM": 128,
+    "skinDrawModes": [
+      "cube",
+      "ship"
+    ],
+    "robotUsesCubeSkin": true,
+    "swingUsesShipPath": true
+  },
+  "scenarios": [
+    {
+      "id": "S-CY-C",
+      "group": "скины",
+      "name": "cyber + cube: неоновый кибер, обводка 2",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "S-CY-S",
+      "group": "скины",
+      "name": "cyber + ship: ракета с обводкой 2 и пламенем",
+      "input": {
+        "x": 0,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "S-DR-C",
+      "group": "скины",
+      "name": "dragon + cube: сетка 9 треугольников, обводка 1",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        }
+      }
+    },
+    {
+      "id": "S-DR-S",
+      "group": "скины",
+      "name": "dragon + ship: дракон, обводка 2",
+      "input": {
+        "x": 0,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        }
+      }
+    },
+    {
+      "id": "S-RC-C",
+      "group": "скины",
+      "name": "racer + cube: белый куб, оранжевая полоса, обводка 2",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "S-RC-S",
+      "group": "скины",
+      "name": "racer + ship: ракета рейсера, обводка 2",
+      "input": {
+        "x": 0,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "M-CY-RB",
+      "group": "режимы",
+      "name": "cyber + robot: скин куба + глаза и антенна",
+      "input": {
+        "x": 0,
+        "mode": "robot",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "M-DR-RB",
+      "group": "режимы",
+      "name": "dragon + robot: скин куба + глаза и антенна",
+      "input": {
+        "x": 0,
+        "mode": "robot",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        }
+      }
+    },
+    {
+      "id": "M-RC-RB",
+      "group": "режимы",
+      "name": "racer + robot: скин куба + глаза и антенна",
+      "input": {
+        "x": 0,
+        "mode": "robot",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "M-CY-SW",
+      "group": "режимы",
+      "name": "cyber + swing: drawShipPath, цвет магента, без обводки",
+      "input": {
+        "x": 0,
+        "mode": "swing",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "M-DR-SW",
+      "group": "режимы",
+      "name": "dragon + swing: скин не влияет, drawShipPath",
+      "input": {
+        "x": 0,
+        "mode": "swing",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        }
+      }
+    },
+    {
+      "id": "M-CY-BL",
+      "group": "режимы",
+      "name": "cyber + ball: жёлтый шар, скин не влияет",
+      "input": {
+        "x": 0,
+        "mode": "ball",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "M-RC-UF",
+      "group": "режимы",
+      "name": "racer + ufo: тарелка, скин не влияет",
+      "input": {
+        "x": 0,
+        "mode": "ufo",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "M-RC-WV",
+      "group": "режимы",
+      "name": "racer + wave: стрелка, скин не влияет",
+      "input": {
+        "x": 0,
+        "mode": "wave",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "M-CY-SP",
+      "group": "режимы",
+      "name": "cyber + spider: паук, скин не влияет",
+      "input": {
+        "x": 0,
+        "mode": "spider",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "L-DES-CY",
+      "group": "локации",
+      "name": "ПУСТЫНЯ + cyber: hero-скин, палитра #f59e0b",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-FOR-CY",
+      "group": "локации",
+      "name": "ЛЕС + cyber: hero-скин, палитра #22c55e",
+      "input": {
+        "x": 400,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-FAC-DR",
+      "group": "локации",
+      "name": "ЗАВОД + dragon: hero-скин, палитра #94a3b8",
+      "input": {
+        "x": 800,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-SCH-RC",
+      "group": "локации",
+      "name": "ШКОЛА + racer: hero-скин, палитра #f472b6",
+      "input": {
+        "x": 1200,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-FOR-SH",
+      "group": "локации",
+      "name": "ЛЕС + ship + cyber: hero-скин ракеты по локации",
+      "input": {
+        "x": 400,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-DES-NOHERO",
+      "group": "локации",
+      "name": "ПУСТЫНЯ + hero выключен: процедурный cyber",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-SCH-NOHERO",
+      "group": "локации",
+      "name": "ШКОЛА + hero выключен: цвет режимный, не локационный",
+      "input": {
+        "x": 1200,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "locs": [
+          {
+            "name": "ПУСТЫНЯ",
+            "skyTop": "#3a2a1a",
+            "skyBottom": "#6b4f2a",
+            "groundColor": "#8a6a3a",
+            "accent": "#e8c9a0",
+            "fromBeat": 0
+          },
+          {
+            "name": "ЛЕС",
+            "skyTop": "#0f1a12",
+            "skyBottom": "#1e3320",
+            "groundColor": "#2d4024",
+            "accent": "#7fa650",
+            "fromBeat": 2
+          },
+          {
+            "name": "ЗАВОД",
+            "skyTop": "#0d1b2a",
+            "skyBottom": "#16304a",
+            "groundColor": "#263d33",
+            "accent": "#5fa8d3",
+            "fromBeat": 4
+          },
+          {
+            "name": "ШКОЛА",
+            "skyTop": "#1a1526",
+            "skyBottom": "#2c2340",
+            "groundColor": "#3a3046",
+            "accent": "#b58cff",
+            "fromBeat": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "L-LOC-DEFAULT",
+      "group": "локации",
+      "name": "без fromBeat в пресетах → все x дают ПУСТЫНЮ",
+      "input": {
+        "x": 1200,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "P-LOAD-CY",
+      "group": "сохранение",
+      "name": "gd_skin=cyber загружается при старте",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        }
+      }
+    },
+    {
+      "id": "P-LOAD-DR",
+      "group": "сохранение",
+      "name": "gd_skin=dragon загружается при старте",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        }
+      }
+    },
+    {
+      "id": "P-LOAD-RC",
+      "group": "сохранение",
+      "name": "gd_skin=racer загружается при старте",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        }
+      }
+    },
+    {
+      "id": "P-SAVE-UI-DR",
+      "group": "сохранение",
+      "name": "change в селекторе → dragon записан в gd_skin",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "changeTo": "dragon"
+      }
+    },
+    {
+      "id": "P-SAVE-UI-RC",
+      "group": "сохранение",
+      "name": "change в селекторе → racer записан в gd_skin",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "changeTo": "racer"
+      }
+    },
+    {
+      "id": "P-SAVE-UI-CY",
+      "group": "сохранение",
+      "name": "change в селекторе → cyber записан в gd_skin",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "changeTo": "cyber"
+      }
+    },
+    {
+      "id": "P-PERSIST",
+      "group": "сохранение",
+      "name": "сохранённый дракон переживает новый запуск (два прогона)",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "changeTo": "dragon",
+        "secondRun": {
+          "storage": {}
+        }
+      }
+    },
+    {
+      "id": "D-NOKEY",
+      "group": "битые ключи",
+      "name": "ключа нет → cyber по умолчанию, setItem не вызывается",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        }
+      }
+    },
+    {
+      "id": "D-EMPTY",
+      "group": "битые ключи",
+      "name": "gd_skin=\"\" → cyber по умолчанию",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": ""
+        }
+      }
+    },
+    {
+      "id": "D-BOGUS",
+      "group": "битые ключи",
+      "name": "gd_skin=\"bogus\" → cyber по умолчанию",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "bogus"
+        }
+      }
+    },
+    {
+      "id": "D-UPPER",
+      "group": "битые ключи",
+      "name": "gd_skin=\"CYBER\" → cyber (регистр важен, нет совпадения)",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "CYBER"
+        }
+      }
+    },
+    {
+      "id": "D-WHITESPACE",
+      "group": "битые ключи",
+      "name": "gd_skin=\" cyber\" → cyber (пробел не обрезается)",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": " cyber"
+        }
+      }
+    },
+    {
+      "id": "D-CHANGE-BOGUS",
+      "group": "битые ключи",
+      "name": "change на \"hacker\": скин и gd_skin не меняются",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "changeTo": "hacker"
+      }
+    },
+    {
+      "id": "C-ONFLY-DR",
+      "group": "смена на ходу",
+      "name": "во время забега cyber → dragon, color остаётся режимным",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "changeTo": "dragon"
+      }
+    },
+    {
+      "id": "C-ONFLY-RC",
+      "group": "смена на ходу",
+      "name": "во время забега dragon → racer, обводка меняется сразу",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "changeTo": "racer"
+      }
+    },
+    {
+      "id": "C-FORCE-BOGUS",
+      "group": "смена на ходу",
+      "name": "playerSkin=\"bogus\" в памяти → SKIN_DRAW.fallback = cyber",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "forceSkin": "bogus"
+      }
+    },
+    {
+      "id": "C-FORCE-EMPTY",
+      "group": "смена на ходу",
+      "name": "playerSkin=\"\" в памяти → fallback cyber",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "forceSkin": ""
+      }
+    },
+    {
+      "id": "C-FORCE-DR",
+      "group": "смена на ходу",
+      "name": "playerSkin=\"dragon\" без записи в localStorage",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "forceSkin": "dragon"
+      }
+    },
+    {
+      "id": "F-TRAIL",
+      "group": "трейл",
+      "name": "trail из 3 точек: сегменты + искры, цвет по режиму",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "trail": [
+          {
+            "x": 0,
+            "y": 200,
+            "r": 0,
+            "life": 1,
+            "mode": "cube"
+          },
+          {
+            "x": -10,
+            "y": 200,
+            "r": 0,
+            "life": 0.7,
+            "mode": "cube"
+          },
+          {
+            "x": -20,
+            "y": 200,
+            "r": 0,
+            "life": 0.4,
+            "mode": "cube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-SNAKE",
+      "group": "трейл",
+      "name": "ship + snakeTrail: змей магентой, цвет не от скина",
+      "input": {
+        "x": 0,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "snakeTrail": [
+          {
+            "x": 0,
+            "y": 200,
+            "life": 1
+          },
+          {
+            "x": -10,
+            "y": 200,
+            "life": 0.6
+          },
+          {
+            "x": -20,
+            "y": 200,
+            "life": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-BEAT",
+      "group": "трейл",
+      "name": "beatPulse=1: искры и пламя меняют размер/прозрачность",
+      "input": {
+        "x": 0,
+        "mode": "ship",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "beatPulse": 1,
+        "trail": [
+          {
+            "x": 0,
+            "y": 200,
+            "r": 0,
+            "life": 1,
+            "mode": "ship"
+          },
+          {
+            "x": -10,
+            "y": 200,
+            "r": 0,
+            "life": 0.5,
+            "mode": "ship"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-DUAL",
+      "group": "трейл",
+      "name": "dual: вторая иконка #f472b6, скин не влияет",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "dual": true
+      }
+    },
+    {
+      "id": "F-NOCLIP",
+      "group": "трейл",
+      "name": "alive=false → drawPlayer ничего не рисует",
+      "input": {
+        "x": 0,
+        "mode": "cube",
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "alive": false
+      }
+    }
+  ],
+  "expected": [
+    {
+      "id": "S-CY-C",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "S-CY-S",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#111",
+          "#ff00ff",
+          "#ff8c00"
+        ],
+        "opsCount": 50,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "S-DR-C",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "S-DR-S",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0a2a4a",
+          "#ff00ff",
+          "#ff8c00",
+          "#fff"
+        ],
+        "opsCount": 60,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "S-RC-C",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "S-RC-S",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#f0f",
+          "#ff6600",
+          "#ff8c00",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 51,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-CY-RB",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#f55",
+        "colorAfter": "#f55",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#111",
+          "#f0f0f0",
+          "#f55",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 48,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-DR-RB",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#f55",
+        "colorAfter": "#f55",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#111",
+          "#f55",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 85,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-RC-RB",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#f55",
+        "colorAfter": "#f55",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#111",
+          "#f55",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 35,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-CY-SW",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#ff0",
+        "colorAfter": "#ff0",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [],
+        "colorsUsed": [
+          "#f0f",
+          "#ff0"
+        ],
+        "opsCount": 14,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-DR-SW",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#ff0",
+        "colorAfter": "#ff0",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [],
+        "colorsUsed": [
+          "#f0f",
+          "#ff0"
+        ],
+        "opsCount": 14,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-CY-BL",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#ff0",
+        "colorAfter": "#ff0",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2,
+          1
+        ],
+        "colorsUsed": [
+          "#000",
+          "#ff0"
+        ],
+        "opsCount": 21,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-RC-UF",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#f80",
+        "colorAfter": "#f80",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [],
+        "colorsUsed": [
+          "#111",
+          "#f80",
+          "#fff"
+        ],
+        "opsCount": 25,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-RC-WV",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#ff0",
+        "colorAfter": "#ff0",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#000",
+          "#ff0"
+        ],
+        "opsCount": 17,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "M-CY-SP",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#f55",
+        "colorAfter": "#f55",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "colorsUsed": [
+          "#111",
+          "#f55"
+        ],
+        "opsCount": 37,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-DES-CY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-FOR-CY",
+      "expected": {
+        "locationName": "ЛЕС",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-FAC-DR",
+      "expected": {
+        "locationName": "ЗАВОД",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-SCH-RC",
+      "expected": {
+        "locationName": "ШКОЛА",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-FOR-SH",
+      "expected": {
+        "locationName": "ЛЕС",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#111",
+          "#ff00ff",
+          "#ff8c00"
+        ],
+        "opsCount": 50,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-DES-NOHERO",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-SCH-NOHERO",
+      "expected": {
+        "locationName": "ШКОЛА",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "L-LOC-DEFAULT",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-LOAD-CY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-LOAD-DR",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-LOAD-RC",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-SAVE-UI-DR",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-SAVE-UI-RC",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-SAVE-UI-CY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "P-PERSIST",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": {
+          "skinAfter": "dragon",
+          "storage": {
+            "gd_hero_skins": "off",
+            "gd_hero_cartoon": "off",
+            "gd_skin": "dragon"
+          },
+          "storageEvents": [
+            {
+              "op": "getItem",
+              "key": "gd_hero_cartoon",
+              "value": "off"
+            },
+            {
+              "op": "getItem",
+              "key": "gd_atlas_skins",
+              "value": null
+            },
+            {
+              "op": "getItem",
+              "key": "gd_hero_skins",
+              "value": "off"
+            },
+            {
+              "op": "getItem",
+              "key": "gd_skin",
+              "value": "dragon"
+            }
+          ],
+          "drawError": null
+        }
+      }
+    },
+    {
+      "id": "D-NOKEY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": null
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "D-EMPTY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": ""
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": ""
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "D-BOGUS",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "bogus"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "bogus"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "D-UPPER",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "CYBER"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "CYBER"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "D-WHITESPACE",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": " cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": " cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "D-CHANGE-BOGUS",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "C-ONFLY-DR",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "C-ONFLY-RC",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#0ff",
+          "#111",
+          "#ff6600",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 30,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          },
+          {
+            "op": "setItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "C-FORCE-BOGUS",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "bogus",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": null
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "C-FORCE-EMPTY",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 43,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": null
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "C-FORCE-DR",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 80,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": null
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "F-TRAIL",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1.0666666666666667,
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#0ff",
+          "#111",
+          "#f0f0f0",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 101,
+        "trailSegments": 3,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "F-SNAKE",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1.1999999999999997,
+          1.1999999999999997,
+          2
+        ],
+        "colorsUsed": [
+          "#f0f",
+          "#ff00ff",
+          "#ff6600",
+          "#ff66ff",
+          "#ff8c00",
+          "#ffcc00",
+          "#fff"
+        ],
+        "opsCount": 106,
+        "trailSegments": 0,
+        "snakeSegments": 3,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "F-BEAT",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "cyber",
+        "skinAfter": "cyber",
+        "colorBefore": "#f0f",
+        "colorAfter": "#f0f",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          2
+        ],
+        "colorsUsed": [
+          "#00ff88",
+          "#00ffff",
+          "#111",
+          "#f0f",
+          "#ff00ff",
+          "#ff8c00"
+        ],
+        "opsCount": 104,
+        "trailSegments": 2,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "cyber"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "cyber"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "F-DUAL",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "dragon",
+        "skinAfter": "dragon",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colorsUsed": [
+          "#00ffff",
+          "#0ff",
+          "#f472b6",
+          "#ff00ff",
+          "#fff"
+        ],
+        "opsCount": 91,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "dragon"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "dragon"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    },
+    {
+      "id": "F-NOCLIP",
+      "expected": {
+        "locationName": "ПУСТЫНЯ",
+        "skinBefore": "racer",
+        "skinAfter": "racer",
+        "colorBefore": "#0ff",
+        "colorAfter": "#0ff",
+        "availableSkins": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "skinDrawKeys": [
+          "cyber",
+          "dragon",
+          "racer"
+        ],
+        "modeColors": {
+          "cube": "#0ff",
+          "ship": "#f0f",
+          "ball": "#ff0",
+          "ufo": "#f80",
+          "wave": "#ff0",
+          "robot": "#f55",
+          "spider": "#f55",
+          "swing": "#ff0"
+        },
+        "heroDrawn": false,
+        "strokeWidths": [],
+        "colorsUsed": [],
+        "opsCount": 0,
+        "trailSegments": 0,
+        "snakeSegments": 0,
+        "storage": {
+          "gd_hero_skins": "off",
+          "gd_hero_cartoon": "off",
+          "gd_skin": "racer"
+        },
+        "storageEvents": [
+          {
+            "op": "getItem",
+            "key": "gd_hero_cartoon",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_atlas_skins",
+            "value": null
+          },
+          {
+            "op": "getItem",
+            "key": "gd_hero_skins",
+            "value": "off"
+          },
+          {
+            "op": "getItem",
+            "key": "gd_skin",
+            "value": "racer"
+          }
+        ],
+        "drawError": null,
+        "secondRun": null
+      }
+    }
+  ]
+}
