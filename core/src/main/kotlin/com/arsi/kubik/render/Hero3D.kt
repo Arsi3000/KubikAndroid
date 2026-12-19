@@ -172,6 +172,7 @@ class Hero3D {
         worldY: Float,
         size: Float,
         rotation: Float,
+        clearDepth: Boolean = true,
     ) {
         if (!isReady) return
 
@@ -199,8 +200,12 @@ class Hero3D {
         val gl = Gdx.gl
         // Кадр сцены рисуется без теста глубины, поэтому в буфере глубины лежит
         // мусор от прошлого кадра. Чистим перед героем, иначе он «проваливается».
-        gl.glDepthMask(true)
-        gl.glClear(GL20.GL_DEPTH_BUFFER_BIT)
+        // Несколько моделей в одном кадре (галерея) чистят буфер один раз, до первой:
+        // иначе каждая следующая стирала бы нарисованные до неё.
+        if (clearDepth) {
+            gl.glDepthMask(true)
+            gl.glClear(GL20.GL_DEPTH_BUFFER_BIT)
+        }
         gl.glEnable(GL20.GL_DEPTH_TEST)
         gl.glDepthFunc(GL20.GL_LEQUAL)
         gl.glDepthMask(true)

@@ -58,6 +58,12 @@ import com.arsi.kubik.render.Particles
 import com.arsi.kubik.render.GhostDraw
 import com.arsi.kubik.render.Hero3D
 import com.arsi.kubik.render.Hero3DModels
+import com.arsi.kubik.render.HeroModel
+import com.arsi.kubik.ui.Align
+import com.arsi.kubik.ui.CreditsScreen
+import com.arsi.kubik.ui.GalleryScreen
+import com.arsi.kubik.ui.ModelShowcase
+import com.arsi.kubik.ui.SkinSelect
 import com.arsi.kubik.render.SkinDraw
 import com.arsi.kubik.render.Skins
 import com.arsi.kubik.game.Ghost
@@ -287,6 +293,19 @@ class KubikGame(
 
     /** Ключи, которые уже пытались загрузить: битый файл не должен читаться каждый кадр. */
     private val heroFilesTried = HashSet<String>()
+
+    /** Открыт экран «Авторы» (лицензии). Перекрывает меню, но не забег. */
+    private var creditsOpen = false
+
+    /** Открыта галерея 3D-моделей. */
+    private var galleryOpen = false
+
+    /** Кнопки меню снизу слева: «АВТОРЫ» и «ГАЛЕРЕЯ» (x, y, w, h). */
+    private var menuCreditsRect = FloatArray(4)
+    private var menuGalleryRect = FloatArray(4)
+
+    /** Время с открытия меню — по нему крутится витрина и меняются модели. */
+    private var showcaseTime = 0.0
 
     /** Цвет призрака: `#a78bfa` из эталона (`07-render.js:902`). */
     private val GHOST_COLOR: Int = GhostDraw.DEFAULT_COLOR
@@ -538,6 +557,17 @@ class KubikGame(
     private fun ensureHero3D(): Hero3D? {
         if (!hero3dEnabled) return null
         val meta = Hero3DModels.forMode(player.mode) ?: return null
+        return meshFor(meta)
+    }
+
+    /**
+     * Поднять модель по её описанию — одна и та же для героя, витрины и галереи.
+     *
+     * Кэш по ключу: в галерее четыре модели рисуются одним кадром, читать
+     * по 200 КБ с диска на каждый кадр нельзя.
+     */
+    private fun meshFor(meta: HeroModel): Hero3D? {
+        if (!hero3dEnabled) return null
         heroMeshes[meta.key]?.let { return if (it.isReady) it else null }
         if (!heroFilesTried.add(meta.key)) return null
         val mesh = Hero3D()
@@ -673,6 +703,13 @@ class KubikGame(
         tapX = System.getProperty("kubik.tapx")?.toIntOrNull() ?: -1
         // -Dkubik.hero3d=0 — плоский герой вместо 3D (откат и сравнение кадров).
         hero3dEnabled = System.getProperty("kubik.hero3d") != "0"
+        // -Dkubik.credits=1 и -Dkubik.gallery=1 открывают экраны сразу: на съёмке
+        // нажимать кнопки некому.
+        creditsOpen = System.getProperty("kubik.credits") == "1"
+        galleryOpen = System.getProperty("kubik.gallery") == "1"
+        // -Dkubik.showcase=N ставит витрину на N-й секунде: так на снимок попадает
+        // нужная модель, а не та, что успела выпасть по времени.
+        System.getProperty("kubik.showcase")?.toDoubleOrNull()?.let { showcaseTime = it }
         // -Dkubik.skin=dragon|racer — надеть скин на стенде: выбор скина без пальца не сделать.
         System.getProperty("kubik.skin")?.let { skinKey = Skins.validate(it) }
         // -Dkubik.ghost=1 — подложить фиктивную запись призрака: так проверяется
@@ -875,6 +912,12 @@ class KubikGame(
         // из копий героя с прошлых кадров — проверено снимком.
         renderer.draw(instances, camera, w, h, staticCount)
 
+        // 3D-содержимое интерфейса: витрина в меню, карточки галереи. Рисуется
+        // здесь же, до HUD, потому что HUD — это SpriteBatch и он должен лечь
+        // поверх всего трёхмерного.
+        drawDim(w, h)
+        drawUi3D(w, h)
+
         // 3D-герой — поверх сцены, тем же кадром. Камера внутри повторяет
         // «слабую перспективу» сцены, поэтому герой стоит в мире, а не парит.
         if (use3D) {
@@ -889,6 +932,12 @@ class KubikGame(
                 size = meta.size,
                 rotation = player.rotation.toFloat(),
             )
+        }
+
+        // Часы витрины: идут, только пока видно меню, — модель не «телепортируется»
+        // в момент открытия, а начинает вращаться с начала.
+        if (state.phase == GameState.Phase.MENU && !selectOpen && !creditsOpen && !galleryOpen) {
+            showcaseTime += Gdx.graphics.deltaTime.toDouble()
         }
 
         frames++
@@ -923,6 +972,93 @@ class KubikGame(
             )
             Gdx.app.exit()
         }
+    }
+
+    /**
+     * Затемнение под экранами интерфейса.
+     *
+     * Рисуется в render(), ДО трёхмерного прохода: иначе плашка ложится поверх
+     * моделей витрины и галереи, и они выглядят выцветшими. Без затемнения
+     * заголовок лежит прямо на блоках уровня и читается через силу — у блоков
+     * и букв близкая яркость.
+     */
+    private fun drawDim(w: Float, h: Float) {
+        val dim = when {
+            creditsOpen || galleryOpen -> 0.90f
+            state.phase == GameState.Phase.PLAYING -> 0f
+            state.phase == GameState.Phase.DEAD -> 0.45f
+            else -> 0.62f
+        }
+        if (dim <= 0f) return
+        batch.begin()
+        batch.setColor(0.03f, 0.05f, 0.09f, dim)
+        batch.draw(white, 0f, 0f, w, h)
+        batch.setColor(Color.WHITE)
+        batch.end()
+    }
+
+    /**
+     * Трёхмерная часть интерфейса: витрина моделей в меню и превью в галерее.
+     *
+     * Ставим модель по центру нужного прямоугольника. Экранная точка (sx, sy)
+     * получается из мировой как `(world - cam) + center`, поэтому камера,
+     * при которой модель встанет в центр рамки: `cam = world - (frame - center)`.
+     * При world = (0, 0) это просто `-(frame - center)`.
+     */
+    private fun drawUi3D(w: Float, h: Float) {
+        if (creditsOpen) return
+        if (galleryOpen) {
+            // Сетка карточек: в каждой — своя модель, повёрнутая «в камеру».
+            val cards = GalleryScreen.layout(w, h)
+            if (cards.isEmpty()) return
+            var first = true
+            for (card in cards) {
+                val meta = Hero3DModels.byKey(card.key) ?: continue
+                val mesh = meshFor(meta) ?: continue
+                val cx = card.rect.x + card.rect.width / 2f
+                val cy = card.rect.y + card.rect.height / 2f
+                val sz = card.rect.width * 0.62f
+                mesh.draw(
+                    camX = -(cx - w / 2f),
+                    camY = -(cy - h / 2f),
+                    resW = w,
+                    resH = h,
+                    worldX = 0f,
+                    // draw() считает worldY НИЗОМ модели, а нам нужен её центр
+                    // в центре карточки: поднимаем на половину высоты вниз.
+                    worldY = -sz * mesh.height * 0.5f,
+                    size = sz,
+                    // Поворот 0: при запекании модели уже развёрнуты «лицом»
+                    // к камере (у куба yaw 90°, у кролика и паука 180°).
+                    rotation = 0f,
+                    // буфер глубины чистим один раз: иначе каждая следующая карточка
+                    // стирала бы уже нарисованные
+                    clearDepth = first,
+                )
+                first = false
+            }
+            return
+        }
+        if (selectOpen) return
+        if (state.phase != GameState.Phase.MENU) return
+        if (!ModelShowcase.visible(w)) return
+        val slot = ModelShowcase.current(showcaseTime) ?: return
+        val meta = Hero3DModels.byKey(slot.key) ?: return
+        val mesh = meshFor(meta) ?: return
+        val frame = ModelShowcase.frameRect(w, h)
+        val cx = frame.x + frame.width / 2f
+        val cy = frame.y + frame.height / 2f
+        val sz = ModelShowcase.modelSize(w, h)
+        mesh.draw(
+            camX = -(cx - w / 2f),
+            camY = -(cy - h / 2f),
+            resW = w,
+            resH = h,
+            worldX = 0f,
+            worldY = -sz * mesh.height * 0.5f,
+            size = sz,
+            rotation = ModelShowcase.spin(showcaseTime).toFloat(),
+        )
     }
 
     /**
@@ -1379,6 +1515,28 @@ class KubikGame(
      * Тап и пробел равнозначны; у пробела координаты (-1,-1) — он жмёт «главную» кнопку.
      */
     private fun onUiPress(x: Int, y: Int) {
+        val wNow = Gdx.graphics.width.toFloat()
+        val hNow = Gdx.graphics.height.toFloat()
+        if (creditsOpen) {
+            // Пробел и тап по кнопке — назад. Тап мимо кнопки экран не закрывает:
+            // иначе лицензию, которую читают, закрывает случайное касание.
+            if (x < 0 || CreditsScreen.isCloseTap(wNow, hNow, x.toFloat(), y.toFloat())) {
+                creditsOpen = false
+            }
+            return
+        }
+        if (galleryOpen) {
+            if (x < 0 || GalleryScreen.closeRect(wNow, hNow).contains(x.toFloat(), y.toFloat(), 16f)) {
+                galleryOpen = false
+                return
+            }
+            val key = GalleryScreen.tap(wNow, hNow, x.toFloat(), y.toFloat())
+            if (key != null) {
+                GalleryScreen.select(key)
+                Gdx.app.log("Kubik", "галерея: выбрана модель $key")
+            }
+            return
+        }
         if (selectOpen) {
             selectTap(x, y)
             return
@@ -1389,6 +1547,16 @@ class KubikGame(
         }
         when (state.phase) {
             GameState.Phase.MENU -> {
+                // кнопки лицензий и галереи проверяются первыми: они внизу,
+                // и промах по ним не должен запускать забег
+                if (inside(menuCreditsRect, x, y)) {
+                    creditsOpen = true
+                    return
+                }
+                if (inside(menuGalleryRect, x, y)) {
+                    galleryOpen = true
+                    return
+                }
                 // кнопка «УРОВНИ» левее и выше кнопки «НАЧАТЬ» — проверяем её первой,
                 // иначе тап по ней начинал бы забег
                 if (inside(menuLevelsRect, x, y)) {
@@ -1480,21 +1648,22 @@ class KubikGame(
         val calls = renderer.drawCalls + 1   // +1: SpriteBatch с текстом
         batch.begin()
 
-        // Затемнение под экранами. Без него заголовок лежит на блоках и читается
-        // через силу: у блоков и букв близкая яркость.
-        val dim = when (state.phase) {
-            GameState.Phase.PLAYING -> 0f
-            GameState.Phase.DEAD -> 0.45f
-            else -> 0.62f
-        }
-        if (dim > 0f) {
-            batch.setColor(0.03f, 0.05f, 0.09f, dim)
-            batch.draw(white, 0f, 0f, w, h)
-            batch.setColor(Color.WHITE)
-        }
+        // Затемнение уже нарисовано в render() — ДО трёхмерного прохода.
+        // Здесь его рисовать нельзя: полупрозрачная плашка легла бы поверх
+        // моделей витрины и галереи, и они выглядели бы выцветшими.
 
         if (selectOpen) {
             screenSelect(w, h)
+            batch.end()
+            return
+        }
+        if (creditsOpen) {
+            screenCredits(w, h)
+            batch.end()
+            return
+        }
+        if (galleryOpen) {
+            screenGallery(w, h)
             batch.end()
             return
         }
@@ -1712,6 +1881,45 @@ class KubikGame(
         batch.draw(white, lx, ly, lw, lh)
         batch.setColor(Color.WHITE)
         centerIn(font, "УРОВНИ", lx, lw, ly + lh * 0.62f, Color(0.86f, 0.90f, 0.96f, 1f))
+        // Кнопки «АВТОРЫ» и «ГАЛЕРЕЯ» — внизу слева, подальше от «НАЧАТЬ».
+        // Лицензия CC-BY требует, чтобы экран авторов был доступен из игры,
+        // а не только в документации.
+        val sb = 44f
+        menuCreditsRect = floatArrayOf(16f, 16f, 150f, sb)
+        menuGalleryRect = floatArrayOf(174f, 16f, 150f, sb)
+        for ((rect, label) in listOf(menuCreditsRect to "АВТОРЫ", menuGalleryRect to "ГАЛЕРЕЯ")) {
+            batch.setColor(0.13f, 0.17f, 0.24f, 0.92f)
+            batch.draw(white, rect[0], rect[1], rect[2], rect[3])
+            batch.setColor(Color.WHITE)
+            centerIn(font, label, rect[0], rect[2], rect[1] + rect[3] * 0.62f, Color(0.86f, 0.90f, 0.96f, 1f))
+        }
+
+        // Витрина: рамка, вращающаяся модель (её рисует drawUi3D) и подпись.
+        // На узком экране витрины нет — там меню занимает всё место.
+        if (ModelShowcase.visible(w)) {
+            val frame = ModelShowcase.frameRect(w, h)
+            // Только рамка, без заливки: заливка рисуется в HUD, то есть ПОСЛЕ
+            // трёхмерного прохода, и полупрозрачный прямоугольник ложился поверх
+            // модели — она выглядела выцветшей (видно на первом снимке).
+            batch.setColor(1f, 0.69f, 0.18f, 0.45f)
+            val bt = 2f
+            batch.draw(white, frame.x, frame.y, frame.width, bt)
+            batch.draw(white, frame.x, frame.y + frame.height - bt, frame.width, bt)
+            batch.draw(white, frame.x, frame.y, bt, frame.height)
+            batch.draw(white, frame.x + frame.width - bt, frame.y, bt, frame.height)
+            batch.setColor(Color.WHITE)
+            val cap = ModelShowcase.captionRect(w, h)
+            val slot = ModelShowcase.current(showcaseTime)
+            if (slot != null) {
+                // Подпись проявляется вместе с моделью: смена модели не «прыгает».
+                val a = ModelShowcase.crossfade(showcaseTime).toFloat()
+                font.setColor(0.92f, 0.94f, 0.99f, 0.35f + 0.65f * a)
+                val layout = GlyphLayout(font, slot.caption)
+                font.draw(batch, slot.caption, cap.x + (cap.width - layout.width) / 2f, cap.y + 20f)
+                font.setColor(Color.WHITE)
+            }
+        }
+
         centered(midFont, "нажмите, чтобы начать", w, h * 0.52f)
         centered(font, "${meta.diff} · попыток ${state.attempts}", w, h * 0.44f)
         // кнопка: не только текст, у неё есть рамка и заливка, иначе непонятно, куда жать
@@ -1737,6 +1945,114 @@ class KubikGame(
         // Две вертикальные полоски: рисовать иконку нечем, а «||» шрифт знает.
         // Центруем ВНУТРИ кнопки, а не по экрану — иначе полоски улетают в середину.
         centerIn(midFont, "||", x, s, y + s * 0.60f, Color(0.86f, 0.90f, 0.96f, 1f))
+    }
+
+    /**
+     * Экран «Авторы»: лицензии моделей и движка.
+     *
+     * Тексты и геометрию считает [CreditsScreen]; здесь только рисование.
+     * Размеры шрифтов подобраны под телефон: заголовок крупным, строки — обычным,
+     * ссылки (Kind.LINK и Kind.CREDIT с «http») — приглушённо-жёлтым.
+     */
+    private fun screenCredits(w: Float, h: Float) {
+        for (row in CreditsScreen.rows(w, h)) {
+            val f = when (row.kind) {
+                CreditsScreen.Kind.TITLE -> bigFont
+                CreditsScreen.Kind.SECTION -> midFont
+                else -> font
+            }
+            val color = when (row.kind) {
+                CreditsScreen.Kind.TITLE -> Color(1f, 0.69f, 0.18f, 1f)
+                CreditsScreen.Kind.SECTION -> Color(0.72f, 0.78f, 0.88f, 1f)
+                CreditsScreen.Kind.HINT -> Color(0.65f, 0.70f, 0.80f, 0.85f)
+                else -> Color(0.88f, 0.91f, 0.96f, 1f)
+            }
+            // Длинные адреса моделей шире экрана: ссылка на Sketchfab одна занимает
+            // почти всю строку и уезжала за правый край. Режем строку по ширине
+            // с многоточием — полный адрес всё равно не нажать, а лицензия
+            // и автор читаются целиком.
+            val room = w - row.x - row.x
+            val text = fitText(f, row.text, room)
+            val layout = GlyphLayout(f, text)
+            val x = when (row.align) {
+                Align.LEFT -> row.x
+                Align.CENTER -> row.x - layout.width / 2f
+                Align.RIGHT -> row.x - layout.width
+            }
+            f.setColor(color)
+            f.draw(batch, text, x, row.y)
+            f.setColor(Color.WHITE)
+        }
+        drawBackButton(CreditsScreen.closeRect(w, h))
+    }
+
+    /**
+     * Обрезать строку по ширине с многоточием.
+     *
+     * Перебор с конца: строки короткие (до 100 символов), а шрифт один,
+     * поэтому дешевле отрезать и мерить, чем считать по глифам.
+     */
+    private fun fitText(f: com.badlogic.gdx.graphics.g2d.BitmapFont, text: String, maxWidth: Float): String {
+        if (maxWidth <= 0f) return text
+        if (GlyphLayout(f, text).width <= maxWidth) return text
+        var n = text.length
+        while (n > 1) {
+            n--
+            val cut = text.substring(0, n) + "…"
+            if (GlyphLayout(f, cut).width <= maxWidth) return cut
+        }
+        return "…"
+    }
+
+    /** Кнопка «Назад» — одинаковая на экране авторов и в галерее. */
+    private fun drawBackButton(rect: SkinSelect.Rect) {
+        batch.setColor(0.13f, 0.17f, 0.24f, 0.95f)
+        batch.draw(white, rect.x, rect.y, rect.width, rect.height)
+        batch.setColor(Color.WHITE)
+        centerIn(font, "НАЗАД", rect.x, rect.width, rect.y + rect.height * 0.62f, Color(0.86f, 0.90f, 0.96f, 1f))
+    }
+
+    /**
+     * Галерея 3D-моделей: карточки с превью (сами модели рисует [drawUi3D])
+     * и подпись выбранной. Закрашиваем только фон карточек и рамку выбора —
+     * иначе SpriteBatch закроет то, что уже нарисовано трёхмерным проходом.
+     */
+    private fun screenGallery(w: Float, h: Float) {
+        val t = GalleryScreen.title(w, h)
+        val layout = GlyphLayout(midFont, t.text)
+        midFont.draw(batch, t.text, t.x - layout.width / 2f, t.y)
+        for (card in GalleryScreen.layout(w, h)) {
+            // Рамка, а не заливка: карточки лежат под трёхмерным проходом, и любая
+            // полупрозрачная плашка в HUD закрыла бы модель.
+            val sel = card.selected
+            batch.setColor(
+                if (sel) 1f else 0.45f,
+                if (sel) 0.69f else 0.52f,
+                if (sel) 0.18f else 0.62f,
+                if (sel) 1f else 0.5f,
+            )
+            val t = if (sel) 4f else 2f
+            val r = card.rect
+            batch.draw(white, r.x, r.y, r.width, t)
+            batch.draw(white, r.x, r.y + r.height - t, r.width, t)
+            batch.draw(white, r.x, r.y, t, r.height)
+            batch.draw(white, r.x + r.width - t, r.y, t, r.height)
+            batch.setColor(Color.WHITE)
+            val label = card.title
+            val lw = GlyphLayout(font, label)
+            font.setColor(0.88f, 0.91f, 0.96f, 1f)
+            font.draw(batch, label, card.rect.x + (card.rect.width - lw.width) / 2f, card.rect.y - 10f)
+            font.setColor(Color.WHITE)
+        }
+        val slot = GalleryScreen.selectedSlot()
+        if (slot != null) {
+            val line = "${slot.title} — ${slot.credit}"
+            val lw = GlyphLayout(font, line)
+            font.setColor(0.72f, 0.78f, 0.88f, 1f)
+            font.draw(batch, line, (w - lw.width) / 2f, 60f)
+            font.setColor(Color.WHITE)
+        }
+        drawBackButton(GalleryScreen.closeRect(w, h))
     }
 
     /**
