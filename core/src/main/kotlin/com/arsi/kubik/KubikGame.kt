@@ -42,6 +42,9 @@ import com.arsi.kubik.physics.PlayerMode
 import com.arsi.kubik.physics.PlayerState
 import com.arsi.kubik.physics.GravityZones
 import com.arsi.kubik.physics.Triggers
+import com.arsi.kubik.game.Score
+import com.arsi.kubik.game.Secrets
+import com.arsi.kubik.ui.Hud
 import com.arsi.kubik.physics.Orbs
 import com.arsi.kubik.physics.Portals
 import com.arsi.kubik.render.Brick
@@ -233,6 +236,12 @@ class KubikGame(
     private var deaths = 0
     private var coins = 0
     private val collected = HashSet<Long>()
+
+    /**
+     * Секреты уровня. Счётчик нужен и для HUD («Секреты 1/3»), и для прогресса.
+     * Создаётся заново на каждом забеге — как `collectedSecrets` в оригинале.
+     */
+    private var secrets = Secrets(totalSecrets = 0)
     /** Снятые объекты (враг под прыжком) — их больше не проверяем */
     private val removed = HashSet<Long>()
     /** Множитель скорости от dash-пада (в оригинале это speedState.mul) */
@@ -521,6 +530,9 @@ class KubikGame(
             val n = pair.substringAfter(':', "1").trim().toIntOrNull() ?: 1
             repeat(n) { buffs = buffs.grant(name) }
         }
+        // -Dkubik.uinone=1 — скрыть экран выбора уровней: нужно, чтобы увидеть
+        // HUD в забеге на съёмке кадра (на телефоне экран закрывается тапом).
+        if (System.getProperty("kubik.uinone") == "1") selectOpen = false
         // -Dkubik.tutorial=1 — показать подсказку новичка
         if (System.getProperty("kubik.tutorial") == "1") {
             repeat(2) { tutorial.onDeath(0.0) }
@@ -658,6 +670,8 @@ class KubikGame(
             fpsTimer = 0f
         }
 
+        // Слой интерфейса: меню, пауза, HUD, экран финиша. Вызывается ПОСЛЕ
+        // отрисовки сцены и ДО снятия кадра — иначе на снимке не было бы надписей.
         drawHud(w, h)
 
         if (capturePath != null && Gdx.graphics.frameId >= captureFrame) {
@@ -938,7 +952,21 @@ class KubikGame(
                         particles.burst(cx, cy, count = 12, color = artifactColor(p))
                     }
                 }
-                else -> Unit   // secret: засчитываем, но звук и монета — отдельная механика
+                "secret" -> {
+                    // `06-physics.js:474-482`: секрет не даёт монеты, но даёт комбо,
+                    // звук реликвии, взрыв и обновление HUD «собрано/всего».
+                    val sec = secrets.collect(p.uid, player.beat)
+                    if (sec.isNew) {
+                        relicCombo = sec.relicCombo
+                        sec.sfx?.let { sfx.play(it) }
+                        val cx = player.x.toFloat() + UNIT / 2f
+                        val cy = player.y.toFloat() + player.h.toFloat() / 2f
+                        val col = sec.effectColor?.let { hexF(it) } ?: rgbF(0xfbbf24)
+                        particles.burst(cx, cy, count = sec.particleCount, color = col)
+                        shakeAmp = maxOf(shakeAmp, sec.shake.toFloat())
+                    }
+                }
+                else -> Unit
             }
         }
 
@@ -1042,6 +1070,12 @@ class KubikGame(
     }
 
     /** 0xRRGGBB из палитры реликвий в float-массив для частиц. */
+    /** `"#rrggbb"` из оригиналов → нормализованный цвет для частиц. */
+    private fun hexF(hex: String): FloatArray {
+        val v = hex.removePrefix("#").toIntOrNull(16) ?: 0xfbbf24
+        return rgbF(v)
+    }
+
     private fun rgbF(c: Int): FloatArray = floatArrayOf(
         ((c shr 16) and 0xFF) / 255f,
         ((c shr 8) and 0xFF) / 255f,
@@ -1198,6 +1232,7 @@ class KubikGame(
             }
             GameState.Phase.PLAYING -> {
                 pauseButton(w, h)
+                drawGameHud(w, h)
                 // Подсказка новичку: внизу, чтобы не мешать смотреть на уровень
                 tutorial.hint?.let { centered(midFont, it, w, h * 0.16f) }
                 buffBar(w)
@@ -1213,6 +1248,31 @@ class KubikGame(
             font.draw(batch, "RENDER FAILED: ${renderer.initError}", 20f, h - 20f)
         }
         batch.end()
+    }
+
+    /**
+     * Внутриигровой HUD: прогресс, попытки, реликвии, комбо, секреты.
+     *
+     * До этого в забеге не было видно ни одной цифры — только в отладочной строке
+     * и на экране финиша. В оригинале `body.html:62-64` держит их на экране всегда.
+     * Раскладку считает `ui/Hud.kt` (там же и тесты), здесь только рисование.
+     */
+    private fun drawGameHud(w: Float, h: Float) {
+        val hud = Score.Hud(
+            relic = relicCombo.toString(),
+            coins = coins.toString(),
+            secrets = secrets.text(),
+        )
+        val levelLength = currentBeats() * PIXELS_PER_BEAT
+        val percent = player.x / levelLength * 100.0
+        for (item in Hud.layout(w, h, hud, state.attempts, percent)) {
+            // тень на пиксель вниз: цифры читаются и на светлом небе, и на тёмном фоне
+            val color = font.color
+            font.color = com.badlogic.gdx.graphics.Color(0f, 0f, 0f, 0.55f)
+            font.draw(batch, item.text, item.x, item.y - 2f)
+            font.color = color
+            font.draw(batch, item.text, item.x, item.y)
+        }
     }
 
     /**
