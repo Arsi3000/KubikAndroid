@@ -26,17 +26,25 @@ class MeshFileTest {
 
     private val tolerance = 1e-3f
 
+    /**
+     * Найти файл модели.
+     *
+     * Идём ВВЕРХ от рабочего каталога теста: Gradle запускает тесты из каталога
+     * модуля (`core`), а `assets-src` лежит в корне проекта. Раньше здесь были
+     * прописаны абсолютные пути сервера сборки, и локально тест проходил,
+     * а на CI падал — «файл модели не найден» на всех четырёх моделях.
+     */
     private fun model(name: String): ByteArray {
-        val relative = "assets-src/models/$name.kmesh"
-        val candidates = listOfNotNull(
-            File(relative),                                   // корень проекта
-            File(System.getProperty("user.dir"), relative),   // явный cwd
-            File("/home/agent/kubik", relative),              // основной checkout
-            File("/home/agent/kubik-rel", relative),          // checkout с ассетами
-        )
-        val file = candidates.firstOrNull { it.isFile }
-            ?: fail("Не найден файл модели $name.kmesh. Искали: ${candidates.joinToString { it.path }}")
-        return file.readBytes()
+        val relative = File("assets-src" + File.separator + "models", "$name.kmesh")
+        val tried = mutableListOf<String>()
+        var dir: File? = File(System.getProperty("user.dir")).absoluteFile
+        while (dir != null) {
+            val candidate = File(dir, relative.path)
+            tried.add(candidate.path)
+            if (candidate.isFile) return candidate.readBytes()
+            dir = dir.parentFile
+        }
+        fail("Не найден файл модели $name.kmesh. Искали: ${tried.joinToString { it }}")
     }
 
     /** Загрузить модель и проверить базовые инварианты геометрии. */
