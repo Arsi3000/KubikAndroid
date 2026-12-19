@@ -39,8 +39,8 @@ android {
         applicationId = "com.arsi.kubik"
         minSdk = 26            // Android 8.0
         targetSdk = 34
-        versionCode = 17
-        versionName = "0.9.7"
+        versionCode = 18
+        versionName = "0.9.8"
         // Только arm: телефоны и arm-эмуляторы. x86 не нужен.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }

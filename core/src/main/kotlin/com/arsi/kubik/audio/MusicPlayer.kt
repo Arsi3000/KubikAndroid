@@ -23,10 +23,34 @@ class MusicPlayer {
          * чтобы модуль не тянул за собой синтез ради одной константы.
          */
         const val MUSIC_LOOP_SECONDS: Double = 52.5
+
+        /** Длительность лупа для любого BPM: `224 × 30 / BPM` (см. `TempoGrid`). */
+        fun loopSeconds(bpm: Double): Double =
+            MusicSynth.loopSeconds(if (bpm > 0.0) bpm else MusicSynth.DEFAULT_BPM)
     }
 
     private var music: Music? = null
     private var loaded = false
+
+    /** BPM, под который синтезирован текущий трек. Смена темпа пересобирает файл. */
+    private var loadedBpm: Double = MusicSynth.DEFAULT_BPM
+
+    /**
+     * Подготовить трек под BPM уровня. Разные темпы — разные файлы:
+     * `music/loop-128.wav`, `music/loop-104.wav`. Синтез одного лупа — доли секунды,
+     * но повторно его делать незачем: файл ложится на диск и живёт между запусками.
+     */
+    fun prepare(bpm: Double) {
+        val target = if (bpm > 0.0) bpm else MusicSynth.DEFAULT_BPM
+        if (loaded && target == loadedBpm) return
+        dispose()
+        loadedBpm = target
+        loaded = true
+        music = load(target)
+    }
+
+    /** Текущий темп трека — нужен часам бита и `seekTo`. */
+    fun bpm(): Double = loadedBpm
 
     /** Громкость 0..1. Ноль — пауза вместо проигрывания. */
     /**
@@ -49,7 +73,7 @@ class MusicPlayer {
     fun start() {
         if (!loaded) {
             loaded = true
-            music = load()
+            music = load(loadedBpm)
         }
         val m = music ?: return
         runCatching {
@@ -106,7 +130,7 @@ class MusicPlayer {
         val m = music ?: return
         if (bpm <= 0.0) return
         val seconds = beat * 60.0 / bpm
-        val loop = seconds % MUSIC_LOOP_SECONDS
+        val loop = seconds % loopSeconds(bpm)
         runCatching { m.setPosition(loop.toFloat()) }
             .onFailure { Gdx.app.error("Kubik", "не удалось встать на позицию: ${it.message}") }
     }
@@ -118,13 +142,15 @@ class MusicPlayer {
         isPlaying = false
     }
 
-    private fun load(): Music? = try {
+    private fun load(bpm: Double): Music? = try {
         val dir: FileHandle = Gdx.files.local("music")
         dir.mkdirs()
-        val file = dir.child("loop.wav")
+        // В имени темпа — округлённое целое: 104.0 и 104 дают один файл.
+        val tag = Math.round(if (bpm > 0.0) bpm else MusicSynth.DEFAULT_BPM).toString()
+        val file = dir.child("loop-$tag.wav")
         if (!file.exists()) {
             // синтез лупа занимает доли секунды, зато потом играет обычный Music
-            file.writeBytes(WavWriter.wavFrom(MusicSynth.renderLoop()), false)
+            file.writeBytes(WavWriter.wavFrom(MusicSynth.renderLoop(bpm = bpm)), false)
         }
         Gdx.audio.newMusic(file)
     } catch (e: Throwable) {

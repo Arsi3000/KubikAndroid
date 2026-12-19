@@ -128,6 +128,9 @@ class KubikGame(
     private var shakeAmp = 0f
 
     private var staticCount = 0
+
+    /** Карта видимости, с которой собрана статика уровня: нужна, чтобы заметить toggle. */
+    private var builtWithVisible: Map<Long, Boolean> = emptyMap()
     private var staticBricks: List<Brick> = emptyList()
 
     private var player = PlayerState(mode = PlayerMode.CUBE)
@@ -433,13 +436,23 @@ class KubikGame(
         // Палитра локации: каждый уровень получает своё небо и землю — пустыня тёплая,
         // лес зелёный, завод синий, школа фиолетовая. До этого все четыре были синие.
         palette = level.locations.firstOrNull()?.let { Palette.of(it) } ?: Palette.DEFAULT
+
+        // Темп уровня. В оригинале у каждого свои BPM (112/104/144/124), и от него
+        // зависят сразу трое: часы забега (длина лупа), музыка (синтез и `seekTo`)
+        // и сам GameState (`fromBeat = pausedElapsed * bpm / 60`).
+        val levelBpm = meta.bpm.toDouble()
+        state.bpm = levelBpm
+        clock.loopSeconds = MusicPlayer.loopSeconds(levelBpm)
+        music.prepare(levelBpm)
+
         buildStaticScene()
         respawn()
         state.loadLevel()
 
         Gdx.app.log(
             "Kubik",
-            "уровень ${meta.id} (${meta.name}), seed=${meta.seed}, ${meta.beats} бит: " +
+            "уровень ${meta.id} (${meta.name}), seed=${meta.seed}, ${meta.beats} бит, " +
+                "${meta.bpm} BPM (луп ${"%.1f".format(clock.loopSeconds)} с): " +
                 "объектов ${world.size}, блоков ${staticCount}, " +
                 "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}"
         )
@@ -477,12 +490,17 @@ class KubikGame(
 
     private fun buildStaticScene() {
         val trackEnd = LevelScene.trackEnd(world, fallback = 12800f)
+        // Скрытые триггером объекты не рисуются: в оригинале отрисовка пропускает
+        // `obj.visible === false`. Раньше статика собиралась один раз и toggle
+        // не был виден на экране — блок переставал сталкиваться, но оставался.
+        val shown = collidingWorld()
         staticBricks = buildList {
             addAll(DemoScene.background(trackEnd.toDouble(), palette))
             addAll(DemoScene.groundMass(trackEnd.toDouble() + 600.0, palette))
             addAll(LevelScene.floorBricks(-800f, trackEnd + 400f, UNIT, palette = palette))
-            addAll(LevelScene.bricks(world))
+            addAll(LevelScene.bricks(shown))
         }
+        builtWithVisible = visibleState
         instances.clear()
         val added = instances.addAll(staticBricks)
         staticCount = instances.count
@@ -538,7 +556,7 @@ class KubikGame(
             music.resume()
             // музыка встаёт ровно на тот бит, с которого продолжается забег:
             // иначе после паузы удары на экране расходятся со звуком
-            music.seekTo(state.startBeat, PhysicsConfig.BPM)
+            music.seekTo(state.startBeat, music.bpm())
             // часы продолжаются с того же бита, что и музыка: иначе после паузы
             // они решат, что трек «прыгнул», и уйдут на отсчёт по кадрам
             clock.resync(music.position(), state.pausedElapsed)
@@ -847,6 +865,11 @@ class KubikGame(
         // visible: объект без `visible` toggle делает НЕВИДИМЫМ (undefined → false),
         // поэтому в карту попадает именно значение из Result, а не догадка.
         visibleState = trg.visible
+        // Видимость поменялась — пересобрать статику, иначе скрытый блок останется
+        // на экране, а показанный не появится. Пересбор дорогой (тысячи инстансов),
+        // поэтому только по факту изменения, а не каждый кадр.
+        if (visibleState != builtWithVisible) buildStaticScene()
+
         if (trg.newlyFired.isNotEmpty()) {
             // Статус-строка оригинала (`showStatus`); звуков у триггеров нет,
             // поэтому sfx из событий здесь не проигрываем.

@@ -88,7 +88,15 @@ class LevelSetTest {
         val лес = LevelSet.generate(1)
         assertEquals(1, лес.locations.size, "локация у уровня одна")
         assertEquals("ЛЕС", лес.locations[0].name)
-        assertEquals(128, лес.bpm)
+        // BPM — родной у каждого уровня, как в оригинале: 112 / 104 / 144 / 124.
+        // Раньше стояло 128 у всех: синтез не умел другой темп, и музыка
+        // разъезжалась с уровнем. Это исправлено, эталон — music-tempos-reference.json.
+        assertEquals(104, лес.bpm)
+    }
+
+    @Test
+    fun `уровни идут на своих BPM оригинала`() {
+        assertEquals(listOf(112, 104, 144, 124), LevelSet.LEVELS.map { it.bpm })
     }
 
     @Test

@@ -57,9 +57,8 @@ object MusicSynth {
      */
     const val LOOP_EIGHTHS: Int = 224
 
-    private const val BPM: Double = 128.0
-    private const val BEAT: Double = 60.0 / BPM
-    private const val EIGHTH: Double = BEAT / 2.0
+    /** BPM по умолчанию — `Number(bpm) || 128` из оригинала. */
+    const val DEFAULT_BPM: Double = 128.0
 
     /** Ноты баса: `[55, 55, 65.41, 73.42]` из `bass()`. */
     private val BASS_NOTES = doubleArrayOf(55.0, 55.0, 65.41, 73.42)
@@ -126,15 +125,19 @@ object MusicSynth {
      *
      * @param seed сид шума: фиксированный по умолчанию, чтобы результат был повторяем
      */
-    fun renderLoop(seed: Int = 0x5EED): DoubleArray {
-        val n = kotlin.math.round(LOOP_EIGHTHS * EIGHTH * SAMPLE_RATE).toInt()
+    fun renderLoop(seed: Int = 0x5EED, bpm: Double = DEFAULT_BPM): DoubleArray {
+        // Длительность восьмой зависит от темпа: 30 / BPM (01-music.js:247,418).
+        // Раньше здесь стояла константа от 128, и уровень на 104 BPM играл бы
+        // музыку быстрее себя: удар на экране расходился со звуком.
+        val eighthSec = TempoGrid.eighthSec(if (bpm > 0.0) bpm else DEFAULT_BPM)
+        val n = kotlin.math.round(LOOP_EIGHTHS * eighthSec * SAMPLE_RATE).toInt()
         val out = DoubleArray(n)
         val rng = Rng(seed)
 
         // инструменты пишутся в общий буфер; смещение — номер восьмой
         for (eighth in 0 until LOOP_EIGHTHS) {
             val pos = eighth % 16
-            val at = (eighth * EIGHTH * SAMPLE_RATE).toInt()
+            val at = (eighth * eighthSec * SAMPLE_RATE).toInt()
             if (pos % 2 == 0) kick(out, at)
             if (pos == 4 || pos == 12) snare(out, at, rng)
             hihat(out, at, if (pos % 2 == 0) 0.22 else 0.1, rng)
@@ -239,5 +242,6 @@ object MusicSynth {
     }
 
     /** Длительность лупа в секундах — для проверки и для HUD. */
-    fun loopSeconds(): Double = LOOP_EIGHTHS * EIGHTH
+    fun loopSeconds(bpm: Double = DEFAULT_BPM): Double =
+        TempoGrid.loopSeconds(if (bpm > 0.0) bpm else DEFAULT_BPM)
 }

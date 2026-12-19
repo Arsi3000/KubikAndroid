@@ -45,10 +45,10 @@ object LevelSet {
      * длина и сид — из `levelProfile` (`12-levels.js:59-62`).
      */
     val LEVELS: List<LevelMeta> = listOf(
-        LevelMeta("dust", "ПУСТЫНЯ", "разминка", "Легко", loc = 0, bpm = 128, beats = 150, seed = 1301, density = 1.00),
-        LevelMeta("pochinki", "ЛЕС", "плотнее", "Средне", loc = 1, bpm = 128, beats = 178, seed = 2207, density = 1.15),
-        LevelMeta("military", "ЗАВОД", "жёстко", "Сложно", loc = 2, bpm = 128, beats = 175, seed = 3313, density = 1.30),
-        LevelMeta("school", "ШКОЛА", "финал", "Босс", loc = 3, bpm = 128, beats = 185, seed = 4429, density = 1.45),
+        LevelMeta("dust", "ПУСТЫНЯ", "разминка", "Легко", loc = 0, bpm = 112, beats = 150, seed = 1301, density = 1.00),
+        LevelMeta("pochinki", "ЛЕС", "плотнее", "Средне", loc = 1, bpm = 104, beats = 178, seed = 2207, density = 1.15),
+        LevelMeta("military", "ЗАВОД", "жёстко", "Сложно", loc = 2, bpm = 144, beats = 175, seed = 3313, density = 1.30),
+        LevelMeta("school", "ШКОЛА", "финал", "Босс", loc = 3, bpm = 124, beats = 185, seed = 4429, density = 1.45),
     )
 
     fun byId(id: String): LevelMeta? = LEVELS.firstOrNull { it.id == id }

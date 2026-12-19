@@ -25,9 +25,19 @@ package com.arsi.kubik.audio
  * @param maxStep потолок одного шага; физика всё равно режет кадр до 1/30
  */
 class PlayClock(
-    private val loopSeconds: Double = 52.5,
+    loopSeconds: Double = 52.5,
     private val maxStep: Double = 1.0 / 30.0,
 ) {
+
+    /**
+     * Длина лупа текущего уровня. Не `val`: у каждого уровня свой BPM, а значит и
+     * своя длина лупа (224 восьмых). С 128 BPM луп 52,5 с, со 104 — 64,6 с.
+     * Забудь обновить — часы на завершении лупа дёрнутся на 12 секунд.
+     */
+    var loopSeconds: Double = loopSeconds
+        set(value) {
+            field = if (value > 0.0) value else 52.5
+        }
 
     /** Игровое время забега в секундах, монотонно растущее. */
     var elapsed: Double = 0.0

@@ -24,7 +24,11 @@ import kotlin.math.max
  * Класс чистый: ни libGDX, ни Android, ни таймеров — всё проверяется тестами.
  */
 class GameState(
-    private val bpm: Double = 128.0,
+    /**
+     * BPM уровня. Не `val`: темп задаётся при загрузке карты, а часы и пауза
+     * считают от него (`fromBeat = pausedElapsed * bpm / 60`).
+     */
+    var bpm: Double = 128.0,
     /** `CONFIG.pixelsPerBeat`, нужен только для отчёта о бите. */
     private val pixelsPerBeat: Double = 200.0,
 ) {
