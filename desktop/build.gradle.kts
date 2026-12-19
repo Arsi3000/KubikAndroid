@@ -23,6 +23,16 @@ dependencies {
     implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.12.1:natives-desktop")
 }
 
+// Модели 3D-героев лежат в одном месте (assets-src) и попадают и в десктопную
+// сборку, и в APK: две копии одного файла неизбежно разъезжаются.
+sourceSets {
+    main {
+        resources.srcDir("../assets-src")
+        // .glb — исходники для запекания, в сборке нужны только .kmesh
+        resources.exclude("**/*.glb")
+    }
+}
+
 application {
     mainClass.set("com.arsi.kubik.DesktopLauncherKt")
 }

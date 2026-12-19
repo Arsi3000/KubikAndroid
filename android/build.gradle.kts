@@ -39,11 +39,16 @@ android {
         applicationId = "com.arsi.kubik"
         minSdk = 26            // Android 8.0
         targetSdk = 34
-        versionCode = 21
-        versionName = "0.9.11"
+        versionCode = 22
+        versionName = "0.9.12"
         // Только arm: телефоны и arm-эмуляторы. x86 не нужен.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
+
+    // Модели 3D-героев: та же папка, что у десктопной сборки — один источник правды.
+    sourceSets["main"].assets.srcDirs("../assets-src")
+    // .glb — исходники для запекания, в APK едут только .kmesh
+    androidResources { ignoreAssetsPatterns.add("*.glb") }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

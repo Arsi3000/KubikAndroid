@@ -56,6 +56,8 @@ import com.arsi.kubik.render.LevelScene
 import com.arsi.kubik.render.Palette
 import com.arsi.kubik.render.Particles
 import com.arsi.kubik.render.GhostDraw
+import com.arsi.kubik.render.Hero3D
+import com.arsi.kubik.render.Hero3DModels
 import com.arsi.kubik.render.SkinDraw
 import com.arsi.kubik.render.Skins
 import com.arsi.kubik.game.Ghost
@@ -271,6 +273,20 @@ class KubikGame(
 
     /** Какой из четырёх уровней играем (индекс в [LevelSet.LEVELS]). */
     private var levelIndex: Int = 0
+
+    /**
+     * Рисовать героя настоящей 3D-моделью вместо плоского скина.
+     *
+     * `-Dkubik.hero3d=0` возвращает плоскую отрисовку: нужно, чтобы сравнивать
+     * два варианта на одном и том же кадре и чтобы был путь отката.
+     */
+    private var hero3dEnabled = true
+
+    /** Загруженные 3D-модели по ключу: каждая поднимается в видеопамять один раз. */
+    private val heroMeshes = HashMap<String, Hero3D>()
+
+    /** Ключи, которые уже пытались загрузить: битый файл не должен читаться каждый кадр. */
+    private val heroFilesTried = HashSet<String>()
 
     /** Цвет призрака: `#a78bfa` из эталона (`07-render.js:902`). */
     private val GHOST_COLOR: Int = GhostDraw.DEFAULT_COLOR
@@ -511,6 +527,33 @@ class KubikGame(
      * Создаётся по требованию, а не полем: `Gdx.app` существует только после
      * `create()`, а поле инициализируется раньше.
      */
+    /**
+     * 3D-модель героя для текущего режима.
+     *
+     * Модель поднимается при первом появлении режима и живёт до выхода: качать
+     * 100 КБ с диска на каждом респавне незачем. Если файла нет или он битый —
+     * возвращается null, и герой рисуется плоским скином: лучше плоский герой,
+     * чем чёрный экран.
+     */
+    private fun ensureHero3D(): Hero3D? {
+        if (!hero3dEnabled) return null
+        val meta = Hero3DModels.forMode(player.mode) ?: return null
+        heroMeshes[meta.key]?.let { return if (it.isReady) it else null }
+        if (!heroFilesTried.add(meta.key)) return null
+        val mesh = Hero3D()
+        mesh.load(Gdx.files.internal(meta.file).readBytes())
+        if (!mesh.isReady) {
+            Gdx.app.log("Kubik", "3D-герой ${meta.key} не поднялся: ${mesh.error}")
+            return null
+        }
+        Gdx.app.log(
+            "Kubik",
+            "3D-герой ${meta.key}: ${mesh.triangles} тр., ${meta.file}, ${meta.size.toInt()} px, ${meta.credit}",
+        )
+        heroMeshes[meta.key] = mesh
+        return mesh
+    }
+
     private fun skinStore(): Skins.Store = object : Skins.Store {
         private val prefs get() = Gdx.app.getPreferences("kubik-skins")
         override fun get(k: String): String? = prefs.getString(k, null)
@@ -599,6 +642,11 @@ class KubikGame(
             // уровень не влез: лучше знать об этом в логе, чем увидеть пропавшие блоки
             Gdx.app.error("Kubik", "уровень не влез в буфер: ${staticBricks.size} блоков, добавлено $added из $MAX_INSTANCES")
         }
+        // Границу статики обязана обновлять СБОРКА сцены. В v0.9.11 присваивание
+        // потерялось, staticCount остался нулём, `instances.truncate(staticCount)`
+        // в render() стирал весь буфер — и на экране не было ни уровня, ни героя:
+        // только HUD. Теперь граница равна тому, сколько блоков реально легло.
+        staticCount = added
     }
 
     /**
@@ -623,6 +671,8 @@ class KubikGame(
         // Нужен, чтобы проверять кнопки без телефона: на стенде нажимать нечем.
         tapFrame = System.getProperty("kubik.tap")?.toIntOrNull() ?: -1
         tapX = System.getProperty("kubik.tapx")?.toIntOrNull() ?: -1
+        // -Dkubik.hero3d=0 — плоский герой вместо 3D (откат и сравнение кадров).
+        hero3dEnabled = System.getProperty("kubik.hero3d") != "0"
         // -Dkubik.skin=dragon|racer — надеть скин на стенде: выбор скина без пальца не сделать.
         System.getProperty("kubik.skin")?.let { skinKey = Skins.validate(it) }
         // -Dkubik.ghost=1 — подложить фиктивную запись призрака: так проверяется
@@ -760,8 +810,15 @@ class KubikGame(
         // у cyber это две половины, глаза, магента-углы и ромб, у dragon — узоры,
         // у racer — жёлтый знак. Порядок деталей задан [SkinDraw], он же — порядок
         // вызовов в drawCube/drawShip оригинала.
+        val heroMeta = Hero3DModels.forMode(player.mode)
+        val heroMesh = if (heroMeta != null) ensureHero3D() else null
+        val use3D = heroMesh != null && heroMeta != null
+
         val parts = SkinDraw.parts(skinKey, skinModeName(player.mode), 0f, paletteInts())
-        if (parts.isEmpty()) {
+        if (use3D) {
+            // Модель рисуется отдельным проходом ниже, после сцены: у неё свои
+            // шейдер и буферы, и в инстансный поток она не помещается.
+        } else if (parts.isEmpty()) {
             // Режимы без тела скина (ufo, robot, spider, wave, swing) рисуются
             // прежним квадратом: в оригинале у них свои ветки drawPlayer.
             tail = instances.putEssential(
@@ -818,6 +875,22 @@ class KubikGame(
         // из копий героя с прошлых кадров — проверено снимком.
         renderer.draw(instances, camera, w, h, staticCount)
 
+        // 3D-герой — поверх сцены, тем же кадром. Камера внутри повторяет
+        // «слабую перспективу» сцены, поэтому герой стоит в мире, а не парит.
+        if (use3D) {
+            val meta = heroMeta!!
+            heroMesh!!.draw(
+                camX = camera.x,
+                camY = camera.y,
+                resW = w,
+                resH = h,
+                worldX = player.x.toFloat(),
+                worldY = player.y.toFloat() + meta.liftY,
+                size = meta.size,
+                rotation = player.rotation.toFloat(),
+            )
+        }
+
         frames++
         fpsTimer += Gdx.graphics.deltaTime
         if (fpsTimer >= 1f) {
@@ -846,12 +919,24 @@ class KubikGame(
                     "буфер ${Gdx.graphics.backBufferWidth}x${Gdx.graphics.backBufferHeight} " +
                     "камера ${camera.x.toInt()},${camera.y.toInt()} " +
                     "игрок на экране ${(player.x - camera.x + w / 2).toInt()},${(player.y - camera.y + h / 2).toInt()} " +
-                    "staticCount=$staticCount count=${instances.count} " +
-                    "хвост=[${instances.data[(instances.count - 1) * 10]}, ${instances.data[(instances.count - 1) * 10 + 1]}, " +
-                    "w=${instances.data[(instances.count - 1) * 10 + 3]}, r=${instances.data[(instances.count - 1) * 10 + 6]}]"
+                    "staticCount=$staticCount count=${instances.count} " + tailLog()
             )
             Gdx.app.exit()
         }
+    }
+
+    /**
+     * Последний инстанс для строки снимка.
+     *
+     * Пустой буфер — не ошибка, а обычное дело на первых кадрах (статика ещё не
+     * загружена, героя нет). Раньше лог лез в `data[-10]` и падал ровно тогда,
+     * когда смотреть на него полезнее всего.
+     */
+    private fun tailLog(): String {
+        if (instances.count <= 0) return "хвост=пусто"
+        val o = (instances.count - 1) * 10
+        return "хвост=[${instances.data[o]}, ${instances.data[o + 1]}, " +
+            "w=${instances.data[o + 3]}, r=${instances.data[o + 6]}]"
     }
 
     /**
@@ -1692,6 +1777,8 @@ class KubikGame(
         midFont.dispose()
         white.dispose()
         renderer.dispose()
+        heroMeshes.values.forEach { it.dispose() }
+        heroMeshes.clear()
         batch.dispose()
         font.dispose()
     }
