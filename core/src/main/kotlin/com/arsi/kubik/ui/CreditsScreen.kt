@@ -38,7 +38,7 @@ object CreditsScreen {
 
     /** Шаг между обычными строками и перед разделом. */
     private const val LINE: Double = 24.0
-    private const val SECTION_GAP: Double = 32.0
+    private const val SECTION_GAP: Double = 44.0
 
     /** Кнопка «Назад»: 160x48, левый нижний угол (24, 24). */
     private const val CLOSE_W: Double = 160.0
