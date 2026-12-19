@@ -55,6 +55,11 @@ import com.arsi.kubik.render.InstancedBrickRenderer
 import com.arsi.kubik.render.LevelScene
 import com.arsi.kubik.render.Palette
 import com.arsi.kubik.render.Particles
+import com.arsi.kubik.render.GhostDraw
+import com.arsi.kubik.render.SkinDraw
+import com.arsi.kubik.render.Skins
+import com.arsi.kubik.game.Ghost
+import com.arsi.kubik.game.GhostStore
 import java.util.zip.Deflater
 
 /**
@@ -267,6 +272,25 @@ class KubikGame(
     /** Какой из четырёх уровней играем (индекс в [LevelSet.LEVELS]). */
     private var levelIndex: Int = 0
 
+    /** Цвет призрака: `#a78bfa` из эталона (`07-render.js:902`). */
+    private val GHOST_COLOR: Int = GhostDraw.DEFAULT_COLOR
+
+    /** Скин героя: ключ из [Skins.AVAILABLE] («cyber»/«dragon»/«racer»). */
+    private var skinKey: String = Skins.DEFAULT_SKIN
+
+    /**
+     * Призрак лучшего забега текущего уровня (`gd_ghost_<base36>`).
+     *
+     * Пусто — запись не читалась (уровень ещё не загружен или её нет).
+     */
+    private var ghostData: Ghost.Data? = null
+
+    /** Накопитель текущего забега: [Ghost.record] пишет в него кадры каждые 0,25 бита. */
+    private val ghostRun = Ghost.State()
+
+    /** Хвост ключа призрака: `levelHash()` в base36, как в оригинале (без префикса). */
+    private var ghostHash: String = ""
+
     /** Прогресс по уровням. Читается и пишется через Preferences — переживает перезапуск. */
     private lateinit var progress: Progress
 
@@ -382,6 +406,8 @@ class KubikGame(
 
         // Прогресс: Preferences на Android — SharedPreferences, на десктопе — файл.
         progress = Progress(LevelSet.LEVELS, PrefsProgressStore(Gdx.app.getPreferences("kubik-progress")))
+        // Скин героя: тот, что человек выбрал в прошлый раз (по умолчанию cyber).
+        skinKey = Skins.load(skinStore())
 
         // Экран выбора уровня. -Dkubik.level=N или -Dkubik.select=0 пропускает выбор —
         // нужно стенду: кадр снимается без пальца, а нажимать карточку некому.
@@ -454,6 +480,13 @@ class KubikGame(
         clock.loopSeconds = MusicPlayer.loopSeconds(levelBpm)
         music.prepare(levelBpm)
 
+        // Призрак: ключ считается по типам и битам объектов — дословно `levelHash()`
+        // из `02-dom-state.js:387-395`. От сида он НЕ зависит, поэтому правка уровня
+        // автоматически отменяет старую запись: чужие кадры не наложатся на новую карту.
+        ghostHash = Ghost.levelHash(level.objects.map { it.type }, level.objects.map { it.beat })
+        ghostData = GhostStore.load(ghostStorage(), meta.id, ghostHash)
+        Ghost.reset(ghostRun)
+
         buildStaticScene()
         respawn()
         state.loadLevel()
@@ -463,7 +496,8 @@ class KubikGame(
             "уровень ${meta.id} (${meta.name}), seed=${meta.seed}, ${meta.beats} бит, " +
                 "${meta.bpm} BPM (луп ${"%.1f".format(clock.loopSeconds)} с): " +
                 "объектов ${world.size}, блоков ${staticCount}, " +
-                "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}"
+                "смертельных ${world.count { isDeadlyType(it.type) }}, монет ${world.count { it.type == "coin" }}, " +
+                "призрак ${ghostData?.frames?.size ?: 0} кадров (${GhostStore.KEY_PREFIX}$ghostHash)"
         )
     }
 
@@ -471,6 +505,51 @@ class KubikGame(
     private fun currentBeats(): Double = LevelSet.LEVELS[levelIndex].beats.toDouble()
 
     /** Записать итог забега в прогресс. Вызывается на смерти и на финише. */
+    /**
+     * Preferences-адаптер под [Skins.Store].
+     *
+     * Создаётся по требованию, а не полем: `Gdx.app` существует только после
+     * `create()`, а поле инициализируется раньше.
+     */
+    private fun skinStore(): Skins.Store = object : Skins.Store {
+        private val prefs get() = Gdx.app.getPreferences("kubik-skins")
+        override fun get(k: String): String? = prefs.getString(k, null)
+        override fun put(k: String, v: String) {
+            val p = prefs
+            p.putString(k, v)
+            p.flush()
+        }
+    }
+
+    /** Preferences-адаптер под [GhostStore.Storage] — запись призрака на диск. */
+    private fun ghostStorage(): GhostStore.Storage = object : GhostStore.Storage {
+        private val prefs get() = Gdx.app.getPreferences("kubik-ghost")
+        override fun get(key: String): String? = prefs.getString(key, null)
+        override fun put(key: String, value: String) {
+            val p = prefs
+            p.putString(key, value)
+            p.flush()
+        }
+        override fun remove(key: String) {
+            val p = prefs
+            p.remove(key)
+            p.flush()
+        }
+    }
+
+    /**
+     * Записать призрак текущего забега в хранилище.
+     *
+     * В оригинале `saveGhost()` вызывается в `finishRun()` — то есть только когда
+     * уровень пройден, и пишется всегда, без сравнения с прошлым забегом
+     * (`02-dom-state.js:349-366`). Так же и здесь: сохраняем по факту финиша.
+     */
+    private fun saveGhost() {
+        val data = Ghost.save(ghostRun) ?: return
+        val ok = GhostStore.save(ghostStorage(), LevelSet.LEVELS[levelIndex].id, ghostHash, data)
+        Gdx.app.log("Kubik", "призрак забега: кадров ${data.frames.size}, записан=$ok")
+    }
+
     private fun saveProgress(done: Boolean) {
         if (!::progress.isInitialized) return
         val percent = state.progressPercent(player.beat, currentBeats())
@@ -512,7 +591,10 @@ class KubikGame(
         builtWithVisible = visibleState
         instances.clear()
         val added = instances.addAll(staticBricks)
-        staticCount = instances.count
+        // staticCount остаётся ГРАНИЦЕЙ статики (сцена), а не числом всех инстансов:
+        // рендер перезаливает в VBO только хвост после неё (`InstancedBrickRenderer.draw`).
+        // Если положить сюда instances.count, хвост перестанет обновляться и на экране
+        // останется шлейф из копий героя с прошлых кадров — проверено снимком.
         if (added != staticBricks.size) {
             // уровень не влез: лучше знать об этом в логе, чем увидеть пропавшие блоки
             Gdx.app.error("Kubik", "уровень не влез в буфер: ${staticBricks.size} блоков, добавлено $added из $MAX_INSTANCES")
@@ -541,6 +623,17 @@ class KubikGame(
         // Нужен, чтобы проверять кнопки без телефона: на стенде нажимать нечем.
         tapFrame = System.getProperty("kubik.tap")?.toIntOrNull() ?: -1
         tapX = System.getProperty("kubik.tapx")?.toIntOrNull() ?: -1
+        // -Dkubik.skin=dragon|racer — надеть скин на стенде: выбор скина без пальца не сделать.
+        System.getProperty("kubik.skin")?.let { skinKey = Skins.validate(it) }
+        // -Dkubik.ghost=1 — подложить фиктивную запись призрака: так проверяется
+        // отрисовка силуэта на снимке, не проходя уровень руками.
+        if (System.getProperty("kubik.ghost") == "1") {
+            ghostData = Ghost.Data(
+                frames = (0..480).map {
+                    Ghost.Frame(beat = it * 0.25, y = 0.0, mode = 0, dead = 0)
+                }
+            )
+        }
         // -Dkubik.fx=1 — взорвать частицы на кадре 3: стенд не умеет умирать по заказу,
         // а посмотреть, что частицы вообще рисуются, надо.
         fxDebug = System.getProperty("kubik.fx") == "1"
@@ -655,11 +748,74 @@ class KubikGame(
         // одним куском и не переливается каждый кадр, а хвост обновляется.
         instances.truncate(staticCount)
         val fxCount = particles.emitTo(instances)
-        staticCount = instances.putEssential(
-            DemoScene.player(player.x.toFloat(), player.y.toFloat()),
-            staticCount + fxCount,
-        )
+        var tail = staticCount + fxCount
 
+        // Призрак лучшего забега. В оригинале он рисуется ДО героя
+        // (`07-render/07-render.js:890-909`), поэтому кладётся первым: иначе
+        // полупрозрачный силуэт лёг бы поверх игрока.
+        val ghost = GhostDraw.at(ghostData, player.beat, GHOST_COLOR, GhostDraw.DEFAULT_ALPHA)
+        if (ghost != null) tail = instances.putEssential(ghostBrick(ghost), tail)
+
+        // Герой. Один квадрат 44×44 (как раньше) заменён деталями скина:
+        // у cyber это две половины, глаза, магента-углы и ромб, у dragon — узоры,
+        // у racer — жёлтый знак. Порядок деталей задан [SkinDraw], он же — порядок
+        // вызовов в drawCube/drawShip оригинала.
+        val parts = SkinDraw.parts(skinKey, skinModeName(player.mode), 0f, paletteInts())
+        if (parts.isEmpty()) {
+            // Режимы без тела скина (ufo, robot, spider, wave, swing) рисуются
+            // прежним квадратом: в оригинале у них свои ветки drawPlayer.
+            tail = instances.putEssential(
+                DemoScene.player(player.x.toFloat(), player.y.toFloat()),
+                tail,
+            )
+        } else {
+            if (Gdx.graphics.frameId == 39L) {
+                Gdx.app.log("Kubik", "скин $skinKey/${player.mode}: " + parts.joinToString(" ") {
+                    "${it.dx},${it.dy},${it.w}x${it.h}=${Integer.toHexString(it.color)}"
+                })
+            }
+            val cx = player.x.toFloat()
+            val cy = player.y.toFloat() + DemoScene.BRICK / 2f
+            for (part in parts) {
+                val color = rgbF(part.color)
+                // Обводка (strokeRect в оригинале) — это рамка, а не заливка:
+                // залей её как обычную деталь, и куб станет сплошным цветом контура.
+                val rects = if (part.stroke) {
+                    val t = SkinDraw.STROKE_WIDTH
+                    listOf(
+                        floatArrayOf(part.dx, part.dy, part.w, t),
+                        floatArrayOf(part.dx, part.dy + part.h - t, part.w, t),
+                        floatArrayOf(part.dx, part.dy + t, t, part.h - 2 * t),
+                        floatArrayOf(part.dx + part.w - t, part.dy + t, t, part.h - 2 * t),
+                    )
+                } else {
+                    listOf(floatArrayOf(part.dx, part.dy, part.w, part.h))
+                }
+                var full = false
+                for (r in rects) {
+                    if (!instances.add(
+                            Brick(
+                                x = cx + r[0],
+                                y = cy + r[1],
+                                w = r[2],
+                                h = r[3],
+                                z = -20f,
+                                depthZ = 40f,
+                                r = color[0], g = color[1], b = color[2], a = 1f,
+                            )
+                        )
+                    ) {
+                        full = true
+                        break
+                    }
+                }
+                if (full) break
+            }
+        }
+        // staticCount остаётся ГРАНИЦЕЙ статики (сцена), а не числом всех инстансов:
+        // рендер перезаливает в VBO только хвост после неё. Если положить сюда
+        // instances.count, хвост перестанет обновляться и на экране останется шлейф
+        // из копий героя с прошлых кадров — проверено снимком.
         renderer.draw(instances, camera, w, h, staticCount)
 
         frames++
@@ -971,6 +1127,18 @@ class KubikGame(
         }
 
         if (player.x > bestX) bestX = player.x
+
+        // Запись призрака: в оригинале `recordGhost(dt)` идёт после физики и пишет
+        // кадр не чаще раза в 0,25 бита (`02-dom-state.js:325-333`). Условие `alive`
+        // повторяет `!dead` из эталона: мёртвый кадр не сохраняется.
+        Ghost.record(
+            ghostRun,
+            beat = player.beat,
+            y = player.y,
+            mode = player.mode,
+            isRunning = state.isRunning,
+            alive = state.phase != GameState.Phase.DEAD,
+        )
         // Относительный финиш, как в оригинале: за концом трассы игрок бежит ещё
         // FINISH_RUNOUT = 2 бита (400 px), и только потом появляется экран финиша.
         // Резкий обрыв на последнем блоке выглядел как баг.
@@ -983,6 +1151,8 @@ class KubikGame(
             passed = true
             finishPending = false
             state.finish()
+            // финиш = запись забега в призрака (оригинал: saveGhost() в finishRun())
+            saveGhost()
             // уровень пройден: done=true и 100 % — открывает следующий
             saveProgress(done = true)
         }
@@ -1074,6 +1244,33 @@ class KubikGame(
     private fun hexF(hex: String): FloatArray {
         val v = hex.removePrefix("#").toIntOrNull(16) ?: 0xfbbf24
         return rgbF(v)
+    }
+
+    /**
+     * Имя режима для [SkinDraw]: там регистр не важен, но набор строгий.
+     *
+     * В оригинале тело скина рисуют только ветки cube/ship/ball (`drawPlayer`
+     * проверяет `player.mode`), остальные режимы рисуются по-своему — им
+     * возвращается пустая строка, и герой падает на прежний квадрат.
+     */
+    private fun skinModeName(mode: PlayerMode): String = when (mode) {
+        PlayerMode.CUBE -> "cube"
+        PlayerMode.SHIP -> "ship"
+        PlayerMode.BALL -> "ball"
+        else -> ""
+    }
+
+    /** Палитра локации в виде `Int`-цветов. [SkinDraw] её принимает, но пока не красит. */
+    private fun paletteInts(): IntArray = IntArray(0)
+
+    /** Один инстанс призрака → кирпич буфера. Цвет из `0xRRGGBB`, альфа — из записи. */
+    private fun ghostBrick(g: GhostDraw.GhostInstance): Brick {
+        val c = rgbF(g.color)
+        return Brick(
+            x = g.x, y = g.y, w = g.w, h = g.h,
+            z = -30f, depthZ = 40f,
+            r = c[0], g = c[1], b = c[2], a = g.alpha,
+        )
     }
 
     private fun rgbF(c: Int): FloatArray = floatArrayOf(

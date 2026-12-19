@@ -45,7 +45,16 @@ object SkinDraw {
         val h: Float,
         val color: Int,
         val layer: Int,
+        /**
+         * Деталь — обводка, а не заливка: в JS это `strokeRect`/`stroke`, а не `fillRect`.
+         * Рендер обязан нарисовать рамку по прямоугольнику, иначе обводка закрасит
+         * весь куб цветом контура (проверено снимком: герой стал сплошным голубым).
+         */
+        val stroke: Boolean = false,
     )
+
+    /** Толщина обводки по умолчанию: `ctx.lineWidth = 2` в drawPlayer. */
+    const val STROKE_WIDTH: Float = 2f
 
     /** CONFIG.playerSize = 44; совпадает с DemoScene.BRICK. */
     private const val BASE = 44f
@@ -66,13 +75,18 @@ object SkinDraw {
      */
     fun parts(skin: String, mode: String, rotation: Float, palette: IntArray): List<Part> {
         val s = Skins.drawSkin(skin)
-        return when (mode.lowercase()) {
+        val raw = when (mode.lowercase()) {
             "cube" -> cube(s, rotation, 1f)
             "mini" -> cube(s, rotation, MINI_SCALE)
             "ship" -> ship(s)
             "ball" -> ball()
             else -> emptyList()
         }
+        // Ось Y у canvas и в мире порта смотрят в разные стороны: в JS `y`
+        // отсчитывается вниз от центра, здесь — вверх. Поэтому каждую деталь
+        // отражаем по вертикали: `dy' = -(dy + h)`. Без этого «оранжевая полоса
+        // сверху» у racer оказывалась снизу, а глаза cyber — под ромбом.
+        return raw.map { it.copy(dy = -(it.dy + it.h)) }
     }
 
     /**
@@ -90,7 +104,10 @@ object SkinDraw {
             "racer" -> 0xFF6600
             else -> return null
         }
-        return Part(dx = 0f, dy = 0f, w = BASE, h = BASE, color = color, layer = Int.MAX_VALUE)
+        return Part(
+            dx = -BASE / 2f, dy = -BASE / 2f, w = BASE, h = BASE,
+            color = color, layer = Int.MAX_VALUE, stroke = true,
+        )
     }
 
     // ------------------------------------------------------------------
@@ -109,7 +126,7 @@ object SkinDraw {
                 out += Part(-half, -half, half, a, s.cubeColors[0], layer++)      // #111
                 out += Part(0f, -half, half, a, s.cubeColors[1], layer++)         // #f0f0f0
                 // strokeRect идёт ДО магента-углов и глаз — сохраняем порядок.
-                out += Part(0f, 0f, a, a, s.cubeColors[2], layer++)               // #00ffff
+                out += Part(-half, -half, a, a, s.cubeColors[2], layer++, stroke = true) // strokeRect #00ffff
                 // Два треугольника в противоположных углах, t = s*0.25.
                 // Их цвет #ff00ff:-зашит в JS и живёт в shipColors, не в cubeColors.
                 val t = a * 0.25f
@@ -121,14 +138,14 @@ object SkinDraw {
                 // со стороной 2*r*max(|cos|,|sin|) — поэтому rotation использован.
                 val r = a * 0.18f
                 val m = maxOf(abs(cos(rotation)), abs(sin(rotation))).toFloat()
-                out += Part(0f, 0f, 2f * r * m, 2f * r * m, s.cubeColors[3], layer++)
+                out += Part(-r * m, -r * m, 2f * r * m, 2f * r * m, s.cubeColors[3], layer++)
                 // Два белых глаза со смещениями -s*0.18 и +s*0.08: НЕ симметричны.
                 out += Part(-a * 0.18f, -a * 0.08f, a * 0.1f, a * 0.1f, s.cubeColors[4], layer++)
                 out += Part(a * 0.08f, -a * 0.08f, a * 0.1f, a * 0.1f, s.cubeColors[4], layer++)
             }
             "dragon" -> {
                 // Фон — градиент #2a0a4a → #0a2a4a; второй цвет рендер считает сам.
-                out += Part(0f, 0f, a, a, s.cubeColors[0], layer++)
+                out += Part(-half, -half, a, a, s.cubeColors[0], layer++)
                 // Сетка 3x3 треугольных узоров, lineWidth = 1 константа в JS
                 // (не s*0.0227, который попал в Skins.cubeStrokeWidth).
                 val tri = a / 8f
@@ -140,22 +157,23 @@ object SkinDraw {
                     }
                 }
                 // Магента-круг arc(s*0.2,-s*0.2,s*0.1) и белый блик arc(s*0.22,-s*0.22,s*0.04).
-                out += Part(a * 0.2f, -a * 0.2f, a * 0.2f, a * 0.2f, s.cubeColors[3], layer++)
-                out += Part(a * 0.22f, -a * 0.22f, a * 0.08f, a * 0.08f, s.cubeColors[4], layer++)
+                // В JS это arc(центр, радиус): переводим в описанный прямоугольник.
+                out += Part(a * 0.1f, -a * 0.3f, a * 0.2f, a * 0.2f, s.cubeColors[3], layer++)
+                out += Part(a * 0.18f, -a * 0.26f, a * 0.08f, a * 0.08f, s.cubeColors[4], layer++)
             }
             "racer" -> {
                 // Белый фон и оранжевая полоса сверху высотой s*0.35.
-                out += Part(0f, 0f, a, a, s.cubeColors[0], layer++)
-                out += Part(0f, -half + a * 0.35f / 2f, a, a * 0.35f, s.cubeColors[2], layer++)
+                out += Part(-half, -half, a, a, s.cubeColors[0], layer++)
+                out += Part(-half, -half + a * 0.35f / 2f, a, a * 0.35f, s.cubeColors[2], layer++)
                 // Две чёрные полосы: левая на -s*0.3, правая на +s*0.2 — не зеркало.
-                out += Part(-a * 0.3f, -a * 0.15f + a * 0.65f / 2f,
-                    a * 0.1f, a * 0.65f, s.cubeColors[1], layer++)
-                out += Part(a * 0.2f, -a * 0.15f + a * 0.65f / 2f,
-                    a * 0.1f, a * 0.65f, s.cubeColors[1], layer++)
+                // Полосы идут от -s*0.15 вверх на s*0.65 — до самого верха куба.
+                // Серединное смещение здесь было ошибкой порта: полосы торчали над кубом.
+                out += Part(-a * 0.3f, -a * 0.15f, a * 0.1f, a * 0.65f, s.cubeColors[1], layer++)
+                out += Part(a * 0.2f, -a * 0.15f, a * 0.1f, a * 0.65f, s.cubeColors[1], layer++)
                 // Жёлтая «молния» из шести точек; тут её описанный прямоугольник.
-                out += Part(0f, a * 0.1f, a * 0.25f, a * 0.4f, s.cubeColors[3], layer++)
+                out += Part(-a * 0.125f, a * 0.1f, a * 0.25f, a * 0.4f, s.cubeColors[3], layer++)
                 // Странность: strokeRect вызывается ПОСЛЕДНИМ и перекрывает молнию.
-                out += Part(0f, 0f, a, a, s.cubeColors[2], layer++)
+                out += Part(-half, -half, a, a, s.cubeColors[2], layer++, stroke = true)
             }
         }
         return out
@@ -167,6 +185,7 @@ object SkinDraw {
 
     private fun ship(s: Skins.Skin): List<Part> {
         val a = BASE
+        val half = a / 2f
         val out = ArrayList<Part>(8)
         var layer = 0
 
@@ -174,15 +193,16 @@ object SkinDraw {
             "cyber" -> {
                 // Корпус залит #111 (cubeColors[0]), обведён #00ffff (cubeColors[2]).
                 // Хвост #ff00ff и кокпит #00ff88 — уже из shipColors.
-                out += Part(0f, 0f, a, a, s.cubeColors[0], layer++)
-                out += Part(0f, 0f, a, a, s.cubeColors[2], layer++)
+                out += Part(-half, -half, a, a, s.cubeColors[0], layer++)
+                out += Part(-half, -half, a, a, s.cubeColors[2], layer++, stroke = true)
                 out += Part(-a * 0.35f, 0f, a * 0.3f, a * 0.4f, s.shipColors[0], layer++)
                 out += Part(a * 0.1f, 0f, a * 0.24f, a * 0.24f, s.shipColors[3], layer++)
             }
             "dragon" -> {
                 // Нос move(s*0.6,0) выходит за хитбокс: описание шире s.
-                out += Part(a * 0.05f, 0f, a * 1.1f, a, s.shipColors[0], layer++)
-                out += Part(a * 0.05f, 0f, a * 1.1f, a, s.shipColors[1], layer++)
+                // Нос сдвинут вперёд, корпус по центру: левый-низ = -half.
+                out += Part(-half + a * 0.05f, -half, a * 1.1f, a, s.shipColors[0], layer++)
+                out += Part(-half + a * 0.05f, -half, a * 1.1f, a, s.shipColors[1], layer++)
                 // Два крыла уходят влево до -s*0.6 — за границу куба.
                 out += Part(-a * 0.35f, -a * 0.35f, a * 0.5f, a * 0.5f, s.shipColors[2], layer++)
                 out += Part(-a * 0.35f, a * 0.35f, a * 0.5f, a * 0.5f, s.shipColors[2], layer++)
@@ -192,10 +212,10 @@ object SkinDraw {
             }
             "racer" -> {
                 // Корпус #fff с обводкой #ff6600; нос снова за хитбоксом, на +s*0.6.
-                out += Part(a * 0.1f, 0f, a, a * 0.8f, s.shipColors[4], layer++)
-                out += Part(a * 0.1f, 0f, a, a * 0.8f, s.shipColors[1], layer++)
+                out += Part(-half + a * 0.1f, -a * 0.4f, a, a * 0.8f, s.shipColors[4], layer++)
+                out += Part(-half + a * 0.1f, -a * 0.4f, a, a * 0.8f, s.shipColors[1], layer++)
                 // Оранжевая полоса по верхней половине корпуса.
-                out += Part(a * 0.1f, -a * 0.05f, a, a * 0.1f, s.shipColors[1], layer++)
+                out += Part(-half + a * 0.1f, -a * 0.05f, a, a * 0.1f, s.shipColors[1], layer++)
                 // Жёлтый нос: вершина на -s*0.65 — самый далёкий выход за хитбокс.
                 out += Part(-a * 0.525f, 0f, a * 0.25f, a * 0.3f, s.shipColors[2], layer++)
             }
@@ -212,9 +232,9 @@ object SkinDraw {
         // Обводка #000 lineWidth 2 и линия-экватор rgba(0,0,0,.4) lineWidth 1
         // от -s*0.3 до +s*0.3. Рендер должен обвести второй Part, а не залить.
         return listOf(
-            Part(0f, 0f, BASE, BASE, 0xFFFF00, 0),
-            Part(0f, 0f, BASE, BASE, 0x000000, 1),
-            Part(0f, 0f, BASE * 0.6f, 1f, 0x666666, 2),
+            Part(-BASE / 2f, -BASE / 2f, BASE, BASE, 0xFFFF00, 0),
+            Part(-BASE / 2f, -BASE / 2f, BASE, BASE, 0x000000, 1, stroke = true),
+            Part(-BASE * 0.3f, -0.5f, BASE * 0.6f, 1f, 0x666666, 2),
         )
     }
 }

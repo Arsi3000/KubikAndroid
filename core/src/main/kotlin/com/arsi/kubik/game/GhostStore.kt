@@ -44,6 +44,15 @@ object GhostStore {
         KEY_PREFIX + java.lang.Integer.toUnsignedString(levelHash, 36)
 
     /**
+     * Ключ из уже готовой base36-строки хеша.
+     *
+     * Нужен интегратору: [Ghost.levelHash] в порте возвращает сразу base36-строку
+     * (как `levelHash()` в оригинале), а не Int, и повторно гонять её через
+     * [key] значило бы получить ДРУГОЙ ключ — запись не нашлась бы.
+     */
+    fun keyOf(levelId: String, levelHashBase36: String): String = KEY_PREFIX + levelHashBase36
+
+    /**
      * `saveGhost()` (`02-dom-state.js:349-366`): кодирует [data] через `Ghost.encode`
      * и пишет в хранилище.
      *
@@ -94,6 +103,40 @@ object GhostStore {
      * @return список id в порядке поступления, у которых `get` вернул непустую
      *   строку, которую удалось разобрать в корректную запись.
      */
+    /**
+     * [save] с base36-хешем уровня (см. [keyOf]) — основной путь в игре.
+     *
+     * Внутри та же проверка длины, что и у Int-варианта: код записи один и тот же,
+     * различается только сборка ключа.
+     */
+    fun save(
+        storage: Storage,
+        levelId: String,
+        levelHashBase36: String,
+        data: Ghost.Data,
+    ): Boolean {
+        if (data.frames.isEmpty()) return false
+        val encoded = Ghost.encode(data)
+        if (encoded.length > Ghost.MAX_JSON_CHARS) return false
+        return try {
+            storage.put(keyOf(levelId, levelHashBase36), encoded)
+            true
+        } catch (t: Throwable) {
+            false
+        }
+    }
+
+    /** [load] с base36-хешем уровня (см. [keyOf]). */
+    fun load(
+        storage: Storage,
+        levelId: String,
+        levelHashBase36: String,
+    ): Ghost.Data? = try {
+        Ghost.load(storage.get(keyOf(levelId, levelHashBase36)))
+    } catch (t: Throwable) {
+        null
+    }
+
     fun list(
         storage: Storage,
         levelIds: List<String>,
